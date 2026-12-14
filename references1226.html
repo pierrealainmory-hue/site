@@ -565,6 +565,26 @@
             flex-shrink: 0;
         }
 
+        .ref-badges-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .ref-fiche-badge {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.64rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+            background-color: #eef4f2;
+            border: 1px solid #cddad6;
+            padding: 0.08rem 0.42rem;
+            white-space: nowrap;
+        }
+
         .ref-client-name {
             font-size: 1.08rem;
             font-weight: 500;
@@ -650,15 +670,14 @@
             gap: 0.55rem;
         }
 
-        @media (min-width: 1080px) {
-            .fiche-grid-top.has-two {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+        .fiche-grid-top.has-two {
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
         }
 
         .fiche-block {
             background-color: var(--gray-50);
             border: 1px solid var(--gray-200);
+            border-left: 3px solid var(--dix-dark);
             padding: 0.62rem 0.75rem;
             min-width: 0;
         }
@@ -666,6 +685,7 @@
         .fiche-block.is-highlight {
             background-color: #f4f7f6;
             border-color: #cddad6;
+            border-left: 3px solid var(--dix-light);
         }
 
         .fiche-block-label {
@@ -1302,6 +1322,7 @@
                     tabListBtn.setAttribute('aria-selected', 'true');
                     tabMapBtn.setAttribute('aria-selected', 'false');
                 });
+
                 tabMapBtn.addEventListener('click', function () {
                     workspace.classList.add('mobile-show-map');
                     workspace.classList.remove('mobile-show-list');
@@ -1309,19 +1330,33 @@
                     tabListBtn.classList.remove('is-active');
                     tabMapBtn.setAttribute('aria-selected', 'true');
                     tabListBtn.setAttribute('aria-selected', 'false');
-                    setTimeout(function () {
-                        if (map) map.invalidateSize();
-                    }, 60);
+                    if (map) {
+                        setTimeout(function () { map.invalidateSize(); }, 60);
+                    }
                 });
             }
 
-            /* Source Google Sheets (Onglet ExportPublic — compatible avec les 4 colonnes Fiche Projet optionnelles O..R) */
+            /* Source Google Sheets (Onglet ExportPublic — compatible avec les 4 colonnes Fiche Projet O..R) */
             const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSm_4bPCRFK_gGVkxP-ZeTHzLauhQtqNg_zG2chKNuY8-iyDAuHjc_CQbpBCU4LY9-GRi1579CsUkhr/pub?gid=917397259&single=true&output=csv";
             const COLS = {
                 ANNEE: 0, REGION: 1, LOGO: 2, CLIENT: 3, TYPE: 4, CATEGORIE: 5,
                 TITRE: 6, DESC: 7, ADRESSE: 8, CP: 9, VILLE: 10, LAT: 11, LNG: 12,
                 LIVRABLE: 13, FICHE_STRUCTURE: 14, FICHE_ENJEUX: 15, FICHE_REPONSE: 16, FICHE_LIVRABLES: 17
             };
+
+            /* Repère dynamiquement les colonnes Fiche_* dans l'en-tête d'ExportPublic même en cas de décalage */
+            function detectCsvColumns(headerRow) {
+                if (!Array.isArray(headerRow)) return;
+                headerRow.forEach(function (cell, idx) {
+                    const h = normalizeStr(cell);
+                    if (!h) return;
+                    if (h.indexOf('FICHE_STRUCTURE') !== -1 || h === 'LA STRUCTURE') COLS.FICHE_STRUCTURE = idx;
+                    else if (h.indexOf('FICHE_ENJEUX') !== -1 || h.indexOf('PROBLEMATIQUE') !== -1) COLS.FICHE_ENJEUX = idx;
+                    else if (h.indexOf('FICHE_MISSION') !== -1 || h.indexOf('FICHE_REPONSE') !== -1) COLS.FICHE_REPONSE = idx;
+                    else if (h.indexOf('FICHE_LIVRABLE') !== -1) COLS.FICHE_LIVRABLES = idx;
+                    else if (h.indexOf('LIVRABLE PUBLIC') !== -1 || h.indexOf('LIEN LIVRABLE') !== -1) COLS.LIVRABLE = idx;
+                });
+            }
 
             /* Analyse une fiche mission : lit les 4 colonnes dédiées (si présentes) ou détecte les balises [STRUCTURE]/[ENJEUX]/[MISSION]/[LIVRABLES] */
             function parseFicheMission(rawDesc, colStructure, colEnjeux, colReponse, colLivrables) {
@@ -1807,8 +1842,18 @@
                     yearSpan.className = 'ref-year-badge';
                     yearSpan.textContent = item.year || 'Mission';
 
+                    const badgesRight = document.createElement('div');
+                    badgesRight.className = 'ref-badges-right';
+                    if (item.fiche.hasFullFiche) {
+                        const ficheTag = document.createElement('span');
+                        ficheTag.className = 'ref-fiche-badge';
+                        ficheTag.textContent = 'Fiche détaillée';
+                        badgesRight.appendChild(ficheTag);
+                    }
+                    badgesRight.appendChild(yearSpan);
+
                     metaLine.appendChild(metaLeft);
-                    metaLine.appendChild(yearSpan);
+                    metaLine.appendChild(badgesRight);
 
                     const h2 = document.createElement('h2');
                     h2.className = 'font-oswald ref-client-name';
@@ -1829,7 +1874,7 @@
                     actorTag.appendChild(document.createTextNode(item.typePorteur));
                     acc.appendChild(actorTag);
 
-                    /* Fiche récapitulative structurée (4 volets dès qu'enrichis, repli propre sur la mission actuelle sinon) */
+                    /* Fiche récapitulative en 4 volets (dès que la mission a été extraite de son dossier Drive) */
                     const ficheWrap = document.createElement('div');
                     ficheWrap.className = 'fiche-grid';
                     const f = item.fiche;
@@ -1843,7 +1888,7 @@
                             bStruct.className = 'fiche-block';
                             const lbl1 = document.createElement('span');
                             lbl1.className = 'fiche-block-label';
-                            lbl1.textContent = 'La structure';
+                            lbl1.textContent = '01 · La structure';
                             const p1 = document.createElement('p');
                             p1.className = 'fiche-block-text';
                             p1.textContent = f.structure;
@@ -1857,7 +1902,7 @@
                             bEnjeux.className = 'fiche-block';
                             const lbl2 = document.createElement('span');
                             lbl2.className = 'fiche-block-label';
-                            lbl2.textContent = 'Problématique & enjeux';
+                            lbl2.textContent = '02 · Problématique & enjeux';
                             const p2 = document.createElement('p');
                             p2.className = 'fiche-block-text';
                             p2.textContent = f.enjeux;
@@ -1873,7 +1918,7 @@
                     bMission.className = 'fiche-block' + (f.hasFullFiche ? ' is-highlight' : '');
                     const lbl3 = document.createElement('span');
                     lbl3.className = 'fiche-block-label';
-                    lbl3.textContent = 'Mission confiée à DIX';
+                    lbl3.textContent = f.hasFullFiche ? '03 · Mission confiée à DIX' : 'Mission confiée à DIX';
                     bMission.appendChild(lbl3);
 
                     if (f.reponsePoints.length > 1) {
@@ -1898,7 +1943,7 @@
                         bLivr.className = 'fiche-block';
                         const lbl4 = document.createElement('span');
                         lbl4.className = 'fiche-block-label';
-                        lbl4.textContent = 'Livrables proposés';
+                        lbl4.textContent = '04 · Livrables proposés';
                         const pillsWrap = document.createElement('div');
                         pillsWrap.className = 'fiche-livrables-list';
                         f.livrables.forEach(function (lv) {
@@ -2090,7 +2135,9 @@
                         return res.text();
                     })
                     .then(function (csvText) {
-                        const rows = parseCSV(csvText).slice(1);
+                        const parsed = parseCSV(csvText);
+                        detectCsvColumns(parsed[0]);
+                        const rows = parsed.slice(1);
 
                         allData = rows.map(function (row, idx) {
                             const client = (row[COLS.CLIENT] || '').trim();
