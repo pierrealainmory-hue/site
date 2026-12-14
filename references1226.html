@@ -385,15 +385,14 @@
         }
 
         .sidebar {
-            width: 485px;
-            max-width: 45vw;
-            flex-shrink: 0;
+            width: 50%;
+            flex: 0 0 50%;
+            min-width: 0;
             background-color: var(--gray-50);
             border-right: 1px solid var(--gray-200);
             display: flex;
             flex-direction: column;
             min-height: 0;
-            min-width: 0;
             z-index: 20;
         }
 
@@ -401,7 +400,7 @@
             flex: 1;
             overflow-y: auto;
             overflow-x: hidden;
-            padding: 0.9rem 1rem 1.4rem;
+            padding: 0.95rem 1.15rem 1.4rem;
         }
 
         .sidebar-scroll::-webkit-scrollbar { width: 6px; }
@@ -462,7 +461,7 @@
             min-width: 0;
             background-color: var(--white);
             border: 1px solid var(--gray-200);
-            padding: 0.85rem 0.95rem;
+            padding: 0.95rem 1.15rem;
             cursor: pointer;
             transition: border-color 0.18s, box-shadow 0.18s;
         }
@@ -556,69 +555,35 @@
 
         .ref-year-badge {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             font-weight: 600;
             color: var(--gray-600);
             background-color: var(--gray-100);
             border: 1px solid var(--gray-200);
-            padding: 0.06rem 0.42rem;
+            padding: 0.1rem 0.48rem;
+            white-space: nowrap;
             flex-shrink: 0;
         }
 
-        .ref-card.active-card .ref-year-badge {
-            background-color: var(--dix-dark);
-            border-color: var(--dix-dark);
-            color: var(--white);
-        }
-
-        /* Ligne 2 : Nom de la structure bien lisible */
         .ref-client-name {
-            font-size: 1rem;
+            font-size: 1.08rem;
             font-weight: 500;
             color: var(--gray-900);
             text-transform: uppercase;
             line-height: 1.24;
-            margin-bottom: 0.25rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            margin-bottom: 0.22rem;
             word-break: break-word;
         }
 
         .ref-card.active-card .ref-client-name {
-            -webkit-line-clamp: unset;
-            display: block;
             color: var(--dix-dark);
         }
 
-        /* Pastilles rondes par famille d'acteur·rice·s (liste + carte + légende) */
-        :root {
-            --actor-agri: #549e39;   /* Agriculteur·rice·s, éleveur·euse·s & pêcheur·euse·s */
-            --actor-ess: #c86428;    /* Acteur·rice·s de l'ESS */
-            --actor-public: #1f4e5f; /* Territoires & collectivités */
-            --actor-autre: #64748b;  /* Entreprises & artisan·e·s */
-        }
-
-        .actor-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        .actor-bg-agri { background-color: var(--actor-agri); }
-        .actor-bg-ess { background-color: var(--actor-ess); }
-        .actor-bg-public { background-color: var(--actor-public); }
-        .actor-bg-autre { background-color: var(--actor-autre); }
-
-        /* Ligne 3 : Intitulé de la mission en sans-serif net */
         .ref-mission-title {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: var(--gray-600);
-            line-height: 1.45;
+            line-height: 1.48;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -627,17 +592,32 @@
         }
 
         .ref-card.active-card .ref-mission-title {
-            -webkit-line-clamp: unset;
             display: block;
-            font-weight: 600;
+            -webkit-line-clamp: unset;
+            overflow: visible;
             color: var(--gray-800);
+            font-weight: 500;
         }
 
-        /* Accordéon déplié uniquement sur la fiche sélectionnée */
+        /* Pastilles couleur par famille d'acteur·rice·s (liste + carte + légende) */
+        .actor-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .actor-bg-agri { background-color: #549e39; }
+        .actor-bg-ess { background-color: #c86428; }
+        .actor-bg-public { background-color: #1f4e5f; }
+        .actor-bg-autre { background-color: #64748b; }
+
+        /* Accordéon déplié uniquement sur la fiche sélectionnée : Fiche récapitulative en 4 volets */
         .accordion-content {
             display: none;
-            margin-top: 0.7rem;
-            padding-top: 0.7rem;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
             border-top: 1px solid var(--gray-200);
         }
 
@@ -653,18 +633,100 @@
             font-size: 0.7rem;
             color: var(--gray-600);
             background-color: var(--gray-100);
-            padding: 0.15rem 0.5rem;
-            margin-bottom: 0.55rem;
+            border: 1px solid var(--gray-200);
+            padding: 0.14rem 0.52rem;
+            margin-bottom: 0.65rem;
         }
 
-        .ref-desc-text {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.8rem;
-            color: var(--gray-700);
-            line-height: 1.58;
-            white-space: pre-line;
+        .fiche-grid {
+            display: grid;
+            gap: 0.55rem;
             margin-bottom: 0.65rem;
+        }
+
+        .fiche-grid-top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
+        }
+
+        @media (min-width: 1080px) {
+            .fiche-grid-top.has-two {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .fiche-block {
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            padding: 0.62rem 0.75rem;
+            min-width: 0;
+        }
+
+        .fiche-block.is-highlight {
+            background-color: #f4f7f6;
+            border-color: #cddad6;
+        }
+
+        .fiche-block-label {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.69rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .fiche-block-text {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.79rem;
+            color: var(--gray-700);
+            line-height: 1.54;
             word-break: break-word;
+        }
+
+        .fiche-bullets {
+            list-style: none;
+            display: grid;
+            gap: 0.32rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.79rem;
+            color: var(--gray-700);
+            line-height: 1.5;
+        }
+
+        .fiche-bullets li {
+            position: relative;
+            padding-left: 0.85rem;
+            word-break: break-word;
+        }
+
+        .fiche-bullets li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.48rem;
+            width: 5px;
+            height: 5px;
+            background-color: var(--dix-light);
+        }
+
+        .fiche-livrables-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .fiche-livrable-pill {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.72rem;
+            color: var(--dix-dark);
+            background-color: var(--white);
+            border: 1px solid #cddad6;
+            padding: 0.16rem 0.52rem;
+            line-height: 1.35;
         }
 
         .ref-loc-box {
@@ -710,10 +772,10 @@
         }
 
         /* ==========================================================================
-           5. PANNEAU CARTE DROITE, MARQUEURS RONDS & LÉGENDE DISCRÈTE
+           5. PANNEAU CARTE DROITE (50%), MARQUEURS RONDS & LÉGENDE DISCRÈTE
            ========================================================================== */
         .map-pane {
-            flex: 1;
+            flex: 1 1 50%;
             position: relative;
             min-width: 0;
             min-height: 0;
@@ -730,9 +792,9 @@
             z-index: 1;
         }
 
-        /* Fond de carte adouci pour faire ressortir les points ronds sans bruit routier */
-        .dix-osm-tiles {
-            filter: grayscale(100%) opacity(50%) contrast(1.04);
+        /* Filtre appliqué sur le plan complet des tuiles (élimine le bug de carré gris GPU sur tuile isolée) */
+        #map .leaflet-tile-pane {
+            filter: grayscale(100%) opacity(52%) contrast(1.04);
         }
 
         /* Points ronds colorés par typologie d'acteur·rice·s */
@@ -878,6 +940,8 @@
         @media (max-width: 860px) {
             .sidebar {
                 width: 100%;
+                flex: 1 1 100%;
+                min-width: 0;
                 max-width: none;
                 border-right: none;
             }
@@ -1001,9 +1065,8 @@
                         <line x1="8" y1="2" x2="8" y2="18"/>
                         <line x1="16" y1="6" x2="16" y2="22"/>
                     </svg>
-                    Explorer les missions
+                    <span id="missionTitleText" aria-live="polite">Explorer les missions</span>
                 </h1>
-                <span id="resultsCount" class="count-pill hidden" aria-live="polite"></span>
             </div>
 
             <div class="controls-row">
@@ -1225,35 +1288,84 @@
                 });
             }
 
-            /* Bascule mobile Liste / Carte */
-            const workspace = document.getElementById('workspace');
+            /* Bascule Liste / Carte sur mobile */
             const tabListBtn = document.getElementById('tabListBtn');
             const tabMapBtn = document.getElementById('tabMapBtn');
-            let map = null;
+            const workspace = document.getElementById('workspace');
 
-            function setMobileView(mode) {
-                const showMap = mode === 'map';
-                workspace.classList.toggle('mobile-show-map', showMap);
-                workspace.classList.toggle('mobile-show-list', !showMap);
-                tabMapBtn.classList.toggle('is-active', showMap);
-                tabListBtn.classList.toggle('is-active', !showMap);
-                tabMapBtn.setAttribute('aria-selected', String(showMap));
-                tabListBtn.setAttribute('aria-selected', String(!showMap));
-                if (showMap && map) {
-                    setTimeout(function () { map.invalidateSize(); }, 80);
-                }
+            if (tabListBtn && tabMapBtn && workspace) {
+                tabListBtn.addEventListener('click', function () {
+                    workspace.classList.add('mobile-show-list');
+                    workspace.classList.remove('mobile-show-map');
+                    tabListBtn.classList.add('is-active');
+                    tabMapBtn.classList.remove('is-active');
+                    tabListBtn.setAttribute('aria-selected', 'true');
+                    tabMapBtn.setAttribute('aria-selected', 'false');
+                });
+                tabMapBtn.addEventListener('click', function () {
+                    workspace.classList.add('mobile-show-map');
+                    workspace.classList.remove('mobile-show-list');
+                    tabMapBtn.classList.add('is-active');
+                    tabListBtn.classList.remove('is-active');
+                    tabMapBtn.setAttribute('aria-selected', 'true');
+                    tabListBtn.setAttribute('aria-selected', 'false');
+                    setTimeout(function () {
+                        if (map) map.invalidateSize();
+                    }, 60);
+                });
             }
 
-            tabListBtn.addEventListener('click', function () { setMobileView('list'); });
-            tabMapBtn.addEventListener('click', function () { setMobileView('map'); });
-
-            /* Source Google Sheets (Onglet Références) */
+            /* Source Google Sheets (Onglet ExportPublic — compatible avec les 4 colonnes Fiche Projet optionnelles O..R) */
             const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSm_4bPCRFK_gGVkxP-ZeTHzLauhQtqNg_zG2chKNuY8-iyDAuHjc_CQbpBCU4LY9-GRi1579CsUkhr/pub?gid=917397259&single=true&output=csv";
             const COLS = {
                 ANNEE: 0, REGION: 1, LOGO: 2, CLIENT: 3, TYPE: 4, CATEGORIE: 5,
-                TITRE: 6, DESC: 7, ADRESSE: 8, CP: 9, VILLE: 10, LAT: 11, LNG: 12, LIVRABLE: 13
+                TITRE: 6, DESC: 7, ADRESSE: 8, CP: 9, VILLE: 10, LAT: 11, LNG: 12,
+                LIVRABLE: 13, FICHE_STRUCTURE: 14, FICHE_ENJEUX: 15, FICHE_REPONSE: 16, FICHE_LIVRABLES: 17
             };
 
+            /* Analyse une fiche mission : lit les 4 colonnes dédiées (si présentes) ou détecte les balises [STRUCTURE]/[ENJEUX]/[MISSION]/[LIVRABLES] */
+            function parseFicheMission(rawDesc, colStructure, colEnjeux, colReponse, colLivrables) {
+                let structure = (colStructure || '').trim();
+                let enjeux = (colEnjeux || '').trim();
+                let reponse = (colReponse || '').trim();
+                let livrablesRaw = (colLivrables || '').trim();
+                const text = (rawDesc || '').trim();
+
+                if (!structure && !enjeux && !reponse && /\[(STRUCTURE|ENJEUX|MISSION|LIVRABLES)\]/i.test(text)) {
+                    const extract = function (tag) {
+                        const re = new RegExp('\\[' + tag + '\\]([\\s\\S]*?)(?=\\[(?:STRUCTURE|ENJEUX|MISSION|LIVRABLES)\\]|$)', 'i');
+                        const m = text.match(re);
+                        return m ? m[1].trim() : '';
+                    };
+                    structure = extract('STRUCTURE');
+                    enjeux = extract('ENJEUX');
+                    reponse = extract('MISSION');
+                    if (!livrablesRaw) livrablesRaw = extract('LIVRABLES');
+                }
+
+                if (!reponse) {
+                    reponse = text || 'Mission d\'ingénierie territoriale réalisée par la coopérative DIX.';
+                }
+
+                const reponsePoints = reponse
+                    .split(/\r?\n|•/)
+                    .map(function (line) { return line.replace(/^\s*[-–*]\s*/, '').trim(); })
+                    .filter(Boolean);
+
+                const livrablesList = livrablesRaw
+                    ? livrablesRaw.split(/[;\n•]+/).map(function (s) { return s.replace(/^\s*[-–*]\s*/, '').trim(); }).filter(Boolean)
+                    : [];
+
+                return {
+                    hasFullFiche: Boolean(structure || enjeux || livrablesList.length > 0),
+                    structure: structure,
+                    enjeux: enjeux,
+                    reponsePoints: reponsePoints,
+                    livrables: livrablesList
+                };
+            }
+
+            let map = null;
             let allData = [];
             let markersLayer = null;
             let activeMarker = null;
@@ -1412,18 +1524,36 @@
                 if (baseTileLayer) {
                     map.removeLayer(baseTileLayer);
                 }
+                let permanentTileErrors = 0;
                 baseTileLayer = L.tileLayer(cfg.url, {
                     attribution: cfg.attribution,
-                    className: 'dix-osm-tiles',
                     maxNativeZoom: 18,
-                    maxZoom: 19
+                    maxZoom: 19,
+                    keepBuffer: 4,
+                    updateWhenZooming: false
                 }).addTo(map);
 
                 const switchBtn = document.getElementById('switchBasemapBtn');
                 if (switchBtn) switchBtn.textContent = cfg.label;
 
-                baseTileLayer.once('tileerror', function () {
-                    if (currentBasemapKey === 'ign') {
+                /* Relance automatique d'une tuile isolée non chargée avant tout basculement de fond */
+                baseTileLayer.on('tileerror', function (errEvent) {
+                    const tile = errEvent && errEvent.tile;
+                    if (tile) {
+                        tile._retryCount = (tile._retryCount || 0) + 1;
+                        if (tile._retryCount <= 2) {
+                            const origSrc = tile.getAttribute('src') || '';
+                            if (origSrc) {
+                                setTimeout(function () {
+                                    const sep = origSrc.indexOf('?') !== -1 ? '&' : '?';
+                                    tile.src = origSrc.replace(/([?&])_r=\d+/, '') + sep + '_r=' + tile._retryCount;
+                                }, 300 * tile._retryCount);
+                            }
+                            return;
+                        }
+                    }
+                    permanentTileErrors += 1;
+                    if (currentBasemapKey === 'ign' && permanentTileErrors >= 4) {
                         setBasemap('osmfr');
                     }
                 });
@@ -1433,9 +1563,9 @@
                 if (typeof L === 'undefined') return;
                 map = L.map('map', {
                     zoomControl: false,
-                    zoomSnap: 0.25,
-                    zoomDelta: 0.5
-                }).setView([46.9, 2.6], 5.75);
+                    zoomSnap: 1,
+                    zoomDelta: 1
+                }).setView([46.7, 2.5], 6);
 
                 setBasemap('ign');
 
@@ -1466,7 +1596,7 @@
                     if (layer instanceof L.Marker) bounds.push(layer.getLatLng());
                 });
                 if (bounds.length === 0) {
-                    map.flyTo([46.9, 2.6], 5.75, { duration: 0.9 });
+                    map.flyTo([46.7, 2.5], 6, { duration: 0.9 });
                 } else if (bounds.length === 1) {
                     map.flyTo(bounds[0], 9, { duration: 0.9 });
                 } else {
@@ -1564,7 +1694,7 @@
 
             function renderResults(data) {
                 const listContainer = document.getElementById('resultsList');
-                const countEl = document.getElementById('resultsCount');
+                const titleTextEl = document.getElementById('missionTitleText');
 
                 listContainer.innerHTML = '';
                 if (markersLayer) markersLayer.clearLayers();
@@ -1573,8 +1703,15 @@
                     activeMarker = null;
                 }
 
-                countEl.textContent = data.length + ' mission' + (data.length > 1 ? 's' : '');
-                countEl.classList.remove('hidden');
+                if (titleTextEl) {
+                    if (data.length === 0) {
+                        titleTextEl.textContent = 'Explorer les missions (0)';
+                    } else if (data.length === 1) {
+                        titleTextEl.textContent = 'Explorer 1 mission';
+                    } else {
+                        titleTextEl.textContent = 'Explorer les ' + data.length + ' missions';
+                    }
+                }
 
                 if (data.length === 0) {
                     const emptyBox = document.createElement('div');
@@ -1692,10 +1829,90 @@
                     actorTag.appendChild(document.createTextNode(item.typePorteur));
                     acc.appendChild(actorTag);
 
-                    const descP = document.createElement('p');
-                    descP.className = 'ref-desc-text';
-                    descP.textContent = (item.desc || 'Mission d\'ingénierie territoriale réalisée par la coopérative DIX.').replace(/(^|\n)\s*-\s*/g, '$1• ');
-                    acc.appendChild(descP);
+                    /* Fiche récapitulative structurée (4 volets dès qu'enrichis, repli propre sur la mission actuelle sinon) */
+                    const ficheWrap = document.createElement('div');
+                    ficheWrap.className = 'fiche-grid';
+                    const f = item.fiche;
+
+                    if (f.structure || f.enjeux) {
+                        const topGrid = document.createElement('div');
+                        topGrid.className = 'fiche-grid-top' + (f.structure && f.enjeux ? ' has-two' : '');
+
+                        if (f.structure) {
+                            const bStruct = document.createElement('div');
+                            bStruct.className = 'fiche-block';
+                            const lbl1 = document.createElement('span');
+                            lbl1.className = 'fiche-block-label';
+                            lbl1.textContent = 'La structure';
+                            const p1 = document.createElement('p');
+                            p1.className = 'fiche-block-text';
+                            p1.textContent = f.structure;
+                            bStruct.appendChild(lbl1);
+                            bStruct.appendChild(p1);
+                            topGrid.appendChild(bStruct);
+                        }
+
+                        if (f.enjeux) {
+                            const bEnjeux = document.createElement('div');
+                            bEnjeux.className = 'fiche-block';
+                            const lbl2 = document.createElement('span');
+                            lbl2.className = 'fiche-block-label';
+                            lbl2.textContent = 'Problématique & enjeux';
+                            const p2 = document.createElement('p');
+                            p2.className = 'fiche-block-text';
+                            p2.textContent = f.enjeux;
+                            bEnjeux.appendChild(lbl2);
+                            bEnjeux.appendChild(p2);
+                            topGrid.appendChild(bEnjeux);
+                        }
+
+                        ficheWrap.appendChild(topGrid);
+                    }
+
+                    const bMission = document.createElement('div');
+                    bMission.className = 'fiche-block' + (f.hasFullFiche ? ' is-highlight' : '');
+                    const lbl3 = document.createElement('span');
+                    lbl3.className = 'fiche-block-label';
+                    lbl3.textContent = 'Mission confiée à DIX';
+                    bMission.appendChild(lbl3);
+
+                    if (f.reponsePoints.length > 1) {
+                        const ul = document.createElement('ul');
+                        ul.className = 'fiche-bullets';
+                        f.reponsePoints.forEach(function (pt) {
+                            const li = document.createElement('li');
+                            li.textContent = pt;
+                            ul.appendChild(li);
+                        });
+                        bMission.appendChild(ul);
+                    } else {
+                        const p3 = document.createElement('p');
+                        p3.className = 'fiche-block-text';
+                        p3.textContent = f.reponsePoints[0] || '';
+                        bMission.appendChild(p3);
+                    }
+                    ficheWrap.appendChild(bMission);
+
+                    if (f.livrables.length > 0) {
+                        const bLivr = document.createElement('div');
+                        bLivr.className = 'fiche-block';
+                        const lbl4 = document.createElement('span');
+                        lbl4.className = 'fiche-block-label';
+                        lbl4.textContent = 'Livrables proposés';
+                        const pillsWrap = document.createElement('div');
+                        pillsWrap.className = 'fiche-livrables-list';
+                        f.livrables.forEach(function (lv) {
+                            const pill = document.createElement('span');
+                            pill.className = 'fiche-livrable-pill';
+                            pill.textContent = lv;
+                            pillsWrap.appendChild(pill);
+                        });
+                        bLivr.appendChild(lbl4);
+                        bLivr.appendChild(pillsWrap);
+                        ficheWrap.appendChild(bLivr);
+                    }
+
+                    acc.appendChild(ficheWrap);
 
                     const locParts = [item.adresse, [item.cp, item.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
                     if (locParts || item.region) {
@@ -1792,10 +2009,11 @@
                 listContainer.appendChild(fragment);
 
                 if (map && bounds.length > 0) {
+                    map.invalidateSize(false);
                     if (bounds.length === 1) {
                         map.setView(bounds[0], 9);
                     } else {
-                        map.fitBounds(bounds, { padding: [32, 32], maxZoom: 11 });
+                        map.fitBounds(bounds, { padding: [28, 28], maxZoom: 11 });
                     }
                 }
             }
@@ -1893,6 +2111,13 @@
                             const adresse = (row[COLS.ADRESSE] || '').trim();
                             const cp = (row[COLS.CP] || '').trim();
                             const city = (row[COLS.VILLE] || '').trim();
+                            const fiche = parseFicheMission(
+                                desc,
+                                row[COLS.FICHE_STRUCTURE],
+                                row[COLS.FICHE_ENJEUX],
+                                row[COLS.FICHE_REPONSE],
+                                row[COLS.FICHE_LIVRABLES]
+                            );
 
                             return {
                                 id: idx,
@@ -1905,6 +2130,7 @@
                                 category: category,
                                 title: title,
                                 desc: desc,
+                                fiche: fiche,
                                 adresse: adresse,
                                 cp: cp,
                                 city: city,
@@ -1914,7 +2140,11 @@
                                 displayLat: hasCoords ? lat : 0,
                                 displayLng: hasCoords ? lng : 0,
                                 docUrl: cleanUrl(row[COLS.LIVRABLE]),
-                                searchNorm: normalizeStr([client, category, typePorteur, title, desc, adresse, city, region].join(' '))
+                                searchNorm: normalizeStr([
+                                    client, category, typePorteur, title, desc,
+                                    fiche.structure, fiche.enjeux, fiche.livrables.join(' '),
+                                    adresse, city, region
+                                ].join(' '))
                             };
                         }).filter(Boolean);
 
@@ -1943,9 +2173,12 @@
                         document.getElementById('loader').classList.add('hidden');
                         document.getElementById('resultsList').classList.remove('hidden');
 
+                        if (map) {
+                            map.invalidateSize(false);
+                        }
                         applyFilters();
                         if (map) {
-                            setTimeout(function () { map.invalidateSize(); }, 80);
+                            setTimeout(function () { map.invalidateSize(false); }, 180);
                         }
                     })
                     .catch(function () {
