@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertises &amp; Solutions | DIX Coop</title>
+    <meta name="description" content="Découvrez l'approche intégrée de la coopérative DIX sur chaque maillon des systèmes agricoles et alimentaires territoriaux : méthodologies, livrables et cas d'application.">
+
+    <!-- Favicon vectoriel carré intégré (0 requête réseau) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23405F59'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='28'>DIX</text></svg>">
+
+    <!-- Police identitaire Oswald (2 graisses uniquement) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIABLES & BASE SOBRE (Angles vifs / Cohérence avec index.html)
+           ========================================================================== */
+        :root {
+            --dix-dark: #405F59;
+            --dix-dark-deep: #2c433f;
+            --dix-light: #549e39;
+            --dix-accent-on-dark: #88c470;
+            --dix-bg: #f9fafb;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: var(--gray-700);
+            background-color: var(--dix-bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--dix-light);
+            outline-offset: 4px;
+        }
+
+        .font-oswald {
+            font-family: 'Oswald', system-ui, -apple-system, sans-serif;
+        }
+
+        .container-nav,
+        .container-lg {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .container-narrow {
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION PRINCIPALE MULTI-PAGES
+           ========================================================================== */
+        .glass-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+
+        .brand-box {
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            color: var(--dix-dark);
+            border: 2px solid var(--dix-dark);
+            padding: 0.1rem 0.55rem;
+            transition: background-color 0.2s, color 0.2s;
+            display: inline-block;
+            line-height: 1.15;
+        }
+
+        .brand-box:hover {
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--gray-700);
+            transition: color 0.2s;
+            padding: 0.2rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--dix-light);
+        }
+
+        .nav-link.active {
+            color: var(--dix-dark);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--dix-light);
+        }
+
+        .nav-cta {
+            background-color: var(--dix-dark);
+            color: var(--white);
+            padding: 0.6rem 1.35rem;
+            letter-spacing: 0.06em;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--dix-light);
+            transform: translateY(-1px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--dix-dark);
+            padding: 0.4rem 0.75rem;
+            color: var(--dix-dark);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+        }
+
+        @media (max-width: 860px) {
+            .menu-btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1.25rem 1.5rem 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--gray-200);
+                box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            }
+            .nav-links.open { display: flex; }
+        }
+
+        /* ==========================================================================
+           3. EN-TÊTE / HERO FOND VERT TRAMÉ (0 Ko d'image)
+           ========================================================================== */
+        .page-hero {
+            position: relative;
+            background-color: var(--dix-dark);
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(25, 40, 37, 0.2) 0%, rgba(44, 67, 63, 0.5) 100%);
+            background-size: 28px 28px, 100% 100%;
+            color: var(--white);
+            padding: 4.5rem 0 6rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            padding: 0.3rem 0.95rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+            font-weight: 400;
+            line-height: 1.15;
+            text-transform: uppercase;
+            max-width: 52rem;
+            margin: 0 auto 1.25rem;
+        }
+
+        .hero-accent {
+            color: var(--dix-accent-on-dark);
+            font-weight: 500;
+        }
+
+        .page-hero p {
+            font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 46rem;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .hero-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+            pointer-events: none;
+        }
+
+        .hero-wave svg {
+            display: block;
+            width: 100%;
+            height: 42px;
+        }
+
+        /* ==========================================================================
+           4. EXPLORATEUR INTERACTIF DES EXPERTISES & VISIONNEUSE DE LIVRABLES
+           ========================================================================== */
+        .section-explorer {
+            padding: 3.5rem 0 5rem;
+            background-color: var(--gray-50);
+        }
+
+        .rail-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--dix-light);
+        }
+
+        .rail-hint {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            font-style: italic;
+        }
+
+        .chain-rail {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 980px) {
+            .chain-rail {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+                scroll-snap-type: x mandatory;
+            }
+            .rail-btn {
+                min-width: 148px;
+                scroll-snap-align: start;
+            }
+        }
+
+        .rail-btn {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-700);
+            padding: 0.85rem 0.65rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.55rem;
+            min-height: 92px;
+            transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+        }
+
+        .rail-btn:hover {
+            border-color: var(--dix-dark);
+            transform: translateY(-2px);
+        }
+
+        .rail-btn.is-active {
+            background-color: var(--dix-dark);
+            border-color: var(--dix-dark);
+            color: var(--white);
+            box-shadow: 0 8px 20px -6px rgba(64, 95, 89, 0.35);
+        }
+
+        .rail-btn-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .rail-num {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--gray-400);
+        }
+
+        .rail-btn.is-active .rail-num {
+            color: var(--dix-accent-on-dark);
+        }
+
+        .rail-icon {
+            width: 1.15rem;
+            height: 1.15rem;
+            color: var(--dix-dark);
+        }
+
+        .rail-btn.is-active .rail-icon {
+            color: var(--dix-accent-on-dark);
+        }
+
+        .rail-label {
+            font-size: 0.84rem;
+            font-weight: 500;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Barre des 3 expertises transversales */
+        .transverse-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 0.85rem;
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1.75rem;
+        }
+
+        .transverse-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-right: 0.35rem;
+        }
+
+        .transverse-btn {
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            color: var(--dix-dark);
+            padding: 0.4rem 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+        }
+
+        .transverse-btn:hover {
+            border-color: var(--dix-dark);
+        }
+
+        .transverse-btn.is-active {
+            background-color: var(--dix-dark);
+            border-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        /* Planche d'ingénierie active (3 colonnes garanties sans écrasement) */
+        .workbench {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.06);
+        }
+
+        .workbench-head {
+            padding: 1.6rem 1.75rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.25rem;
+            background-color: var(--white);
+        }
+
+        .workbench-title-wrap {
+            max-width: 46rem;
+            min-width: 0;
+        }
+
+        .workbench-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.76rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dix-light);
+            margin-bottom: 0.35rem;
+        }
+
+        .workbench-title {
+            font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            line-height: 1.15;
+            margin-bottom: 0.4rem;
+        }
+
+        .workbench-tagline {
+            font-size: 0.98rem;
+            color: var(--gray-600);
+            font-style: italic;
+        }
+
+        .workbench-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.85rem;
+        }
+
+        .workbench-chip {
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-600);
+            padding: 0.2rem 0.55rem;
+        }
+
+        .workbench-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .step-nav-btn {
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-300);
+            color: var(--dix-dark);
+            padding: 0.5rem 0.9rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+        }
+
+        .step-nav-btn:hover {
+            background-color: var(--dix-dark);
+            border-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .workbench-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        @media (min-width: 1024px) {
+            .workbench-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
+            }
+            .workbench-col + .workbench-col {
+                border-left: 1px solid var(--gray-200);
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .workbench-col + .workbench-col {
+                border-top: 1px solid var(--gray-200);
+            }
+        }
+
+        .workbench-col {
+            padding: 1.6rem 1.65rem;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .workbench-col.col-alt {
+            background-color: var(--gray-50);
+        }
+
+        .col-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.55rem;
+            margin-bottom: 1.1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .col-title {
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+        }
+
+        .col-badge {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 0.12rem 0.45rem;
+        }
+
+        /* Colonne 1 : Méthode en 3 temps + image optionnelle sous la méthode */
+        .method-intro {
+            font-size: 0.92rem;
+            color: var(--gray-600);
+            line-height: 1.62;
+            margin-bottom: 1.25rem;
+        }
+
+        .method-steps {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .method-step {
+            display: grid;
+            grid-template-columns: 2rem minmax(0, 1fr);
+            gap: 0.7rem;
+            align-items: start;
+            padding: 0.75rem;
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-200);
+        }
+
+        .method-step-num {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--dix-dark);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .method-step h4 {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.15rem;
+        }
+
+        .method-step p {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            color: var(--gray-600);
+            line-height: 1.45;
+        }
+
+        .method-media {
+            margin-top: 1rem;
+            border: 1px solid var(--gray-200);
+            background-color: var(--gray-50);
+            padding: 0.4rem;
+        }
+
+        .method-media img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 240px;
+            object-fit: contain;
+        }
+
+        /* Colonne 2 : Livrables, Plans, Images & Documents */
+        .deliv-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .deliv-card {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 0.9rem 1rem;
+            transition: border-color 0.18s, box-shadow 0.18s;
+        }
+
+        .deliv-card:hover {
+            border-color: var(--dix-dark);
+            box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.08);
+        }
+
+        .deliv-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .deliv-type {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.12rem 0.45rem;
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .deliv-format {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.68rem;
+            color: var(--gray-500);
+        }
+
+        .deliv-title {
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            line-height: 1.25;
+            margin-bottom: 0.25rem;
+        }
+
+        .deliv-desc {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            color: var(--gray-600);
+            line-height: 1.45;
+            margin-bottom: 0.7rem;
+        }
+
+        .deliv-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .deliv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.32rem 0.68rem;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border: 1px solid var(--gray-300);
+            background-color: var(--gray-50);
+            color: var(--dix-dark);
+            cursor: pointer;
+            transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+        }
+
+        .deliv-btn:hover {
+            background-color: var(--dix-dark);
+            border-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .deliv-note {
+            margin-top: 0.9rem;
+            font-size: 0.76rem;
+            color: var(--gray-500);
+            font-style: italic;
+        }
+
+        /* Colonne 3 : Références connectées en direct au Google Sheet */
+        .refs-Controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .pager-btn {
+            width: 1.65rem;
+            height: 1.65rem;
+            border: 1px solid var(--gray-300);
+            background-color: var(--white);
+            color: var(--dix-dark);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .pager-btn:hover:not(:disabled) {
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .pager-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        .pager-count {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.72rem;
+            color: var(--gray-500);
+            min-width: 3.1rem;
+            text-align: center;
+        }
+
+        .ref-list {
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .ref-item {
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            padding: 0.75rem 0.85rem;
+            cursor: pointer;
+            min-width: 0;
+            transition: border-color 0.18s, background-color 0.18s;
+        }
+
+        .ref-item:hover {
+            border-color: var(--gray-400);
+            background-color: var(--white);
+        }
+
+        .ref-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .ref-logo-box {
+            width: 2.75rem;
+            height: 2.75rem;
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .ref-logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .ref-initial {
+            font-size: 1.05rem;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+
+        .ref-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ref-meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.2rem;
+            min-width: 0;
+        }
+
+        .ref-client {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .ref-year {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 0.08rem 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .ref-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.77rem;
+            color: var(--gray-600);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        .mission-desc {
+            margin-top: 0.65rem;
+            padding: 0.65rem 0.75rem;
+            border-top: 1px solid var(--gray-200);
+            background-color: var(--white);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.76rem;
+            color: var(--gray-600);
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .ref-footer-bar {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .sheet-sync-pill {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .sync-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--dix-light);
+            display: inline-block;
+        }
+
+        .all-refs-link {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+            transition: color 0.18s;
+        }
+
+        .all-refs-link:hover {
+            color: var(--dix-light);
+        }
+
+        /* Visionneuse modale : Descriptif en 3 blocs + Image/Plan juste en dessous (0 Ko au chargement) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.72);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .modal-window {
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            width: 100%;
+            max-width: 58rem;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+        }
+
+        .modal-bar {
+            padding: 1rem 1.35rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background-color: var(--gray-50);
+        }
+
+        .modal-bar-title {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+        }
+
+        .modal-close {
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+            padding: 0.35rem 0.75rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: var(--dix-dark);
+            color: var(--white);
+            border-color: var(--dix-dark);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: var(--white);
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .modal-frame {
+            width: 100%;
+            height: 56vh;
+            border: 1px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+
+        .modal-img {
+            display: block;
+            max-width: 100%;
+            max-height: 58vh;
+            margin: 0 auto;
+            border: 1px solid var(--gray-200);
+        }
+
+        .modal-visual-wrap {
+            border: 1px solid var(--gray-200);
+            background-color: var(--gray-50);
+            padding: 0.85rem;
+        }
+
+        .modal-visual-label {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 0.6rem;
+        }
+
+        .blueprint-sheet {
+            border: 1px solid var(--gray-300);
+            background-color: #f4f7f6;
+            background-image: radial-gradient(rgba(64, 95, 89, 0.16) 1px, transparent 1px);
+            background-size: 18px 18px;
+            padding: 1.4rem;
+        }
+
+        .blueprint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.85rem;
+            margin-top: 0.9rem;
+        }
+
+        .blueprint-box {
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            padding: 0.85rem;
+        }
+
+        .blueprint-box strong {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .blueprint-box span {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            color: var(--gray-600);
+            line-height: 1.4;
+            display: block;
+        }
+
+        .modal-foot {
+            padding: 0.95rem 1.35rem;
+            border-top: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        /* ==========================================================================
+           5. APPEL À L'ACTION & FOOTER
+           ========================================================================== */
+        .section-cta {
+            padding: 4.5rem 0;
+            background-color: var(--white);
+            border-top: 1px solid var(--gray-200);
+            text-align: center;
+        }
+
+        .section-cta h2 {
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 400;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-cta p {
+            color: var(--gray-600);
+            font-style: italic;
+            max-width: 38rem;
+            margin: 0 auto 2rem;
+            font-size: 1.08rem;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background-color: var(--dix-dark);
+            color: var(--white);
+            font-size: 0.98rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 0.9rem 2.1rem;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .btn-dark:hover {
+            background-color: var(--dix-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            border: 2px solid var(--dix-dark);
+            color: var(--dix-dark);
+            background: var(--white);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 0.85rem 1.9rem;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .site-footer {
+            background-color: var(--gray-900);
+            color: var(--gray-400);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--gray-800);
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 820px) {
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1.1fr; gap: 3rem; }
+        }
+
+        .footer-logo {
+            font-size: 1.75rem;
+            font-weight: 500;
+            border: 2px solid var(--gray-600);
+            color: var(--white);
+            padding: 0.1rem 0.65rem;
+            display: inline-block;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--gray-300);
+            max-width: 24rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-address {
+            font-style: normal;
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-list {
+            display: grid;
+            gap: 0.65rem;
+            font-size: 0.88rem;
+        }
+
+        .footer-list a:hover {
+            color: var(--white);
+        }
+
+        .legal-card {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(31, 41, 55, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.84rem;
+            color: var(--gray-400);
+        }
+
+        .footer-bottom {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-800);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION PRINCIPALE MULTI-PAGES -->
+    <nav class="glass-nav" aria-label="Navigation principale">
+        <div class="container-nav nav-inner">
+            <a href="index.html" class="font-oswald brand-box" aria-label="DIX — Retour à l'accueil">DIX</a>
+
+            <button type="button" class="font-oswald menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">
+                Menu
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+            <div class="font-oswald nav-links" id="mainNav">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="expertises.html" class="nav-link active" aria-current="page">Expertises</a>
+                <a href="references.html" class="nav-link">Références</a>
+                <a href="outils.html" class="nav-link">Outils</a>
+                <a href="eclairages.html" class="nav-link">Éclairages</a>
+                <a href="collectif.html" class="nav-link">La Coopérative</a>
+                <a href="index.html#contact" class="nav-cta">Nous contacter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- EN-TÊTE / HERO SUR FOND VERT TRAMÉ -->
+    <header class="page-hero">
+        <div class="container-narrow">
+            <span class="font-oswald hero-pill">Ingénierie &amp; Assistance à Maîtrise d'Ouvrage</span>
+            <h1 class="font-oswald">
+                Structurer chaque maillon des <span class="hero-accent">systèmes alimentaires territoriaux</span>
+            </h1>
+            <p>
+                Notre spécificité ne réside pas dans le conseil théorique isolant une problématique, mais dans une ingénierie opérationnelle de terrain. Nous concevons et accompagnons des solutions concrètes d'un bout à l'autre de la chaîne, de l'idée au projet.
+            </p>
+        </div>
+
+        <div class="hero-wave" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <polygon points="0,120 1200,120 1200,75 0,120" fill="#f9fafb"></polygon>
+            </svg>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL : EXPLORATEUR INTERACTIF DE LA CHAÎNE DE VALEUR -->
+    <main class="section-explorer">
+        <div class="container-lg">
+
+            <!-- 1. SÉLECTEUR VISUEL DES 7 MAILLONS -->
+            <div class="rail-header">
+                <span class="font-oswald eyebrow">1. Chaîne de valeur agricole &amp; alimentaire</span>
+                <span class="rail-hint">Sélectionnez un maillon (ou utilisez les flèches &larr; / &rarr;) pour explorer méthode, livrables et missions</span>
+            </div>
+
+            <div class="chain-rail" id="chainRail" role="tablist" aria-label="Maillons de la chaîne de valeur"></div>
+
+            <!-- 2. BRIQUES D'INGÉNIERIE TRANSVERSALE -->
+            <div class="transverse-bar" id="transverseBar" role="tablist" aria-label="Expertises transversales">
+                <span class="font-oswald transverse-tag">Approche transversale :</span>
+            </div>
+
+            <!-- 3. PLANCHE D'EXPERTISE DYNAMIQUE (Méthode + Livrables/Plans + Références Google Sheet) -->
+            <section class="workbench" id="workbench" aria-live="polite">
+                <div class="workbench-head">
+                    <div class="workbench-title-wrap">
+                        <span class="font-oswald workbench-kicker" id="wbKicker">Maillon 01 / 07</span>
+                        <h2 class="font-oswald workbench-title" id="wbTitle">Foncier &amp; Production Agricole</h2>
+                        <p class="workbench-tagline" id="wbTagline"></p>
+                        <div class="font-oswald workbench-tags" id="wbTags"></div>
+                    </div>
+                    <div class="workbench-nav">
+                        <button type="button" class="font-oswald step-nav-btn" id="prevStepBtn">&larr; Précédent</button>
+                        <button type="button" class="font-oswald step-nav-btn" id="nextStepBtn">Suivant &rarr;</button>
+                    </div>
+                </div>
+
+                <div class="workbench-grid">
+                    <!-- COLONNE 1 : MÉTHODOLOGIE EN 3 TEMPS (+ IMAGE OPTIONNELLE) -->
+                    <div class="workbench-col">
+                        <div>
+                            <div class="col-head">
+                                <h3 class="font-oswald col-title">1. Notre méthode terrain</h3>
+                                <span class="col-badge" id="wbMethodBadge">3 temps</span>
+                            </div>
+                            <p class="method-intro" id="wbIntro"></p>
+                            <div class="method-steps" id="wbSteps"></div>
+                            <figure class="method-media hidden" id="wbMethodMedia"></figure>
+                        </div>
+                    </div>
+
+                    <!-- COLONNE 2 : LIVRABLES, PLANS, IMAGES & DOCUMENTS -->
+                    <div class="workbench-col col-alt">
+                        <div>
+                            <div class="col-head">
+                                <h3 class="font-oswald col-title">2. Livrables, plans &amp; documents</h3>
+                                <span class="col-badge" id="wbDelivBadge">Extraits types</span>
+                            </div>
+                            <div class="deliv-list" id="wbDeliverables"></div>
+                        </div>
+                        <p class="deliv-note">
+                            Extraits anonymisés, plans fonctionnels et outils types issus des missions réalisées par la coopérative.
+                        </p>
+                    </div>
+
+                    <!-- COLONNE 3 : CAS D'APPLICATION CONNECTÉS AU GOOGLE SHEET -->
+                    <div class="workbench-col">
+                        <div>
+                            <div class="col-head">
+                                <h3 class="font-oswald col-title">3. Cas d'application</h3>
+                                <div class="refs-Controls">
+                                    <button type="button" class="pager-btn" id="refPrevBtn" aria-label="Missions précédentes" disabled>&lsaquo;</button>
+                                    <span class="pager-count" id="refPageInfo">...</span>
+                                    <button type="button" class="pager-btn" id="refNextBtn" aria-label="Missions suivantes" disabled>&rsaquo;</button>
+                                </div>
+                            </div>
+                            <div class="ref-list" id="wbRefs">
+                                <p style="font-size:0.8rem;color:var(--gray-400);font-style:italic;">Synchronisation avec le tableau de références...</p>
+                            </div>
+                        </div>
+
+                        <div class="ref-footer-bar">
+                            <span class="sheet-sync-pill" id="sheetSyncStatus">
+                                <span class="sync-dot"></span> Base références en direct
+                            </span>
+                            <a href="references.html" id="wbAllRefsLink" class="font-oswald all-refs-link">
+                                Carte interactive &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- CALL TO ACTION -->
+    <section class="section-cta">
+        <div class="container-narrow">
+            <h2 class="font-oswald">Besoin d'un accompagnement sur mesure ?</h2>
+            <p>
+                Notre collectif mobilise les compétences adaptées à l'échelle et au degré de maturité de votre projet territorial.
+            </p>
+            <div class="cta-actions">
+                <a href="index.html#contact" class="font-oswald btn-dark">
+                    Solliciter la coopérative
+                </a>
+                <a href="references.html" class="font-oswald btn-outline">
+                    Explorer la carte de nos références &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container-lg">
+            <div class="footer-grid">
+                <div>
+                    <span class="font-oswald footer-logo">DIX</span>
+                    <p class="footer-desc">
+                        La coopérative d'ingénierie et d'assistance à maîtrise d'ouvrage dédiée à la relocalisation des systèmes agricoles et alimentaires territoriaux.
+                    </p>
+                    <address class="footer-address">
+                        <span>6 Grande Rue, 77320 Chartronges</span>
+                        <span><a href="mailto:contact@dix.coop">contact@dix.coop</a></span>
+                    </address>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="font-oswald">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="expertises.html">Expertises &amp; Solutions</a></li>
+                        <li><a href="references.html">Carte des Références</a></li>
+                        <li><a href="outils.html">Outils &amp; Lab</a></li>
+                        <li><a href="eclairages.html">Éclairages</a></li>
+                        <li><a href="collectif.html">La Coopérative (CAE)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="font-oswald">Informations légales</h4>
+                    <ul class="footer-list">
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    </ul>
+                    <div class="legal-card">
+                        <strong class="font-oswald" style="color: #fff; display: block; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.2rem;">SCOP SAS</strong>
+                        à capital variable (Forme CAE)<br>
+                        SIREN 830 937 710
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="current-year">2026</span> DIX Coop. Tous droits réservés.</span>
+                <span>Site éco-conçu &bull; Sans cookie ni traqueur</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VISIONNEUSE MODALE : DESCRIPTIF EN 3 BLOCS + IMAGE/PLAN JUSTE EN DESSOUS (0 Ko au chargement) -->
+    <div class="modal-backdrop hidden" id="docModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-window">
+            <div class="modal-bar">
+                <div>
+                    <span class="font-oswald eyebrow" id="modalType" style="margin-bottom:0;">Extrait de livrable</span>
+                    <h3 class="font-oswald modal-bar-title" id="modalTitle">Aperçu</h3>
+                </div>
+                <button type="button" class="font-oswald modal-close" id="modalCloseBtn">Fermer &times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-foot">
+                <span id="modalCaption" style="font-size:0.82rem;color:var(--gray-600);font-style:italic;"></span>
+                <a href="#" id="modalExternalLink" target="_blank" rel="noopener" class="font-oswald btn-dark" style="padding:0.55rem 1.2rem;font-size:0.82rem;">
+                    Ouvrir le fichier complet &nearr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT NATIF : PILOTAGE DYNAMIQUE (RÉFÉRENCES + EXPERTISES/#TAGS + LIVRABLES/IMAGES) -->
+    <script>
+        (function () {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            /* Menu mobile */
+            const menuBtn = document.getElementById('menuBtn');
+            const mainNav = document.getElementById('mainNav');
+            if (menuBtn && mainNav) {
+                menuBtn.addEventListener('click', function () {
+                    const isOpen = mainNav.classList.toggle('open');
+                    menuBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+            }
+
+            /* =========================================================================
+               SOURCES DYNAMIQUES GOOGLE SHEETS (Zéro back-office, pilotage via Drive DIX)
+               1. CSV_URL_REFS       : Onglet 1 "Références" (déjà connecté en direct)
+               2. CSV_URL_EXPERTISES : Onglet 2 "Expertises" (pour modifier #tags, méthode, étapes, image méthode)
+                  Colonnes : A=Maillon | B=Titre | C=Accroche | D=Tags (séparés par ;) | E=Descriptif_Methode | F=Etape_1 | G=Etape_2 | H=Etape_3 | I=Image_Methode
+               3. CSV_URL_LIVRABLES  : Onglet 3 "Livrables" (pour modifier livrables + image sous le descriptif)
+                  Colonnes : A=Maillon | B=Type | C=Format | D=Titre | E=Description | F=Bloc_1 | G=Bloc_2 | H=Bloc_3 | I=Image_Apercu | J=Lien_Fichier | K=Mode (+ pour ajouter)
+               ========================================================================= */
+            const CSV_URL_REFS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSm_4bPCRFK_gGVkxP-ZeTHzLauhQtqNg_zG2chKNuY8-iyDAuHjc_CQbpBCU4LY9-GRi1579CsUkhr/pub?gid=917397259&single=true&output=csv";
+            const CSV_URL_EXPERTISES = "";
+            const CSV_URL_LIVRABLES = "";
+
+            /* =========================================================================
+               CATALOGUE SOCLE DES 10 EXPERTISES (Modifiable à chaud via CSV_URL_EXPERTISES & CSV_URL_LIVRABLES)
+               ========================================================================= */
+            const EXPERTISES = [
+                {
+                    id: 'production',
+                    num: '01',
+                    group: 'chain',
+                    shortLabel: 'Foncier & Production',
+                    title: 'Foncier & Production Agricole',
+                    tagline: 'Sécuriser le foncier nourricier et modéliser des installations agricoles viables et durables.',
+                    tags: ['Diagnostic foncier', 'Régie & ferme communale', 'Installation', 'Espace-test'],
+                    themeParam: 'PRODUCTION',
+                    cats: ['PRODUCTION'],
+                    keywords: ['MARAICH', 'FONCIER', 'FERME', 'AGRICOL', 'INSTALLATION'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+                    intro: 'Nous accompagnons les collectivités et les collectifs face à la déprise agricole : identification des parcelles mobilisables, calibrage technico-économique des fermes et montage juridique du portage foncier.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Potentiel pédoclimatique & foncier', text: 'Repérage parcellaire, accès à l\'eau, bâti existant et contraintes d\'urbanisme.' },
+                        { title: 'Calibrage technico-économique', text: 'Assolement, investissements (irrigation, serres, matériel) et viabilité du revenu agricole.' },
+                        { title: 'Montage & gouvernance du site', text: 'Régie municipale, bail rural environnemental, SCIC, espace-test ou portage partagé.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'CARTO / SIG',
+                            format: 'Atlas PDF / Plan',
+                            title: 'Grille multicritère & zonage de reconquête foncière',
+                            desc: 'Qualification agronomique, hydraulique et opérationnelle des parcelles ciblées.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Critères analysés', v: 'Surface utile, pente, ressource en eau, desserte, statut propriétaire.' },
+                                { k: 'Scénarios d\'usage', v: 'Maraîchage diversifié, verger-maraîcher, plein champ mécanisé ou élevage.' },
+                                { k: 'Feuille de route', v: 'Maîtrise foncière, coûts de remise en état et calendrier d\'installation.' }
+                            ]
+                        },
+                        {
+                            type: 'MODÈLE XLS',
+                            format: 'Tableur 5 ans',
+                            title: 'Prévisionnel d\'exploitation ferme nourricière',
+                            desc: 'Simulation sur 5 ans : investissements, charges, temps de travail (ETP) et volumes livrables.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Investissements', v: 'Serres tunnels, réseau d\'irrigation, chambre froide, outillage de culture.' },
+                                { k: 'Équilibre d\'exploitation', v: 'Chiffre d\'affaires par canal (restauration collective, vente directe) et rémunération cible.' },
+                                { k: 'Dimensionnement', v: 'Adéquation entre surfaces cultivées et besoins réels des convives.' }
+                            ]
+                        },
+                        {
+                            type: 'ÉTUDE PDF',
+                            format: 'Note juridique',
+                            title: 'Comparatif des modes de portage (Régie, Bail, SCIC)',
+                            desc: 'Matrice décisionnelle pour choisir le statut adapté à l\'ambition de la collectivité.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Régie publique', v: 'Maîtrise directe de l\'approvisionnement scolaire, salariat d\'agriculteur·rice·s.' },
+                                { k: 'Portage bailleur', v: 'Acquisition publique et mise à disposition via bail rural à clauses environnementales.' },
+                                { k: 'Outil coopératif', v: 'Gouvernance multi-collèges associant collectivité, producteur·rice·s et usager·ère·s.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'transformation',
+                    num: '02',
+                    group: 'chain',
+                    shortLabel: 'Outils de Transformation',
+                    title: 'Outils de Transformation',
+                    tagline: 'Relocaliser la valeur ajoutée grâce à des ateliers mutualisés (légumeries, conserveries, meuneries, découpe).',
+                    tags: ['Légumerie 4e gamme', 'Conserverie', 'Meunerie-Boulangerie', 'Marche en avant'],
+                    themeParam: 'TRANSFORM',
+                    cats: ['TRANSFORM'],
+                    keywords: ['LEGUMERIE', 'CONSERVERIE', 'ABATTOIR', 'DECOUPE', 'MEUNERIE', 'ATELIER'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>',
+                    intro: 'En étude de faisabilité comme en Assistance à Maîtrise d\'Ouvrage (AMO), nous dimensionnons des ateliers intermédiaires sobres, conformes aux normes sanitaires et calibrés sur les gisements réels.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Gisements amont & débouchés aval', text: 'Quantification saisonnière des apports agricoles et des volumes absorbables.' },
+                        { title: 'Programmation & marche en avant', text: 'Zonage sanitaire (sale / propre), liste du matériel professionnel et coûts travaux.' },
+                        { title: 'Modèle économique d\'exploitation', text: 'Prestation à façon, achat-revente, grille tarifaire et seuil de rentabilité.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'PLAN 2D',
+                            format: 'Plan interactif HTML',
+                            title: 'Plan d\'aménagement & marche en avant d\'atelier',
+                            desc: 'Exemple réel de zonage fonctionnel réalisé par DIX (zones réception, préparation, cuisson, stockage).',
+                            imageUrl: '',
+                            fileUrl: 'https://pierrealainmory-hue.github.io/MFA/PlanAubetin.html',
+                            blocks: [
+                                { k: 'Réception & froid brut', v: 'Quai de déchargement, pesée et chambres froides matières premières séparées.' },
+                                { k: 'Marche en avant CE', v: 'Séquençage lavage, parage et cuisson/transformation sans croisement des flux.' },
+                                { k: 'Conditionnement propre', v: 'Cellule de refroidissement, étiquetage, stockage produits finis et expédition.' }
+                            ]
+                        },
+                        {
+                            type: 'CAHIER TECH.',
+                            format: 'CCTP / Liste matériel',
+                            title: 'Chiffrage équipements & programme fonctionnel',
+                            desc: 'Inventaire chiffré des lignes (lavage, parage, sous-vide, autoclave, froid) et fluides.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Zonage CE', v: 'Quai réception terreux, chambre froide brute, zone parage/lavage, conditionnement propre.' },
+                                { k: 'Parc machines', v: 'Éplucheuse, coupe-légumes, sauteuse/autoclave, cellule refroidissement, sous-vide.' },
+                                { k: 'Budget CAPEX', v: 'Distinction gros œuvre, second œuvre agroalimentaire (résine, panneaux) et process.' }
+                            ]
+                        },
+                        {
+                            type: 'MODÈLE XLS',
+                            format: 'Simulateur 5 ans',
+                            title: 'Compte d\'exploitation & tarification à façon',
+                            desc: 'Calcul du coût de revient au kilo transformé selon le taux d\'utilisation de l\'outil.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Recettes mixtes', v: 'Prestation à façon producteur·rice·s, gamme propre restauration collective et location.' },
+                                { k: 'Charges clés', v: 'Masse salariale encadrement/opérateurs, fluides, amortissements, logistique.' },
+                                { k: 'Point mort', v: 'Tonnage annuel minimal et montée en charge progressive sur 36 mois.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'logistique',
+                    num: '03',
+                    group: 'chain',
+                    shortLabel: 'Logistique Territoriale',
+                    title: 'Logistique Territoriale',
+                    tagline: 'Mutualiser le stockage, la préparation et le transport pour optimiser les coûts et décarboner le dernier kilomètre.',
+                    tags: ['Hub alimentaire', 'Massification frigo', 'Tournées mutualisées', 'Dernier kilomètre'],
+                    themeParam: 'LOGIS',
+                    cats: ['LOGIS'],
+                    keywords: ['LOGISTIQUE', 'PLATEFORME', 'HUB', 'TOURNEE', 'FLUX', 'TRANSPORT'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>',
+                    intro: 'Nous concevons des organisations logistiques pragmatiques qui soulagent les fermes des livraisons dispersées tout en offrant aux acheteur·euse·s professionnels une commande et une livraison unifiées.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Modélisation physique des flux', text: 'Conversion des volumes annuels en palettes/semaine, fréquences et véhicules.' },
+                        { title: 'Architecture de massification', text: 'Hub léger, cross-docking en chambre froide existante ou tournée de ramassage.' },
+                        { title: 'Outillage commande & facturation', text: 'Mercuriale partagée, bons de préparation consolidés et facturation unique.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'SCHÉMA FLUX',
+                            format: 'Synthèse étude',
+                            title: 'Modélisation des flux palettes & flotte frigorifique',
+                            desc: 'Traduction des tonnages cibles en palettes 80x120 hebdomadaires et tournées 3,5 t.',
+                            imageUrl: '',
+                            fileUrl: 'outils.html',
+                            blocks: [
+                                { k: 'Conversion terrain', v: 'Tonnage annuel divisé par semaines d\'ouverture et densité par famille produit.' },
+                                { k: 'Calibrage flotte', v: 'Nombre d\'utilitaires bi-température (3,5 t) sur 2 à 3 tournées hebdomadaires.' },
+                                { k: 'Coût au kilo', v: 'Comparaison coût logistique individuel vs coût mutualisé avec point de massification.' }
+                            ]
+                        },
+                        {
+                            type: 'CARTO / SIG',
+                            format: 'Carte isochrone',
+                            title: 'Cartographie des boucles de collecte inter-fermes',
+                            desc: 'Optimisation kilométrique entre sièges d\'exploitation, point d\'éclatement et cantines.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Bassin amont', v: 'Géolocalisation des fermes fournisseuses et fenêtres de ramassage.' },
+                                { k: 'Point de rupture', v: 'Positionnement optimal du quai d\'allotissement froid positif / sec.' },
+                                { k: 'Bilan GES', v: 'Kilomètres évités et gain de temps hebdomadaire pour les producteur·rice·s.' }
+                            ]
+                        },
+                        {
+                            type: 'OUTIL WEB',
+                            format: 'Portail DIX.PATCH',
+                            title: 'Interface légère de prise de commande & allotissement',
+                            desc: 'Aperçu du portail sobre déployé en AMO pour consolider mercuriales et bons de livraison.',
+                            imageUrl: '',
+                            fileUrl: 'outils.html',
+                            blocks: [
+                                { k: 'Côté acheteur', v: 'Catalogue unifié multi-fermes avec disponibilités et franco de commande.' },
+                                { k: 'Côté plateforme', v: 'Agrégation automatique des bons de préparation par producteur et par tournée.' },
+                                { k: 'Sobriété', v: 'Application web légère sans abonnement logiciel disproportionné.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'distribution',
+                    num: '04',
+                    group: 'chain',
+                    shortLabel: 'Distribution de Proximité',
+                    title: 'Distribution de Proximité',
+                    tagline: 'Créer et consolider des points de vente collectifs rémunérateurs en circuit court.',
+                    tags: ['Magasin de producteurs', 'Halle paysanne', 'Boutique fermière', 'Géomarketing'],
+                    themeParam: 'DISTRIB',
+                    cats: ['DISTRIB'],
+                    keywords: ['MAGASIN', 'BOUTIQUE', 'HALLE', 'MARCHE', 'VENTE', 'DRIVE'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>',
+                    intro: 'Forts de la création et de la gestion en propre d\'un magasin de producteur·rice·s autonome, nous sécurisons chaque paramètre commercial, humain et financier des points de vente collectifs.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Zone de chalandise & emplacement', text: 'Analyse flux routiers/piétons, concurrence, accessibilité parking et potentiel CA.' },
+                        { title: 'Assortiment & modèle de gestion', text: 'Construction d\'une gamme complète, taux de commission et vente salariée ou permanences.' },
+                        { title: 'AMO aménagement & ouverture', text: 'Implantation des linéaires/vitrines froides, caisse, identité visuelle et lancement.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'ÉTUDE MARCHÉ',
+                            format: 'Dossier PDF',
+                            title: 'Étude géomarketing & potentiel de chiffre d\'affaires',
+                            desc: 'Isochrones 5/10/15 min, profil de consommation, panier moyen et CA prévisionnel.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Zone primaire & secondaire', v: 'Ménages captables, axes pendulaires et polarités commerciales voisines.' },
+                                { k: 'Calibrage surface', v: 'Ratio m² de vente / réserve froide / linéaire frais pour éviter les ruptures.' },
+                                { k: 'Hypothèses CA', v: 'Scénarios prudent, médian et haut selon fréquentation hebdomadaire.' }
+                            ]
+                        },
+                        {
+                            type: 'PLAN 2D',
+                            format: 'Plan d\'implantation',
+                            title: 'Plan de merchandising & équipement froid commercial',
+                            desc: 'Parcours client, banques réfrigérées, îlot fruits & légumes, vrac et zone encaissement.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Parcours client', v: 'Attractivité vitrine, sens de circulation et mise en scène des fermes.' },
+                                { k: 'Chaîne du froid', v: 'Vitrines libre-service ou coupe, chambres froides arrière et réception.' },
+                                { k: 'Budget travaux', v: 'Estimation complète mobilier, froid, éclairage, enseigne et système d\'encaissement.' }
+                            ]
+                        },
+                        {
+                            type: 'GOUVERNANCE',
+                            format: 'Kit juridique',
+                            title: 'Règlement intérieur & grille de commissionnement',
+                            desc: 'Règles de dépôt-vente ou d\'achat-revente entre producteur·rice·s associé·e·s et apporteur·euse·s.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Répartition valeur', v: 'Taux de prélèvement différencié associé·e·s / dépôt-vente couvrant les frais réels.' },
+                                { k: 'Gestion non-concurrence', v: 'Calendrier de planification des gammes et arbitrage transparent des doublons.' },
+                                { k: 'Organisation RH', v: 'Modèle autonome avec équipe salariée dédiée pour préserver le temps agricole.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'restauration',
+                    num: '05',
+                    group: 'chain',
+                    shortLabel: 'Restauration Hors Domicile',
+                    title: 'Restauration Hors Domicile',
+                    tagline: 'Faire de la restauration collective (loi EGAlim) et commerciale un levier structurant pour l\'agriculture locale.',
+                    tags: ['Loi EGAlim', 'Cuisines centrales', 'Marchés publics', 'Coût-matière'],
+                    themeParam: 'RESTAU',
+                    cats: ['RESTAU'],
+                    keywords: ['RESTAURATION', 'CANTINE', 'CUISINE', 'EGALIM', 'REPAS', 'SCOLAIRE'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 19h18M5 16a7 7 0 0114 0H5zm7-7V6.5m-1.5 0h3"/>',
+                    intro: 'De la crèche au lycée et à l\'EHPAD, nous partons des besoins des convives et des contraintes réelles des équipes de cuisine pour reconnecter durablement la commande publique aux fermes du territoire.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Radiographie achats & cuisines', text: 'Analyse des factures, coût-repas, équipements de cuisine et autonomie d\'achat (régie/concédé).' },
+                        { title: 'Croisement offre agricole / menus', text: 'Traduction des grammages GEMRCN en volumes bruts annuels et hectares nourriciers.' },
+                        { title: 'Ingénierie d\'achat & accompagnement', text: 'Allotissement fin des marchés publics, sourcing local et évolution des pratiques culinaires.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'RESTITUTION',
+                            format: 'Support Atelier PDF',
+                            title: 'Diagnostic typologique des cantines & scénarios 50% / 100%',
+                            desc: 'Analyse par segment (petite enfance, scolaire, médico-social) et plan d\'approvisionnement.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Radiographie réseau', v: 'Autonomie d\'achat, budget matière HT/repas, contraintes de livraison et équipements.' },
+                                { k: 'Croisement 8 filières', v: 'Légumes, fruits, viandes, œufs, laitages, boulangerie, céréales/légumineuses.' },
+                                { k: 'Empreinte agricole', v: 'Équivalent en hectares maraîchers/céréaliers et cheptel local pour nourrir les convives.' }
+                            ]
+                        },
+                        {
+                            type: 'SIMULATEUR',
+                            format: 'Outil DIX.MENSION',
+                            title: 'Calculateur d\'impact filière & volumes restauration',
+                            desc: 'Outil interactif en libre accès convertissant vos nombres de repas en tonnages et surfaces agricoles.',
+                            imageUrl: '',
+                            fileUrl: 'outils.html',
+                            blocks: [
+                                { k: 'Entrées simples', v: 'Nombre de repas/an, typologie de convives et part cible d\'approvisionnement local.' },
+                                { k: 'Sorties immédiates', v: 'Tonnages bruts par famille, flux palettes hebdomadaires et surfaces agricoles.' },
+                                { k: 'Export comité', v: 'Idéal pour objectiver rapidement le potentiel devant les élu·e·s d\'un PAT.' }
+                            ]
+                        },
+                        {
+                            type: 'MARCHÉS PUBLICS',
+                            format: 'Trame achat',
+                            title: 'Stratégie d\'allotissement & clauses de fraîcheur/saisonnalité',
+                            desc: 'Structuration juridique des lots pour permettre aux producteur·rice·s locaux de candidater.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Micro-allotissement', v: 'Découpage par produit ou sous-famille adapté aux tailles d\'exploitations locales.' },
+                                { k: 'Critères de jugement', v: 'Pondération qualité, traçabilité, performance environnementale et délai de fraîcheur.' },
+                                { k: 'Souplesse opérationnelle', v: 'Articulation marchés formalisés, MAPA et achats de gré à gré.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'aide-alimentaire',
+                    num: '06',
+                    group: 'chain',
+                    shortLabel: 'Aide Alimentaire & Solidarités',
+                    title: 'Aide Alimentaire & Solidarités',
+                    tagline: 'Structurer un accès digne, durable et de qualité à l\'alimentation locale pour toutes et tous.',
+                    tags: ['Justice alimentaire', 'Épicerie solidaire', 'CCAS & QPV', 'Tarification différenciée'],
+                    themeParam: 'SOLIDAIRE',
+                    cats: ['SOLIDAR', 'SOCIAL', 'AIDE'],
+                    keywords: ['SOLIDAIRE', 'EPICERIE', 'SOCIAL', 'PRECARITE', 'AIDE', 'ACCESSIBILITE', 'CCAS'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>',
+                    intro: 'Nous aidons les collectivités et les acteur·rice·s de l\'ESS à relier solidarité et agriculture locale : approvisionnement en produits frais des épiceries sociales, groupements d\'achats et lieux mixtes.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Diagnostic d\'accessibilité alimentaire', text: 'Cartographie des zones blanches, profils des publics fragilisés et offre associative existante.' },
+                        { title: 'Sourcing frais & juste prix', text: 'Approvisionnement direct auprès des fermes rémunérées au juste prix, sans reposer sur les seuls invendus.' },
+                        { title: 'Hybridation économique', text: 'Équilibre entre double tarification solidaire/adhérent, financements publics (Mieux Manger Pour Tous) et mécénat.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'DIAGNOSTIC',
+                            format: 'Étude & Carto',
+                            title: 'État des lieux territorial des solidarités alimentaires',
+                            desc: 'Analyse des flux de denrées, capacités de froid associatives et besoins en produits bruts.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Freins identifiés', v: 'Manque de chambres froides associatives, rupture sur les fruits/légumes frais.' },
+                                { k: 'Coopération inter-acteurs', v: 'Mutualisation des achats et des livraisons entre épiceries, CCAS et associations.' },
+                                { k: 'Dignité & choix', v: 'Passage du colis subi à des espaces de choix accompagnés et ateliers cuisine.' }
+                            ]
+                        },
+                        {
+                            type: 'MODÈLE XLS',
+                            format: 'Simulateur hybride',
+                            title: 'Modèle économique d\'épicerie mixte à tarification différenciée',
+                            desc: 'Simulation croisant clientèles solidaires (10-30% du prix) et solidaires-contributeurs (prix réel).',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Double ou triple tarif', v: 'Simulation de la péréquation interne selon la répartition des foyers adhérents.' },
+                                { k: 'Juste rémunération amont', v: 'Achat à 100% du tarif producteur sans pression baissière sur les fermes.' },
+                                { k: 'Subventions d\'équilibre', v: 'Ciblage précis du besoin de co-financement public ou fondations.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'valorisation',
+                    num: '07',
+                    group: 'chain',
+                    shortLabel: 'Valorisation & Biodéchets',
+                    title: 'Valorisation & Biodéchets',
+                    tagline: 'Réduire les pertes, transformer les surplus agricoles et organiser le retour de la matière organique au sol.',
+                    tags: ['Anti-gaspillage', 'Écarts de tri', 'Compostage local', 'Économie circulaire'],
+                    themeParam: 'TRANSFORMATION',
+                    cats: ['BIODECHET', 'DECHET', 'VALORIS'],
+                    keywords: ['GASPILLAGE', 'BIODECHET', 'COMPOST', 'DECHET', 'INVENDU', 'SURPLUS', 'CIRCULAIRE'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
+                    intro: 'Nous intervenons pour éviter la perte de valeur d\'un bout à l\'autre de la chaîne : valorisation des surplus et hors-calibres agricoles en conserverie, réduction du gaspillage en cantine et retour organique au sol.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Mesure des pertes & gisements', text: 'Pesées en restauration collective et quantification des écarts de tri au champ ou en coopérative.' },
+                        { title: 'Surcyclage & conserverie', text: 'Transformation des pics de production saisonniers en soupes, sauces, compotes ou bocaux.' },
+                        { title: 'Boucle organique de proximité', text: 'Collecte dédiée des biodéchets et compostage territorial valorisé par les agriculteur·rice·s.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'AUDIT TERRAIN',
+                            format: 'Protocole & Bilan',
+                            title: 'Diagnostic gaspillage & valorisation des hors-calibres',
+                            desc: 'Quantification financière et massique des pertes évitables et scénarios de réemploi.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Gisements agricoles', v: 'Saisonnalité des surplus maraîchers/arboricoles valorisables en conserverie.' },
+                                { k: 'Économie en cuisine', v: 'Réinvestissement des économies de gaspillage dans la montée en gamme EGAlim.' },
+                                { k: 'Bouclage agronomique', v: 'Retour local d\'amendement organique normé vers les parcelles nourricières.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'filiere',
+                    num: '08',
+                    group: 'transverse',
+                    shortLabel: 'Structuration de Filières',
+                    title: 'Structuration de Filières Locales',
+                    tagline: 'Bâtir des coopérations durables de la production à la consommation (blé-farine-pain, légumineuses, lait, viande, maraîchage).',
+                    tags: ['PAT', 'Blé-Farine-Pain', 'Contractualisation', 'SCIC'],
+                    themeParam: 'FILIERE',
+                    cats: ['FILIERE', 'PAT'],
+                    keywords: ['FILIERE', 'BLE', 'FARINE', 'PAIN', 'LEGUMINEUSE', 'PAT'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>',
+                    intro: 'Au cœur des Projets Alimentaires Territoriaux (PAT), nous alignons producteur·rice·s, artisan·e·s transformateur·rice·s et acheteur·euse·s autour d\'engagements pluriannuels et d\'une répartition transparente de la valeur.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Diagnostic amont-aval de la filière', text: 'Identification des maillons manquants (stockage, triage, mouture, abattage, conditionnement).' },
+                        { title: 'Construction du prix équitable', text: 'Ateliers inter-maillons pour objectiver les coûts de revient de la culture au produit fini.' },
+                        { title: 'Gouvernance & contractualisation', text: 'Création de SCIC, associations de filière, chartes locales et engagements volumes/prix.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'SCHÉMA FILIÈRE',
+                            format: 'Étude complète',
+                            title: 'Feuille de route opérationnelle de filière territoriale',
+                            desc: 'Cartographie des volumes, investissements par maillon et répartition de la valeur ajoutée.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Décomposition du prix', v: 'Transparence complète entre matière première agricole, transformation et logistique.' },
+                                { k: 'Planification 3 ans', v: 'Sécurisation des assolements grâce à la visibilité sur les volumes aval.' },
+                                { k: 'Outil juridique', v: 'Statuts SCIC ou convention tripartite adaptée à la gouvernance multi-acteurs.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'tiers-lieux',
+                    num: '09',
+                    group: 'transverse',
+                    shortLabel: 'Tiers-Lieux Nourriciers',
+                    title: 'Tiers-Lieux Nourriciers',
+                    tagline: 'Concevoir et équilibrer des lieux hybrides mêlant production, transformation, vente et vie citoyenne.',
+                    tags: ['Programmation', 'Modèle hybride', 'Friche réhabilitée', 'Multi-activités'],
+                    themeParam: 'TIERS',
+                    cats: ['TIERS'],
+                    keywords: ['TIERS-LIEU', 'TIERS LIEU', 'NOURRICIER', 'HYBRIDE', 'MAISON'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
+                    intro: 'Nous transformons des sites vacants ou friches en pôles alimentaires vivants en veillant à ce que les activités économiques financent durablement les espaces communs et d\'intérêt général.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Programmation architecturale & usages', text: 'Compatibilité des flux (livraisons pro vs accueil public), surfaces par pôle et mutualisations.' },
+                        { title: 'Matrice d\'hybridation économique', text: 'Croisement loyers/redevances, activités commerciales propres, prestations et subventions.' },
+                        { title: 'Gouvernance du collectif résident', text: 'Montage de la structure porteuse, conventions d\'occupation et animation du lieu.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'PROGRAMME',
+                            format: 'Plan + Prévisionnel 5 ans',
+                            title: 'Étude de programmation & modèle économique multi-activités',
+                            desc: 'Cahier des charges spatial, chiffrage des aménagements et compte d\'exploitation consolidé.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Zonage multi-usages', v: 'Articulation atelier partagé, boutique, restauration, stockage et salle pédagogique.' },
+                                { k: 'Péréquation financière', v: 'Contribution de chaque brique d\'activité aux charges fixes et à la coordination.' },
+                                { k: 'Phasage travaux', v: 'Ouverture progressive (préfiguration légère puis déploiement complet).' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'communication',
+                    num: '10',
+                    group: 'transverse',
+                    shortLabel: 'Communication & Valorisation',
+                    title: 'Communication & Valorisation des Projets',
+                    tagline: 'Rendre lisibles et attractives les démarches agricoles, alimentaires et coopératives engagées.',
+                    tags: ['Identité visuelle', 'Web éco-conçu', 'Signalétique magasin', 'Reportage photo'],
+                    themeParam: 'COMM',
+                    cats: ['COMM'],
+                    keywords: ['COMMUNICATION', 'IDENTITE', 'SITE', 'LOGO', 'VALORISATION', 'PHOTO', 'MARQUE'],
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>',
+                    intro: 'Une filière locale ou un magasin collectif a besoin d\'un récit clair et d\'outils sobres : nous créons l\'identité, la signalétique et les supports numériques adaptés aux usages de terrain.',
+                    methodImage: '',
+                    steps: [
+                        { title: 'Positionnement & nommage', text: 'Définition de la promesse collective, du nom de marque territoriale et du ton éditorial.' },
+                        { title: 'Identité graphique & signalétique', text: 'Logo, charte sobre, étiquetage prix/origine en magasin et supports pédagogiques.' },
+                        { title: 'Outils web légers & photo', text: 'Sites vitrines éco-conçus sans abonnement lourd et reportages photo dans les fermes.' }
+                    ],
+                    deliverables: [
+                        {
+                            type: 'CHARTE & WEB',
+                            format: 'Kit identité & Site',
+                            title: 'Charte graphique territoriale, signalétique PLV & site sobre',
+                            desc: 'Déclinaisons print/web clés en main pour l\'ouverture d\'un point de vente ou d\'une marque locale.',
+                            imageUrl: '',
+                            fileUrl: '',
+                            blocks: [
+                                { k: 'Identité & Histoire', v: 'Logotype, palette bicolore impactante, portrait des fermes partenaires.' },
+                                { k: 'Signalétique lieu', v: 'Enseigne extérieure, balisage rayons, fiches producteur·rice·s pédagogiques.' },
+                                { k: 'Web low-tech', v: 'Site statique rapide (note A+ Website Carbon) autonome et facile à maintenir.' }
+                            ]
+                        }
+                    ]
+                }
+            ];
+
+            /* =========================================================================
+               UTILITAIRES : DÉTECTION GOOGLE DRIVE / IMAGES / PDF / HTML / PAIRES "TITRE : TEXTE"
+               ========================================================================= */
+            const SITE_PAGES = ['index.html', 'expertises.html', 'references.html', 'outils.html', 'eclairages.html', 'collectif.html', 'mentions-legales.html'];
+
+            function normalizeStr(str) {
+                return (str || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+            }
+
+            /* Convertit une URL d'image (locale, externe ou lien Google Drive partagé) en URL d'image affichable */
+            function resolveImageSource(rawUrl) {
+                const url = (rawUrl || '').trim();
+                if (!url) return null;
+                const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+                                   url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i) ||
+                                   url.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+                if (driveMatch && /drive\.google\.com/i.test(url)) {
+                    return {
+                        imgSrc: 'https://drive.google.com/thumbnail?id=' + driveMatch[1] + '&sz=w1200',
+                        fallbackIframe: 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview'
+                    };
+                }
+                return { imgSrc: url, fallbackIframe: '' };
+            }
+
+            function resolveMediaUrl(rawUrl) {
+                const url = (rawUrl || '').trim();
+                if (!url) {
+                    return { mode: 'none', previewUrl: '', openUrl: '' };
+                }
+
+                const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+                                       url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i);
+                if (driveFileMatch) {
+                    const id = driveFileMatch[1];
+                    return {
+                        mode: 'iframe',
+                        previewUrl: 'https://drive.google.com/file/d/' + id + '/preview',
+                        openUrl: 'https://drive.google.com/file/d/' + id + '/view'
+                    };
+                }
+
+                const gdocMatch = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]+)/i);
+                if (gdocMatch) {
+                    const kind = gdocMatch[1];
+                    const id = gdocMatch[2];
+                    return {
+                        mode: 'iframe',
+                        previewUrl: 'https://docs.google.com/' + kind + '/d/' + id + '/preview',
+                        openUrl: url
+                    };
+                }
+
+                if (/\.(webp|png|jpe?g|gif|svg)(\?.*)?$/i.test(url)) {
+                    return { mode: 'image', previewUrl: url, openUrl: url };
+                }
+
+                const cleanFile = url.split('#')[0].split('?')[0].split('/').pop();
+                const isInternalPage = SITE_PAGES.indexOf(cleanFile) !== -1 && !/^https?:\/\//i.test(url);
+                if (!isInternalPage && /\.(pdf|html?)(\?.*)?$/i.test(url)) {
+                    return { mode: 'iframe', previewUrl: url, openUrl: url };
+                }
+
+                return { mode: 'link', previewUrl: '', openUrl: url };
+            }
+
+            /* Découpe une cellule "Titre : Description" pour les étapes et blocs de livrables */
+            function parseColonBlock(cellText, defaultKey) {
+                const raw = (cellText || '').trim();
+                if (!raw) return null;
+                const colonIdx = raw.indexOf(':');
+                if (colonIdx > 0 && colonIdx < 65) {
+                    return {
+                        k: raw.slice(0, colonIdx).trim(),
+                        v: raw.slice(colonIdx + 1).trim()
+                    };
+                }
+                return { k: defaultKey || 'Point clé', v: raw };
+            }
+
+            function matchExpertiseIndex(rawKey) {
+                const key = normalizeStr(rawKey);
+                if (!key) return -1;
+                return EXPERTISES.findIndex(function (exp) {
+                    if (normalizeStr(exp.id) === key || exp.num === key || String(Number(exp.num)) === key) return true;
+                    if (normalizeStr(exp.shortLabel).includes(key) || key.includes(normalizeStr(exp.id))) return true;
+                    if (normalizeStr(exp.title).includes(key)) return true;
+                    return exp.cats.some(function (c) { return key.includes(normalizeStr(c)); });
+                });
+            }
+
+            /* État courant de l'explorateur */
+            let currentIdx = 0;
+            let allSheetProjects = [];
+            let sheetLoaded = false;
+            let dynamicExpertisesLoaded = false;
+            let dynamicDeliverablesByExp = {};
+            let currentFilteredRefs = [];
+            let refPage = 0;
+            const REFS_PER_PAGE = 3;
+
+            const chainRail = document.getElementById('chainRail');
+            const transverseBar = document.getElementById('transverseBar');
+
+            /* Construction des boutons de sélection */
+            EXPERTISES.forEach(function (exp, index) {
+                if (exp.group === 'chain') {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'font-oswald rail-btn';
+                    btn.setAttribute('role', 'tab');
+                    btn.dataset.index = String(index);
+                    btn.innerHTML =
+                        '<div class="rail-btn-top">' +
+                            '<span class="rail-num">' + exp.num + '</span>' +
+                            '<svg class="rail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">' + exp.icon + '</svg>' +
+                        '</div>' +
+                        '<span class="rail-label">' + exp.shortLabel + '</span>';
+                    btn.addEventListener('click', function () { selectExpertise(index, true); });
+                    chainRail.appendChild(btn);
+                } else {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'font-oswald transverse-btn';
+                    btn.setAttribute('role', 'tab');
+                    btn.dataset.index = String(index);
+                    btn.innerHTML =
+                        '<svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">' + exp.icon + '</svg>' +
+                        '<span>' + exp.shortLabel + '</span>';
+                    btn.addEventListener('click', function () { selectExpertise(index, true); });
+                    transverseBar.appendChild(btn);
+                }
+            });
+
+            function getDeliverablesForExpertise(exp, idx) {
+                const fromSheet = dynamicDeliverablesByExp[idx];
+                if (!fromSheet || fromSheet.length === 0) {
+                    return { list: exp.deliverables, isLive: false };
+                }
+                const keepDefaults = fromSheet.some(function (item) { return item.appendMode; });
+                return {
+                    list: keepDefaults ? fromSheet.concat(exp.deliverables) : fromSheet,
+                    isLive: true
+                };
+            }
+
+            /* Sélection et rendu d'un maillon */
+            function selectExpertise(index, updateHash) {
+                currentIdx = (index + EXPERTISES.length) % EXPERTISES.length;
+                const exp = EXPERTISES[currentIdx];
+
+                document.querySelectorAll('.rail-btn, .transverse-btn').forEach(function (btn) {
+                    const active = Number(btn.dataset.index) === currentIdx;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+
+                document.getElementById('wbKicker').textContent =
+                    exp.group === 'chain'
+                        ? 'Maillon ' + exp.num + ' / 07 — Chaîne de valeur'
+                        : 'Expertise transversale ' + exp.num + ' / 10';
+                document.getElementById('wbTitle').textContent = exp.title;
+                document.getElementById('wbTagline').textContent = exp.tagline;
+
+                const tagsWrap = document.getElementById('wbTags');
+                tagsWrap.innerHTML = '';
+                exp.tags.forEach(function (t) {
+                    const cleanTag = String(t).replace(/^#+/, '').trim();
+                    if (!cleanTag) return;
+                    const chip = document.createElement('span');
+                    chip.className = 'workbench-chip';
+                    chip.textContent = '#' + cleanTag;
+                    tagsWrap.appendChild(chip);
+                });
+
+                /* Colonne 1 : Méthodologie + Image optionnelle sous la méthode */
+                document.getElementById('wbMethodBadge').textContent =
+                    dynamicExpertisesLoaded ? 'Base Drive DIX' : exp.steps.length + ' temps';
+                document.getElementById('wbIntro').textContent = exp.intro;
+
+                const stepsWrap = document.getElementById('wbSteps');
+                stepsWrap.innerHTML = '';
+                exp.steps.forEach(function (s, idx) {
+                    const stepEl = document.createElement('div');
+                    stepEl.className = 'method-step';
+
+                    const numEl = document.createElement('div');
+                    numEl.className = 'font-oswald method-step-num';
+                    numEl.textContent = '0' + (idx + 1);
+
+                    const bodyEl = document.createElement('div');
+                    const h4 = document.createElement('h4');
+                    h4.className = 'font-oswald';
+                    h4.textContent = s.title;
+                    const p = document.createElement('p');
+                    p.textContent = s.text;
+
+                    bodyEl.appendChild(h4);
+                    bodyEl.appendChild(p);
+                    stepEl.appendChild(numEl);
+                    stepEl.appendChild(bodyEl);
+                    stepsWrap.appendChild(stepEl);
+                });
+
+                const methodMediaWrap = document.getElementById('wbMethodMedia');
+                methodMediaWrap.innerHTML = '';
+                const resolvedMethodImg = resolveImageSource(exp.methodImage);
+                if (resolvedMethodImg) {
+                    const mImg = document.createElement('img');
+                    mImg.src = resolvedMethodImg.imgSrc;
+                    mImg.alt = 'Illustration méthodologique — ' + exp.title;
+                    mImg.loading = 'lazy';
+                    mImg.decoding = 'async';
+                    mImg.onerror = function () { methodMediaWrap.classList.add('hidden'); };
+                    methodMediaWrap.appendChild(mImg);
+                    methodMediaWrap.classList.remove('hidden');
+                } else {
+                    methodMediaWrap.classList.add('hidden');
+                }
+
+                /* Colonne 2 : Livrables, plans & documents */
+                const delivData = getDeliverablesForExpertise(exp, currentIdx);
+                document.getElementById('wbDelivBadge').textContent = delivData.isLive ? 'Base Drive DIX' : 'Extraits types';
+
+                const delivWrap = document.getElementById('wbDeliverables');
+                delivWrap.innerHTML = '';
+                delivData.list.forEach(function (d) {
+                    const media = resolveMediaUrl(d.fileUrl);
+                    const hasPreviewImg = Boolean((d.imageUrl || '').trim()) || media.mode === 'image' || media.mode === 'iframe';
+                    const card = document.createElement('div');
+                    card.className = 'deliv-card';
+
+                    const top = document.createElement('div');
+                    top.className = 'deliv-top';
+                    const typeSpan = document.createElement('span');
+                    typeSpan.className = 'font-oswald deliv-type';
+                    typeSpan.textContent = d.type;
+                    const fmtSpan = document.createElement('span');
+                    fmtSpan.className = 'deliv-format';
+                    fmtSpan.textContent = d.format;
+                    top.appendChild(typeSpan);
+                    top.appendChild(fmtSpan);
+
+                    const titleEl = document.createElement('h4');
+                    titleEl.className = 'font-oswald deliv-title';
+                    titleEl.textContent = d.title;
+
+                    const descEl = document.createElement('p');
+                    descEl.className = 'deliv-desc';
+                    descEl.textContent = d.desc;
+
+                    const actions = document.createElement('div');
+                    actions.className = 'deliv-actions';
+
+                    const previewBtn = document.createElement('button');
+                    previewBtn.type = 'button';
+                    previewBtn.className = 'font-oswald deliv-btn';
+                    previewBtn.textContent = hasPreviewImg ? 'Aperçu visuel' : 'Structure type';
+                    previewBtn.addEventListener('click', function () { openDeliverableModal(d); });
+                    actions.appendChild(previewBtn);
+
+                    if (media.openUrl) {
+                        const fileLink = document.createElement('a');
+                        fileLink.href = media.openUrl;
+                        if (/^https?:\/\//i.test(media.openUrl) || /\.(pdf|xlsx|png|webp|jpe?g)$/i.test(media.openUrl)) {
+                            fileLink.target = '_blank';
+                            fileLink.rel = 'noopener';
+                        }
+                        fileLink.className = 'font-oswald deliv-btn';
+                        fileLink.textContent = SITE_PAGES.indexOf(media.openUrl) !== -1 ? 'Ouvrir l\'outil →' : 'Fichier ↗';
+                        actions.appendChild(fileLink);
+                    }
+
+                    card.appendChild(top);
+                    card.appendChild(titleEl);
+                    card.appendChild(descEl);
+                    card.appendChild(actions);
+                    delivWrap.appendChild(card);
+                });
+
+                /* Colonne 3 : Mise à jour des références filtrées depuis le Google Sheet */
+                const allRefsLink = document.getElementById('wbAllRefsLink');
+                allRefsLink.href = 'references.html?theme=' + encodeURIComponent(exp.themeParam);
+
+                refPage = 0;
+                computeFilteredRefsForCurrent();
+                renderRefsPage();
+
+                if (updateHash && history.replaceState) {
+                    history.replaceState(null, '', '#' + exp.id);
+                }
+            }
+
+            /* Boutons Précédent / Suivant + navigation clavier */
+            document.getElementById('prevStepBtn').addEventListener('click', function () {
+                selectExpertise(currentIdx - 1, true);
+            });
+            document.getElementById('nextStepBtn').addEventListener('click', function () {
+                selectExpertise(currentIdx + 1, true);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (!document.getElementById('docModal').classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeModal();
+                    return;
+                }
+                if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+                if (e.key === 'ArrowRight') selectExpertise(currentIdx + 1, true);
+                if (e.key === 'ArrowLeft') selectExpertise(currentIdx - 1, true);
+            });
+
+            /* =========================================================================
+               VISIONNEUSE MODALE : DESCRIPTIF EN 3 BLOCS + IMAGE/APERÇU JUSTE EN DESSOUS
+               ========================================================================= */
+            const docModal = document.getElementById('docModal');
+            const modalBody = document.getElementById('modalBody');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+            function appendImageOrDrivePreview(parentEl, resolvedImg, titleText) {
+                const img = document.createElement('img');
+                img.src = resolvedImg.imgSrc;
+                img.alt = titleText;
+                img.className = 'modal-img';
+                img.loading = 'lazy';
+                if (resolvedImg.fallbackIframe) {
+                    img.onerror = function () {
+                        const iframe = document.createElement('iframe');
+                        iframe.src = resolvedImg.fallbackIframe;
+                        iframe.title = titleText;
+                        iframe.className = 'modal-frame';
+                        iframe.loading = 'lazy';
+                        img.replaceWith(iframe);
+                    };
+                }
+                parentEl.appendChild(img);
+            }
+
+            function openDeliverableModal(d) {
+                const media = resolveMediaUrl(d.fileUrl);
+                const explicitImg = resolveImageSource(d.imageUrl);
+                const blocks = Array.isArray(d.blocks) ? d.blocks.filter(Boolean) : [];
+
+                document.getElementById('modalType').textContent = (d.type || 'LIVRABLE') + (d.format ? ' • ' + d.format : '');
+                document.getElementById('modalTitle').textContent = d.title;
+                document.getElementById('modalCaption').textContent = d.desc || '';
+
+                const extLink = document.getElementById('modalExternalLink');
+                if (media.openUrl) {
+                    extLink.href = media.openUrl;
+                    extLink.classList.remove('hidden');
+                } else {
+                    extLink.classList.add('hidden');
+                }
+
+                modalBody.innerHTML = '';
+
+                /* 1. Bloc descriptif structuré (sur le modèle des 3 encadrés) */
+                if (blocks.length > 0) {
+                    const sheet = document.createElement('div');
+                    sheet.className = 'blueprint-sheet';
+                    const intro = document.createElement('p');
+                    intro.style.fontSize = '0.9rem';
+                    intro.style.color = 'var(--gray-700)';
+                    intro.textContent = 'Architecture type de ce livrable conçu par la coopérative DIX :';
+                    sheet.appendChild(intro);
+
+                    const grid = document.createElement('div');
+                    grid.className = 'blueprint-grid';
+                    blocks.forEach(function (b) {
+                        const box = document.createElement('div');
+                        box.className = 'blueprint-box';
+                        const st = document.createElement('strong');
+                        st.textContent = b.k;
+                        const sp = document.createElement('span');
+                        sp.textContent = b.v;
+                        box.appendChild(st);
+                        box.appendChild(sp);
+                        grid.appendChild(box);
+                    });
+                    sheet.appendChild(grid);
+                    modalBody.appendChild(sheet);
+                }
+
+                /* 2. Image d'aperçu ou plan interactif affiché juste après le descriptif */
+                if (explicitImg) {
+                    const visualWrap = document.createElement('div');
+                    visualWrap.className = 'modal-visual-wrap';
+                    const lbl = document.createElement('span');
+                    lbl.className = 'modal-visual-label';
+                    lbl.textContent = 'Extrait visuel du livrable';
+                    visualWrap.appendChild(lbl);
+                    appendImageOrDrivePreview(visualWrap, explicitImg, d.title);
+                    modalBody.appendChild(visualWrap);
+                } else if (media.mode === 'image' && media.previewUrl) {
+                    const visualWrap = document.createElement('div');
+                    visualWrap.className = 'modal-visual-wrap';
+                    appendImageOrDrivePreview(visualWrap, { imgSrc: media.previewUrl, fallbackIframe: '' }, d.title);
+                    modalBody.appendChild(visualWrap);
+                } else if (media.mode === 'iframe' && media.previewUrl) {
+                    const visualWrap = document.createElement('div');
+                    visualWrap.className = 'modal-visual-wrap';
+                    if (blocks.length > 0) {
+                        const lbl = document.createElement('span');
+                        lbl.className = 'modal-visual-label';
+                        lbl.textContent = 'Aperçu interactif du livrable';
+                        visualWrap.appendChild(lbl);
+                    }
+                    const iframe = document.createElement('iframe');
+                    iframe.src = media.previewUrl;
+                    iframe.title = d.title;
+                    iframe.className = 'modal-frame';
+                    iframe.loading = 'lazy';
+                    iframe.allow = 'fullscreen';
+                    visualWrap.appendChild(iframe);
+                    modalBody.appendChild(visualWrap);
+                } else if (blocks.length === 0 && d.desc) {
+                    const fallbackP = document.createElement('p');
+                    fallbackP.style.fontSize = '0.92rem';
+                    fallbackP.style.color = 'var(--gray-700)';
+                    fallbackP.textContent = d.desc;
+                    modalBody.appendChild(fallbackP);
+                }
+
+                docModal.classList.remove('hidden');
+            }
+
+            function closeModal() {
+                docModal.classList.add('hidden');
+                modalBody.innerHTML = '';
+            }
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            docModal.addEventListener('click', function (e) {
+                if (e.target === docModal) closeModal();
+            });
+
+            /* =========================================================================
+               PARSEUR CSV LÉGER & SYNCHRONISATION DES 3 ONGLETS GOOGLE SHEETS
+               ========================================================================= */
+            const COLS_REFS = { ANNEE: 0, REGION: 1, LOGO: 2, CLIENT: 3, CATEGORIE: 5, TITRE: 6, DESC: 7, VILLE: 10, LIVRABLE: 13 };
+            const COLS_EXP = { MAILLON: 0, TITRE: 1, ACCROCHE: 2, TAGS: 3, INTRO: 4, ETAPE_1: 5, ETAPE_2: 6, ETAPE_3: 7, IMAGE_METHODE: 8 };
+            const COLS_LIVR = { MAILLON: 0, TYPE: 1, FORMAT: 2, TITRE: 3, DESC: 4, BLOC_1: 5, BLOC_2: 6, BLOC_3: 7, IMAGE_APERCU: 8, LIEN: 9, MODE: 10 };
+
+            function parseCSV(text) {
+                const rows = [];
+                let row = [], cell = '', inQuotes = false;
+                for (let i = 0; i < text.length; i++) {
+                    const c = text[i], next = text[i + 1];
+                    if (inQuotes) {
+                        if (c === '"' && next === '"') { cell += '"'; i++; }
+                        else if (c === '"') { inQuotes = false; }
+                        else { cell += c; }
+                    } else {
+                        if (c === '"') { inQuotes = true; }
+                        else if (c === ',') { row.push(cell); cell = ''; }
+                        else if (c === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+                        else if (c === '\n' || c === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+                        else { cell += c; }
+                    }
+                }
+                if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+                return rows;
+            }
+
+            function cleanUrl(text) {
+                if (!text) return null;
+                const url = String(text).trim();
+                const match = url.match(/["'](https?:\/\/[^"']+)["']/i);
+                const candidate = match ? match[1] : url;
+                if (/^https?:\/\//i.test(candidate) || /^[a-zA-Z0-9_./-]+\.(pdf|webp|png|jpe?g|svg|html?|xlsx)$/i.test(candidate)) {
+                    return candidate;
+                }
+                return null;
+            }
+
+            function computeFilteredRefsForCurrent() {
+                if (!sheetLoaded) {
+                    currentFilteredRefs = [];
+                    return;
+                }
+                const exp = EXPERTISES[currentIdx];
+                const cats = exp.cats.map(normalizeStr);
+                const keywords = exp.keywords.map(normalizeStr);
+
+                const primary = allSheetProjects.filter(function (p) {
+                    return cats.some(function (c) { return p.catNorm.includes(c); });
+                });
+                const secondary = allSheetProjects.filter(function (p) {
+                    return !primary.includes(p) && keywords.some(function (k) { return p.fullNorm.includes(k); });
+                });
+                currentFilteredRefs = primary.concat(secondary);
+            }
+
+            function buildRefCard(p) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'ref-item';
+                wrapper.tabIndex = 0;
+                wrapper.setAttribute('role', 'button');
+                wrapper.setAttribute('aria-expanded', 'false');
+
+                const row = document.createElement('div');
+                row.className = 'ref-row';
+
+                const logoBox = document.createElement('div');
+                logoBox.className = 'ref-logo-box';
+
+                const initialSpan = document.createElement('span');
+                initialSpan.className = 'font-oswald ref-initial';
+                initialSpan.textContent = p.client.charAt(0).toUpperCase();
+
+                if (p.logo) {
+                    const img = document.createElement('img');
+                    img.src = p.logo;
+                    img.alt = 'Logo ' + p.client;
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    img.onerror = function () { img.replaceWith(initialSpan); };
+                    logoBox.appendChild(img);
+                } else {
+                    logoBox.appendChild(initialSpan);
+                }
+
+                const meta = document.createElement('div');
+                meta.className = 'ref-meta';
+
+                const metaTop = document.createElement('div');
+                metaTop.className = 'ref-meta-top';
+
+                const clientEl = document.createElement('h4');
+                clientEl.className = 'font-oswald ref-client';
+                clientEl.textContent = p.client;
+
+                const yearEl = document.createElement('span');
+                yearEl.className = 'ref-year';
+                yearEl.textContent = p.year || 'Mission';
+
+                metaTop.appendChild(clientEl);
+                metaTop.appendChild(yearEl);
+
+                const titleEl = document.createElement('p');
+                titleEl.className = 'ref-title';
+                titleEl.textContent = p.title;
+
+                meta.appendChild(metaTop);
+                meta.appendChild(titleEl);
+                row.appendChild(logoBox);
+                row.appendChild(meta);
+
+                const descEl = document.createElement('div');
+                descEl.className = 'mission-desc hidden';
+
+                if (p.location) {
+                    const loc = document.createElement('div');
+                    loc.style.fontSize = '0.7rem';
+                    loc.style.fontWeight = '600';
+                    loc.style.color = 'var(--dix-dark)';
+                    loc.style.marginBottom = '0.3rem';
+                    loc.textContent = p.location;
+                    descEl.appendChild(loc);
+                }
+
+                descEl.appendChild(document.createTextNode(p.desc));
+
+                if (p.docUrl) {
+                    const btnRow = document.createElement('div');
+                    btnRow.className = 'deliv-actions';
+                    btnRow.style.marginTop = '0.6rem';
+
+                    const previewDocBtn = document.createElement('button');
+                    previewDocBtn.type = 'button';
+                    previewDocBtn.className = 'font-oswald deliv-btn';
+                    previewDocBtn.textContent = 'Aperçu du livrable';
+                    previewDocBtn.addEventListener('click', function (ev) {
+                        ev.stopPropagation();
+                        openDeliverableModal({
+                            type: 'LIVRABLE MISSION',
+                            format: p.client,
+                            title: p.title,
+                            desc: p.location || p.year,
+                            imageUrl: '',
+                            fileUrl: p.docUrl,
+                            blocks: []
+                        });
+                    });
+
+                    const docLink = document.createElement('a');
+                    docLink.href = p.docUrl;
+                    docLink.target = '_blank';
+                    docLink.rel = 'noopener';
+                    docLink.className = 'font-oswald deliv-btn';
+                    docLink.textContent = 'Ouvrir ↗';
+                    docLink.addEventListener('click', function (ev) { ev.stopPropagation(); });
+
+                    btnRow.appendChild(previewDocBtn);
+                    btnRow.appendChild(docLink);
+                    descEl.appendChild(btnRow);
+                }
+
+                wrapper.appendChild(row);
+                wrapper.appendChild(descEl);
+
+                function toggleDesc() {
+                    const hidden = descEl.classList.toggle('hidden');
+                    wrapper.setAttribute('aria-expanded', String(!hidden));
+                }
+
+                wrapper.addEventListener('click', toggleDesc);
+                wrapper.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleDesc();
+                    }
+                });
+
+                return wrapper;
+            }
+
+            function renderRefsPage() {
+                const container = document.getElementById('wbRefs');
+                const pageInfo = document.getElementById('refPageInfo');
+                const prevBtn = document.getElementById('refPrevBtn');
+                const nextBtn = document.getElementById('refNextBtn');
+                const syncStatus = document.getElementById('sheetSyncStatus');
+
+                if (!sheetLoaded) {
+                    pageInfo.textContent = '...';
+                    return;
+                }
+
+                const total = currentFilteredRefs.length;
+                syncStatus.innerHTML = '<span class="sync-dot"></span> ' + total + ' mission' + (total > 1 ? 's' : '') + ' liée' + (total > 1 ? 's' : '') + ' dans le tableau';
+
+                container.innerHTML = '';
+                if (total === 0) {
+                    pageInfo.textContent = '0 / 0';
+                    prevBtn.disabled = true;
+                    nextBtn.disabled = true;
+                    container.innerHTML = '<p style="font-size:0.8rem;color:var(--gray-500);font-style:italic;">Consultez l\'ensemble de nos références sur la carte interactive.</p>';
+                    return;
+                }
+
+                const totalPages = Math.ceil(total / REFS_PER_PAGE);
+                if (refPage >= totalPages) refPage = totalPages - 1;
+                if (refPage < 0) refPage = 0;
+
+                const slice = currentFilteredRefs.slice(refPage * REFS_PER_PAGE, (refPage + 1) * REFS_PER_PAGE);
+                slice.forEach(function (p) {
+                    container.appendChild(buildRefCard(p));
+                });
+
+                pageInfo.textContent = (refPage + 1) + ' / ' + totalPages;
+                prevBtn.disabled = refPage === 0;
+                nextBtn.disabled = refPage >= totalPages - 1;
+            }
+
+            document.getElementById('refPrevBtn').addEventListener('click', function () {
+                if (refPage > 0) {
+                    refPage--;
+                    renderRefsPage();
+                }
+            });
+            document.getElementById('refNextBtn').addEventListener('click', function () {
+                const totalPages = Math.ceil(currentFilteredRefs.length / REFS_PER_PAGE);
+                if (refPage < totalPages - 1) {
+                    refPage++;
+                    renderRefsPage();
+                }
+            });
+
+            function selectFromHash() {
+                const hash = window.location.hash.replace('#', '').trim();
+                const found = EXPERTISES.findIndex(function (e) { return e.id === hash; });
+                selectExpertise(found >= 0 ? found : 0, false);
+            }
+            window.addEventListener('hashchange', selectFromHash);
+            selectFromHash();
+
+            /* 1. Chargement de l'onglet Références */
+            fetch(CSV_URL_REFS)
+                .then(function (res) {
+                    if (!res.ok) throw new Error('Erreur réseau CSV Références');
+                    return res.text();
+                })
+                .then(function (csvText) {
+                    const rows = parseCSV(csvText).slice(1);
+                    allSheetProjects = rows.map(function (r) {
+                        const yearDisplay = (r[COLS_REFS.ANNEE] || '').split('\n')[0].trim();
+                        const client = (r[COLS_REFS.CLIENT] || '').trim();
+                        const category = (r[COLS_REFS.CATEGORIE] || '').trim();
+                        const title = (r[COLS_REFS.TITRE] || '').trim();
+                        const desc = (r[COLS_REFS.DESC] || '').trim() || 'Cliquez sur « Carte interactive » pour localiser cette référence.';
+                        const city = (r[COLS_REFS.VILLE] || '').trim();
+                        const region = (r[COLS_REFS.REGION] || '').trim();
+                        return {
+                            year: yearDisplay,
+                            logo: cleanUrl(r[COLS_REFS.LOGO]),
+                            client: client,
+                            catNorm: normalizeStr(category),
+                            fullNorm: normalizeStr(category + ' ' + title + ' ' + desc),
+                            title: title,
+                            desc: desc,
+                            location: [city, region].filter(Boolean).join(' • '),
+                            docUrl: cleanUrl(r[COLS_REFS.LIVRABLE])
+                        };
+                    }).filter(function (p) { return p.client !== ''; });
+
+                    allSheetProjects.sort(function (a, b) {
+                        if (a.year === 'En cours' && b.year !== 'En cours') return -1;
+                        if (b.year === 'En cours' && a.year !== 'En cours') return 1;
+                        return b.year.localeCompare(a.year);
+                    });
+
+                    sheetLoaded = true;
+                    computeFilteredRefsForCurrent();
+                    renderRefsPage();
+                })
+                .catch(function () {
+                    document.getElementById('wbRefs').innerHTML =
+                        '<p style="font-size:0.8rem;color:var(--gray-500);font-style:italic;">Retrouvez toutes nos missions sur la page Références.</p>';
+                });
+
+            /* 2. Chargement optionnel de l'onglet Expertises (#tags, descriptif méthode, étapes, image sous méthode) */
+            if (CSV_URL_EXPERTISES) {
+                fetch(CSV_URL_EXPERTISES)
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('Erreur CSV Expertises');
+                        return res.text();
+                    })
+                    .then(function (csvText) {
+                        const rows = parseCSV(csvText).slice(1);
+                        rows.forEach(function (r) {
+                            const expIdx = matchExpertiseIndex(r[COLS_EXP.MAILLON]);
+                            if (expIdx === -1) return;
+                            const target = EXPERTISES[expIdx];
+
+                            const newTitle = (r[COLS_EXP.TITRE] || '').trim();
+                            const newTagline = (r[COLS_EXP.ACCROCHE] || '').trim();
+                            const rawTags = (r[COLS_EXP.TAGS] || '').trim();
+                            const newIntro = (r[COLS_EXP.INTRO] || '').trim();
+                            const rawImg = cleanUrl(r[COLS_EXP.IMAGE_METHODE]);
+
+                            if (newTitle) target.title = newTitle;
+                            if (newTagline) target.tagline = newTagline;
+                            if (rawTags) {
+                                const sep = rawTags.indexOf(';') !== -1 ? ';' : ',';
+                                const parsedTags = rawTags.split(sep).map(function (t) {
+                                    return t.replace(/^#+/, '').trim();
+                                }).filter(Boolean);
+                                if (parsedTags.length > 0) target.tags = parsedTags;
+                            }
+                            if (newIntro) target.intro = newIntro;
+                            if (rawImg) target.methodImage = rawImg;
+
+                            const stepCells = [r[COLS_EXP.ETAPE_1], r[COLS_EXP.ETAPE_2], r[COLS_EXP.ETAPE_3]];
+                            stepCells.forEach(function (cellVal, sIdx) {
+                                const parsed = parseColonBlock(cellVal, (target.steps[sIdx] && target.steps[sIdx].title) || ('Étape ' + (sIdx + 1)));
+                                if (parsed) {
+                                    target.steps[sIdx] = { title: parsed.k, text: parsed.v };
+                                }
+                            });
+                        });
+                        dynamicExpertisesLoaded = true;
+                        selectExpertise(currentIdx, false);
+                    })
+                    .catch(function () {});
+            }
+
+            /* 3. Chargement optionnel de l'onglet Livrables (3 blocs descriptifs + Image_Apercu juste en dessous) */
+            if (CSV_URL_LIVRABLES) {
+                fetch(CSV_URL_LIVRABLES)
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('Erreur CSV Livrables');
+                        return res.text();
+                    })
+                    .then(function (csvText) {
+                        const rows = parseCSV(csvText).slice(1);
+                        const grouped = {};
+                        rows.forEach(function (r) {
+                            const expIdx = matchExpertiseIndex(r[COLS_LIVR.MAILLON]);
+                            const title = (r[COLS_LIVR.TITRE] || '').trim();
+                            if (expIdx === -1 || !title) return;
+                            if (!grouped[expIdx]) grouped[expIdx] = [];
+
+                            const blocks = [
+                                parseColonBlock(r[COLS_LIVR.BLOC_1], 'Volet 1'),
+                                parseColonBlock(r[COLS_LIVR.BLOC_2], 'Volet 2'),
+                                parseColonBlock(r[COLS_LIVR.BLOC_3], 'Volet 3')
+                            ].filter(Boolean);
+
+                            grouped[expIdx].push({
+                                type: (r[COLS_LIVR.TYPE] || 'LIVRABLE').trim(),
+                                format: (r[COLS_LIVR.FORMAT] || 'Document').trim(),
+                                title: title,
+                                desc: (r[COLS_LIVR.DESC] || '').trim(),
+                                blocks: blocks,
+                                imageUrl: cleanUrl(r[COLS_LIVR.IMAGE_APERCU]) || '',
+                                fileUrl: cleanUrl(r[COLS_LIVR.LIEN]) || '',
+                                appendMode: (r[COLS_LIVR.MODE] || '').trim() === '+'
+                            });
+                        });
+                        dynamicDeliverablesByExp = grouped;
+                        selectExpertise(currentIdx, false);
+                    })
+                    .catch(function () {});
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions légales, RGPD &amp; Écoconception | DIX Coop</title>
+    <meta name="description" content="Mentions légales de DIX (SCOP SAS à capital variable - CAE), politique de confidentialité sans cookie ni traceur publicitaire, licences libres et déclaration d'écoconception numérique.">
+
+    <!-- Favicon vectoriel carré intégré (0 requête réseau) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23405F59'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='28'>DIX</text></svg>">
+
+    <!-- Police identitaire Oswald (2 graisses uniquement) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIABLES & BASE SOBRE (Angles vifs / Cohérence site DIX Coop)
+           ========================================================================== */
+        :root {
+            --dix-dark: #405F59;
+            --dix-dark-deep: #2c433f;
+            --dix-light: #549e39;
+            --dix-accent-text: #447f2e;
+            --dix-accent-on-dark: #88c470;
+            --dix-bg: #f9fafb;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: var(--gray-700);
+            background-color: var(--dix-bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            border-radius: 0;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--dix-light);
+            outline-offset: 3px;
+        }
+
+        .font-oswald {
+            font-family: 'Oswald', system-ui, -apple-system, sans-serif;
+        }
+
+        .container-nav,
+        .container-lg {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .container-narrow {
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION PRINCIPALE MULTI-PAGES
+           ========================================================================== */
+        .glass-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+
+        .brand-box {
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            color: var(--dix-dark);
+            border: 2px solid var(--dix-dark);
+            padding: 0.1rem 0.55rem;
+            transition: background-color 0.2s, color 0.2s;
+            display: inline-block;
+            line-height: 1.15;
+        }
+
+        .brand-box:hover {
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--gray-700);
+            transition: color 0.2s;
+            padding: 0.2rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--dix-light);
+        }
+
+        .nav-cta {
+            background-color: var(--dix-dark);
+            color: var(--white);
+            padding: 0.6rem 1.35rem;
+            letter-spacing: 0.06em;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--dix-light);
+            transform: translateY(-1px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--dix-dark);
+            padding: 0.4rem 0.75rem;
+            color: var(--dix-dark);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+        }
+
+        @media (max-width: 860px) {
+            .menu-btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1.25rem 1.5rem 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--gray-200);
+                box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            }
+            .nav-links.open { display: flex; }
+        }
+
+        /* ==========================================================================
+           3. EN-TÊTE SOBRE SUR FOND VERT TRAMÉ (0 Ko d'image)
+           ========================================================================== */
+        .page-hero {
+            position: relative;
+            background-color: var(--dix-dark);
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(25, 40, 37, 0.2) 0%, rgba(44, 67, 63, 0.5) 100%);
+            background-size: 28px 28px, 100% 100%;
+            color: var(--white);
+            padding: 3.75rem 0 5rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            padding: 0.3rem 0.95rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.1rem;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2rem, 4.2vw, 3.1rem);
+            font-weight: 400;
+            line-height: 1.15;
+            text-transform: uppercase;
+            max-width: 50rem;
+            margin: 0 auto 1rem;
+        }
+
+        .hero-accent {
+            color: var(--dix-accent-on-dark);
+            font-weight: 500;
+        }
+
+        .page-hero p {
+            font-size: clamp(0.98rem, 1.7vw, 1.12rem);
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 46rem;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .hero-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+            pointer-events: none;
+        }
+
+        .hero-wave svg {
+            display: block;
+            width: 100%;
+            height: 40px;
+        }
+
+        /* ==========================================================================
+           4. CORPS DE PAGE : SOMMAIRE LATÉRAL FIXE + 6 RUBRIQUES RÉGLEMENTAIRES
+           ========================================================================== */
+        .section-legal {
+            padding: 3.5rem 0 5rem;
+            background-color: var(--gray-50);
+            flex: 1;
+        }
+
+        .legal-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: start;
+        }
+
+        @media (min-width: 960px) {
+            .legal-layout {
+                grid-template-columns: 270px minmax(0, 1fr);
+                gap: 2.75rem;
+            }
+        }
+
+        /* Sommaire latéral */
+        .legal-toc {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 1.35rem;
+        }
+
+        @media (min-width: 960px) {
+            .legal-toc {
+                position: sticky;
+                top: 5.75rem;
+            }
+        }
+
+        .toc-title {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dix-accent-text);
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: block;
+        }
+
+        .toc-list {
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        .toc-link {
+            display: block;
+            padding: 0.45rem 0.65rem;
+            font-size: 0.84rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--gray-700);
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .toc-link:hover {
+            background-color: var(--gray-50);
+            color: var(--dix-dark);
+            border-left-color: var(--dix-light);
+        }
+
+        .toc-meta {
+            margin-top: 1.15rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--gray-100);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.74rem;
+            color: var(--gray-500);
+            line-height: 1.45;
+        }
+
+        /* Blocs de contenu légal */
+        .legal-blocks {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .legal-block {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 1.85rem 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .legal-block {
+                padding: 1.4rem 1.25rem;
+            }
+        }
+
+        .block-kicker {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dix-accent-text);
+            margin-bottom: 0.3rem;
+        }
+
+        .legal-block h2 {
+            font-size: 1.42rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .legal-p {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.87rem;
+            color: var(--gray-700);
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+        }
+
+        .legal-p:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-p a {
+            color: var(--dix-dark);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .legal-p a:hover {
+            color: var(--dix-light);
+        }
+
+        /* Grille d'identité juridique */
+        .id-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            background-color: var(--gray-200);
+            border: 1px solid var(--gray-200);
+            gap: 1px;
+            margin: 1rem 0;
+        }
+
+        @media (min-width: 640px) {
+            .id-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .id-cell {
+            background-color: var(--gray-50);
+            padding: 0.85rem 1rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .id-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--gray-500);
+            margin-bottom: 0.2rem;
+        }
+
+        .id-val {
+            font-size: 0.85rem;
+            color: var(--gray-800);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Listes à puces carrées */
+        .square-list {
+            display: grid;
+            gap: 0.55rem;
+            margin: 0.75rem 0 1rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        .square-list li {
+            position: relative;
+            padding-left: 1rem;
+            line-height: 1.55;
+        }
+
+        .square-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.52rem;
+            width: 5px;
+            height: 5px;
+            background-color: var(--dix-light);
+        }
+
+        /* Encart Écoconception & Indicateurs mesurables */
+        .eco-kpis {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin: 1.1rem 0 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .eco-kpis {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .eco-kpi-card {
+            background-color: #f4f7f6;
+            border: 1px solid #cddad6;
+            padding: 0.95rem 1rem;
+        }
+
+        .eco-kpi-num {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            line-height: 1.15;
+            margin-bottom: 0.2rem;
+        }
+
+        .eco-kpi-lbl {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.76rem;
+            color: var(--gray-600);
+            line-height: 1.35;
+        }
+
+        .legal-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1.1rem;
+        }
+
+        .btn-legal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.05rem;
+            background-color: var(--dix-dark);
+            border: 1px solid var(--dix-dark);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.18s, border-color 0.18s;
+        }
+
+        .btn-legal:hover {
+            background-color: var(--dix-light);
+            border-color: var(--dix-light);
+        }
+
+        .btn-legal-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.05rem;
+            background-color: var(--white);
+            border: 1px solid var(--gray-300);
+            color: var(--dix-dark);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.18s, border-color 0.18s;
+        }
+
+        .btn-legal-outline:hover {
+            border-color: var(--dix-dark);
+            background-color: var(--gray-50);
+        }
+
+        .inline-feedback {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            color: var(--dix-accent-text);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           5. FOOTER & TIROIR COMPTEURS (Cohérence toutes pages)
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--gray-900);
+            color: var(--gray-400);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--gray-800);
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 820px) {
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1.1fr; gap: 3rem; }
+        }
+
+        .footer-logo {
+            font-size: 1.75rem;
+            font-weight: 500;
+            border: 2px solid var(--gray-600);
+            color: var(--white);
+            padding: 0.1rem 0.65rem;
+            display: inline-block;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--gray-300);
+            max-width: 24rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-address {
+            font-style: normal;
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-list {
+            display: grid;
+            gap: 0.65rem;
+            font-size: 0.88rem;
+        }
+
+        .footer-list a:hover {
+            color: var(--white);
+        }
+
+        .legal-card {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(31, 41, 55, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.84rem;
+            color: var(--gray-400);
+        }
+
+        .footer-bottom {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-800);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--gray-500);
+        }
+
+        .stats-trigger-link {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            font-size: inherit;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .stats-trigger-link:hover { color: var(--white); }
+
+        .stats-drawer {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            width: min(34rem, calc(100vw - 2rem));
+            max-height: 78vh;
+            background: var(--white);
+            border: 1px solid var(--dix-dark);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.22);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+        }
+        .stats-drawer-head {
+            background: var(--dix-dark);
+            color: var(--white);
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .stats-drawer-body {
+            padding: 0.9rem 1rem;
+            overflow-y: auto;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            color: var(--gray-700);
+        }
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+        .stats-table th, .stats-table td {
+            text-align: left;
+            padding: 0.38rem 0.45rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .stats-table th {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--gray-500);
+        }
+        .stats-drawer-foot {
+            padding: 0.6rem 1rem;
+            border-top: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.72rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION PRINCIPALE MULTI-PAGES -->
+    <nav class="glass-nav" aria-label="Navigation principale">
+        <div class="container-nav nav-inner">
+            <a href="index.html" class="font-oswald brand-box" aria-label="DIX — Retour à l'accueil">DIX</a>
+
+            <button type="button" class="font-oswald menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">
+                Menu
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+            <div class="font-oswald nav-links" id="mainNav">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="expertises.html" class="nav-link">Expertises</a>
+                <a href="references.html" class="nav-link">Références</a>
+                <a href="outils.html" class="nav-link">Outils</a>
+                <a href="eclairages.html" class="nav-link">Éclairages</a>
+                <a href="collectif.html" class="nav-link">La Coopérative</a>
+                <a href="index.html#contact" class="nav-cta">Nous contacter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- EN-TÊTE SOBRE -->
+    <header class="page-hero">
+        <div class="container-narrow">
+            <span class="font-oswald hero-pill">Transparence &bull; Vie privée &bull; Sobriété numérique</span>
+            <h1 class="font-oswald">
+                Mentions légales &amp; <span class="hero-accent">écoconception</span>
+            </h1>
+            <p>
+                Informations réglementaires de la coopérative DIX, politique zéro cookie, licences de nos communs numériques et engagements mesurables de sobriété environnementale.
+            </p>
+        </div>
+
+        <div class="hero-wave" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <polygon points="0,120 1200,120 1200,75 0,120" fill="#f9fafb"></polygon>
+            </svg>
+        </div>
+    </header>
+
+    <!-- CONTENU RÉGLEMENTAIRE & DÉCLARATION D'ÉCOCONCEPTION -->
+    <main class="section-legal">
+        <div class="container-lg legal-layout">
+
+            <!-- SOMMAIRE LATÉRAL D'ACCÈS RAPIDE -->
+            <aside class="legal-toc" aria-label="Sommaire des mentions légales">
+                <span class="font-oswald toc-title">Sommaire</span>
+                <nav class="font-oswald toc-list">
+                    <a href="#editeur" class="toc-link">01. Éditeur du site</a>
+                    <a href="#hebergement" class="toc-link">02. Hébergement</a>
+                    <a href="#confidentialite" class="toc-link">03. RGPD &amp; Zéro cookie</a>
+                    <a href="#propriete" class="toc-link">04. Propriété &amp; Communs libres</a>
+                    <a href="#ecoconception" class="toc-link">05. Déclaration d'écoconception</a>
+                    <a href="#accessibilite" class="toc-link">06. Accessibilité &amp; Contact</a>
+                </nav>
+                <p class="toc-meta">
+                    Conformité loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN) et Règlement général sur la protection des données (UE 2016/679).
+                </p>
+            </aside>
+
+            <!-- LES 6 RUBRIQUES -->
+            <div class="legal-blocks">
+
+                <!-- 01. ÉDITEUR DU SITE -->
+                <section id="editeur" class="legal-block">
+                    <span class="font-oswald block-kicker">Rubrique 01</span>
+                    <h2 class="font-oswald">Éditeur du site</h2>
+                    <p class="legal-p">
+                        Le site <strong>www.dix.coop</strong> est édité par la société coopérative DIX, entreprise relevant de l'Économie Sociale et Solidaire (loi n° 2014-856 du 31 juillet 2014) :
+                    </p>
+
+                    <div class="id-grid">
+                        <div class="id-cell">
+                            <span class="id-label">Dénomination sociale</span>
+                            <span class="id-val">DIX – La Coopérative des Transitions Agricoles et Alimentaires Territoriales</span>
+                        </div>
+                        <div class="id-cell">
+                            <span class="id-label">Forme juridique</span>
+                            <span class="id-val">Société Coopérative et Participative par actions simplifiée (SCOP SAS) à capital variable, organisée en Coopérative d'Activité et d'Emploi (CAE)</span>
+                        </div>
+                        <div class="id-cell">
+                            <span class="id-label">Siège social</span>
+                            <span class="id-val">6 Grande Rue, 77320 Chartronges (France)</span>
+                        </div>
+                        <div class="id-cell">
+                            <span class="id-label">Immatriculation &amp; Capital</span>
+                            <span class="id-val">830 937 710 R.C.S. Meaux &bull; SIRET 830 937 710 00028<br>Capital variable (capital statutaire de référence : 30 000,00 &euro;)</span>
+                        </div>
+                        <div class="id-cell">
+                            <span class="id-label">Code APE &amp; N° TVA intracommunautaire</span>
+                            <span class="id-val">APE 70.22Z &bull; TVA FR 54 830 937 710</span>
+                        </div>
+                        <div class="id-cell">
+                            <span class="id-label">Direction de la publication &amp; Contact</span>
+                            <span class="id-val">M. Pierre-Alain Mory, Président<br><a href="mailto:contact@dix.coop" style="color:var(--dix-dark);text-decoration:underline;">contact@dix.coop</a> &bull; 07 83 00 09 56</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 02. HÉBERGEMENT -->
+                <section id="hebergement" class="legal-block">
+                    <span class="font-oswald block-kicker">Rubrique 02</span>
+                    <h2 class="font-oswald">Hébergement statique</h2>
+                    <p class="legal-p">
+                        Afin de limiter les infrastructures serveur tournant en continu (bases de données et moteurs dynamiques énergivores), le site <strong>www.dix.coop</strong> est généré sous forme de fichiers HTML statiques légers et hébergé via le service <strong>GitHub Pages</strong> :
+                    </p>
+                    <ul class="square-list">
+                        <li><strong>Hébergeur :</strong> GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (entité européenne : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas) — <a href="https://pages.github.com" target="_blank" rel="noopener" style="color:var(--dix-dark);text-decoration:underline;">pages.github.com</a>.</li>
+                        <li><strong>Fonds cartographiques souverains :</strong> la carte interactive des références s'appuie sur le service public français <strong>IGN Géoplateforme</strong> (<a href="https://cartes.gouv.fr" target="_blank" rel="noopener" style="color:var(--dix-dark);text-decoration:underline;">cartes.gouv.fr</a>) ainsi que sur les serveurs communautaires d'<strong>OpenStreetMap France</strong>.</li>
+                    </ul>
+                </section>
+
+                <!-- 03. RGPD, DONNÉES PERSONNELLES & ZÉRO COOKIE -->
+                <section id="confidentialite" class="legal-block">
+                    <span class="font-oswald block-kicker">Rubrique 03</span>
+                    <h2 class="font-oswald">Protection des données (RGPD) &amp; Absence de cookies</h2>
+                    <p class="legal-p">
+                        La coopérative DIX applique le principe de <strong>minimisation stricte des données</strong> dès la conception du site :
+                    </p>
+                    <ul class="square-list">
+                        <li><strong>Zéro cookie tiers ou publicitaire :</strong> ce site ne dépose aucun cookie de pistage, de profilage commercial ou de régie tierce (ni Google Analytics, ni Meta Pixel). C'est pourquoi vous pouvez le consulter librement sans être interrompu&middot;e par un bandeau de consentement aux cookies.</li>
+                        <li><strong>Compteurs d'intérêt anonymes :</strong> pour identifier les thématiques, articles, outils et livrables les plus utiles à nos lecteur&middot;rice&middot;s, le site utilise un micro-compteur interne sans cookie ni identifiant individuel, qui incrémente uniquement le nombre global de consultations par élément (sans collecte d'adresse IP ni empreinte navigateur). Lors d'une session de test ou de navigation, un récapitulatif temporaire peut résider dans la mémoire locale de votre navigateur (<code>localStorage</code>), effaçable à tout moment ci-dessous.</li>
+                        <li><strong>Prises de contact volontaires :</strong> lorsque vous nous écrivez à <a href="mailto:contact@dix.coop">contact@dix.coop</a> (demande de mission, candidature sociétariat/CAE, proposition d'article ou de défi au Laboratoire), vos coordonnées ne sont utilisées que par les associés de DIX pour instruire votre demande et ne sont jamais cédées ni louées à des tiers.</li>
+                    </ul>
+                    <p class="legal-p">
+                        <strong>Exercice de vos droits :</strong> conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, de limitation et d'effacement des informations vous concernant en écrivant à <a href="mailto:contact@dix.coop">contact@dix.coop</a> (ou par courrier postal au siège social). En cas de difficulté, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).
+                    </p>
+
+                    <div class="legal-actions-row">
+                        <button type="button" id="clearLocalStatsBtn" class="font-oswald btn-legal-outline">
+                            Réinitialiser la mémoire locale de mon navigateur
+                        </button>
+                        <span id="clearLocalFeedback" class="inline-feedback hidden" role="status" aria-live="polite">
+                            Mémoire locale réinitialisée &#10003;
+                        </span>
+                    </div>
+                </section>
+
+                <!-- 04. PROPRIÉTÉ INTELLECTUELLE & COMMUNS NUMÉRIQUES LIBRES -->
+                <section id="propriete" class="legal-block">
+                    <span class="font-oswald block-kicker">Rubrique 04</span>
+                    <h2 class="font-oswald">Propriété intellectuelle &amp; Communs libres (AGPL v3)</h2>
+                    <p class="legal-p">
+                        Notre démarche articule la protection de l'identité coopérative de DIX et des références de nos client&middot;e&middot;s avec le partage volontaire de communs méthodologiques et numériques :
+                    </p>
+                    <ul class="square-list">
+                        <li><strong>Outils numériques &amp; simulateurs en licence libre :</strong> sauf mention contraire, les calculateurs, simulateurs et briques logicielles développés en propre par DIX et son Laboratoire (tels que <em>DIX.MENSION</em>, <em>DIX.PATCH</em> ou <em>DIX.TANCE</em>) sont placés sous licence libre <strong>GNU Affero General Public License v3.0 (AGPL v3)</strong> afin d'en garantir la transparence, la liberté d'usage, l'adaptation locale et le partage à l'identique des améliorations.</li>
+                        <li><strong>Éclairages &amp; carnets de terrain :</strong> les articles et synthèses méthodologiques publiés dans la rubrique <em>Éclairages</em> peuvent être cités et repris à des fins non commerciales d'intérêt général sous réserve de mentionner explicitement l'auteur&middot;rice, la coopérative <strong>DIX Coop</strong> et le lien vers la publication originale sur <code>www.dix.coop</code>.</li>
+                        <li><strong>Identité, extraits de livrables &amp; logos partenaires :</strong> la dénomination DIX, sa charte graphique ainsi que les plans et extraits d'études demeurent la propriété de DIX ou de leurs maîtres d'ouvrage respectifs. Les logotypes des structures accompagnées figurant sur la mosaïque et la carte des références sont cités à titre strictement informatif de référence professionnelle ; toute structure souhaitant actualiser ou retirer son logotype peut en faire la demande immédiate à <a href="mailto:contact@dix.coop">contact@dix.coop</a>.</li>
+                    </ul>
+                </section>
+
+                <!-- 05. DÉCLARATION D'ÉCOCONCEPTION NUMÉRIQUE -->
+                <section id="ecoconception" class="legal-block">
+                    <span class="font-oswald block-kicker">Rubrique 05 &bull; Engagement environnemental</span>
+                    <h2 class="font-oswald">Déclaration d'écoconception numérique</h2>
+                    <p class="legal-p">
+                        Par cohérence avec nos missions de relocalisation et de sobriété territoriale, ce site a été intégralement conçu selon les principes du Référentiel général d'écoconception de services numériques (RGESN) pour atteindre la classe <strong>A / A+</strong> sur les outils d'audit carbone (moins de 0,05 g d'équivalent CO<sub>2</sub> par page consultée) :
+                    </p>
+
+                    <div class="eco-kpis">
+                        <div class="eco-kpi-card">
+                            <div class="font-oswald eco-kpi-num" id="liveDomWeight">~24 Ko</div>
+                            <div class="eco-kpi-lbl">Poids HTML/CSS/JS de cette page (soit ~80 fois moins que la moyenne du web mondial)</div>
+                        </div>
+                        <div class="eco-kpi-card">
+                            <div class="font-oswald eco-kpi-num">0 Ko image</div>
+                            <div class="eco-kpi-lbl">Aucune photo décorative ni vidéo chargée à l'ouverture (trames vectorielles CSS/SVG)</div>
+                        </div>
+                        <div class="eco-kpi-card">
+                            <div class="font-oswald eco-kpi-num">0 framework</div>
+                            <div class="eco-kpi-lbl">Code natif sans bibliothèque JS superflue, compatible avec les terminaux anciens</div>
+                        </div>
+                    </div>
+
+                    <ul class="square-list">
+                        <li><strong>Chargement strictement à la demande :</strong> les plans fonctionnels, aperçus de livrables, maquettes d'outils et illustrations d'articles ne sont téléchargés que lorsque vous cliquez explicitement sur un bouton d'aperçu.</li>
+                        <li><strong>Sobriété typographique &amp; processeur :</strong> limitation à une seule police titrage légère (<em>Oswald</em> en deux graisses) couplée aux polices système natives déjà présentes sur votre appareil, sans animation continue sollicitant inutilement la batterie.</li>
+                    </ul>
+
+                    <div class="legal-actions-row">
+                        <a href="https://www.websitecarbon.com/website/dix-coop/" target="_blank" rel="noopener" id="verifyCarbonBtn" class="font-oswald btn-legal">
+                            Vérifier l'empreinte sur Website Carbon &nearr;
+                        </a>
+                        <a href="collectif.html#equipe" class="font-oswald btn-legal-outline">
+                            Voir notre démarche d'éco-mobilité en mission &rarr;
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 06. ACCESSIBILITÉ, RESPONSABILITÉ & SIGNALEMENT -->
+                <section id="accessibilite" class="legal-block">
+                    <span class="font-oswald block-kicker">Rubrique 06</span>
+                    <h2 class="font-oswald">Accessibilité &amp; Signalement</h2>
+                    <p class="legal-p">
+                        Nous veillons à rendre nos contenus et simulateurs lisibles par le plus grand nombre : contrastes renforcés, hiérarchie sémantique des titres, navigation complète au clavier (touche <code>Tab</code>, flèches directionnelles sur l'explorateur d'expertises et la liseuse d'articles, touche <code>Échap</code> pour fermer les fenêtres) et respect automatique de la préférence système de réduction des mouvements (<code>prefers-reduced-motion</code>).
+                    </p>
+                    <p class="legal-p">
+                        Les résultats fournis par nos simulateurs en libre accès constituent des ordres de grandeur d'aide au pré-diagnostic et ne sauraient remplacer une étude de faisabilité technique, agronomique, sanitaire ou juridique adaptée aux spécificités de votre site. Si vous constatez un défaut d'accessibilité ou une erreur matérielle sur une page, écrivez-nous à <a href="mailto:contact@dix.coop">contact@dix.coop</a>.
+                    </p>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container-lg">
+            <div class="footer-grid">
+                <div>
+                    <span class="font-oswald footer-logo">DIX</span>
+                    <p class="footer-desc">
+                        La coopérative d'ingénierie et d'assistance à maîtrise d'ouvrage dédiée à la relocalisation des systèmes agricoles et alimentaires territoriaux.
+                    </p>
+                    <address class="footer-address">
+                        <span>6 Grande Rue, 77320 Chartronges</span>
+                        <span><a href="mailto:contact@dix.coop">contact@dix.coop</a></span>
+                    </address>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="font-oswald">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="expertises.html">Expertises &amp; Solutions</a></li>
+                        <li><a href="references.html">Carte des Références</a></li>
+                        <li><a href="outils.html">Outils &amp; Lab</a></li>
+                        <li><a href="eclairages.html">Éclairages</a></li>
+                        <li><a href="collectif.html">La Coopérative (CAE)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="font-oswald">Informations légales</h4>
+                    <ul class="footer-list">
+                        <li><a href="mentions-legales.html" aria-current="page" style="color:#ffffff;">Mentions légales</a></li>
+                    </ul>
+                    <div class="legal-card">
+                        <strong class="font-oswald" style="color: #fff; display: block; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.2rem;">SCOP SAS</strong>
+                        à capital variable (Forme CAE)<br>
+                        SIREN 830 937 710
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="current-year">2026</span> DIX Coop. Tous droits réservés.</span>
+                <span>
+                    Site éco-conçu &bull; Sans cookie ni traqueur &bull;
+                    <button type="button" id="openStatsBtn" class="stats-trigger-link" title="Consulter les compteurs d'interactions (Alt+S)">Compteurs</button>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TIROIR COMPTEURS D'AUDIENCE & D'INTÉRÊT (Zéro cookie) -->
+    <aside id="dixStatsPanel" class="stats-drawer hidden" aria-label="Compteurs de consultation DIX">
+        <div class="stats-drawer-head">
+            <strong class="font-oswald" style="letter-spacing:0.06em;text-transform:uppercase;font-weight:500;">Compteurs d'intérêt &bull; DIX Coop</strong>
+            <div style="display:flex;gap:0.4rem;">
+                <button type="button" id="exportStatsBtn" class="font-oswald" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.2rem 0.55rem;font-size:0.72rem;text-transform:uppercase;cursor:pointer;">Export CSV</button>
+                <button type="button" id="closeStatsBtn" class="font-oswald" style="background:#fff;border:none;color:#405F59;padding:0.2rem 0.55rem;font-size:0.72rem;text-transform:uppercase;cursor:pointer;">Fermer &times;</button>
+            </div>
+        </div>
+        <div class="stats-drawer-body" id="dixStatsBody"></div>
+        <div class="stats-drawer-foot">
+            <span id="dixStatsModeLabel">Mode local (session navigateur)</span>
+            <span>Raccourci : Alt + S</span>
+        </div>
+    </aside>
+
+    <!-- SCRIPT NATIF ÉCO-CONÇU (Zéro dépendance externe) -->
+    <script>
+        (function () {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            /* Mesure réelle du poids du code HTML/CSS/JS de la page affichée */
+            try {
+                const kb = Math.max(18, Math.round((document.documentElement.outerHTML.length) / 1024));
+                const weightEl = document.getElementById('liveDomWeight');
+                if (weightEl) weightEl.textContent = '~' + kb + ' Ko';
+            } catch (e) {}
+
+            /* =========================================================================
+               MICRO-MODULE COMPTEURS DIX (0 cookie, 0 librairie, compatible Google Sheets)
+               ========================================================================= */
+            const DIX_STATS_ENDPOINT = "";
+            const DIX_STATS_KEY = "dix_coop_stats_v1";
+            const PAGE_NAME = "mentions-legales.html";
+            let memoryStats = {};
+
+            function escapeHtml(s) {
+                return (s || '').toString()
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function readLocalStats() {
+                try {
+                    const raw = localStorage.getItem(DIX_STATS_KEY);
+                    return raw ? JSON.parse(raw) : memoryStats;
+                } catch (e) {
+                    return memoryStats;
+                }
+            }
+
+            function dixTrack(category, label) {
+                if (!category || !label) return;
+                const cleanLabel = String(label).trim().slice(0, 140);
+                const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+                const store = readLocalStats();
+                const key = category + "::" + cleanLabel;
+                if (!store[key]) {
+                    store[key] = { cat: category, label: cleanLabel, page: PAGE_NAME, count: 0, last: now };
+                }
+                store[key].count += 1;
+                store[key].last = now;
+                store[key].page = PAGE_NAME;
+                memoryStats = store;
+                try {
+                    localStorage.setItem(DIX_STATS_KEY, JSON.stringify(store));
+                } catch (e) {}
+
+                if (DIX_STATS_ENDPOINT) {
+                    const payload = JSON.stringify({ cat: category, label: cleanLabel, page: PAGE_NAME });
+                    try {
+                        if (navigator.sendBeacon) {
+                            navigator.sendBeacon(DIX_STATS_ENDPOINT, payload);
+                        } else {
+                            fetch(DIX_STATS_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: payload }).catch(function () {});
+                        }
+                    } catch (e) {}
+                }
+                if (!document.getElementById('dixStatsPanel').classList.contains('hidden')) {
+                    renderStatsDrawer();
+                }
+            }
+
+            function renderStatsDrawer() {
+                const body = document.getElementById('dixStatsBody');
+                const modeLbl = document.getElementById('dixStatsModeLabel');
+                modeLbl.textContent = DIX_STATS_ENDPOINT ? "Connecté au Google Sheet DIX" : "Aperçu local (collez DIX_STATS_ENDPOINT pour globaliser)";
+
+                const items = Object.values(readLocalStats()).sort(function (a, b) { return b.count - a.count; });
+                if (items.length === 0) {
+                    body.innerHTML = '<p style="color:var(--gray-500);font-style:italic;">Aucune interaction enregistrée pour le moment.</p>';
+                    return;
+                }
+                let html = '<table class="stats-table"><thead><tr><th>Catégorie</th><th>Élément consulté</th><th>Clics</th></tr></thead><tbody>';
+                items.forEach(function (it) {
+                    html += '<tr><td><strong>' + escapeHtml(it.cat) + '</strong></td><td>' + escapeHtml(it.label) + '</td><td><strong>' + it.count + '</strong></td></tr>';
+                });
+                html += '</tbody></table>';
+                body.innerHTML = html;
+            }
+
+            function toggleStatsDrawer(forceOpen) {
+                const panel = document.getElementById('dixStatsPanel');
+                const willOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+                panel.classList.toggle('hidden', !willOpen);
+                if (willOpen) renderStatsDrawer();
+            }
+
+            document.getElementById('openStatsBtn').addEventListener('click', function () { toggleStatsDrawer(); });
+            document.getElementById('closeStatsBtn').addEventListener('click', function () { toggleStatsDrawer(false); });
+            document.getElementById('exportStatsBtn').addEventListener('click', function () {
+                const items = Object.values(readLocalStats()).sort(function (a, b) { return b.count - a.count; });
+                let csv = "Categorie,Element,Page,Compteur,Dernier_Clic\n";
+                items.forEach(function (it) {
+                    csv += '"' + it.cat.replace(/"/g, '""') + '","' + it.label.replace(/"/g, '""') + '","' + it.page + '",' + it.count + ',"' + it.last + '"\n';
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'compteurs_dix.csv';
+                a.click();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.altKey && (e.key === 's' || e.key === 'S')) {
+                    e.preventDefault();
+                    toggleStatsDrawer();
+                }
+            });
+            if (new URLSearchParams(window.location.search).get('stats') === '1') {
+                toggleStatsDrawer(true);
+            }
+
+            dixTrack('Page', 'Mentions légales & Écoconception (mentions-legales.html)');
+
+            document.querySelectorAll('.nav-links a, .brand-box').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    dixTrack('Navigation', 'Menu -> ' + (link.textContent.trim() || 'Accueil'));
+                });
+            });
+
+            /* Menu mobile */
+            const menuBtn = document.getElementById('menuBtn');
+            const mainNav = document.getElementById('mainNav');
+            if (menuBtn && mainNav) {
+                menuBtn.addEventListener('click', function () {
+                    const isOpen = mainNav.classList.toggle('open');
+                    menuBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+            }
+
+            /* Bouton transparent de purge de la mémoire locale navigateur (sans alert/confirm) */
+            const clearBtn = document.getElementById('clearLocalStatsBtn');
+            const clearFeedback = document.getElementById('clearLocalFeedback');
+            if (clearBtn && clearFeedback) {
+                clearBtn.addEventListener('click', function () {
+                    memoryStats = {};
+                    try {
+                        localStorage.removeItem(DIX_STATS_KEY);
+                    } catch (e) {}
+                    clearFeedback.classList.remove('hidden');
+                    if (!document.getElementById('dixStatsPanel').classList.contains('hidden')) {
+                        renderStatsDrawer();
+                    }
+                    setTimeout(function () {
+                        clearFeedback.classList.add('hidden');
+                    }, 3200);
+                });
+            }
+
+            const verifyCarbonBtn = document.getElementById('verifyCarbonBtn');
+            if (verifyCarbonBtn) {
+                verifyCarbonBtn.addEventListener('click', function () {
+                    dixTrack('Outil', 'Vérification externe — Website Carbon');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
