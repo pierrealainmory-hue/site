@@ -1237,17 +1237,16 @@
 
         .modal-window {
             background: var(--white);
-            border: 1px solid var(--gray-300);
+            border: 2px solid var(--dix-dark);
             width: 100%;
             max-width: 62rem;
             max-height: 91vh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
         }
 
         .modal-window.modal-compact {
-            max-width: 34rem;
+            max-width: 35rem;
         }
 
         .modal-bar {
@@ -1261,7 +1260,7 @@
         }
 
         .modal-bar-title {
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             font-weight: 500;
             color: var(--dix-dark);
             text-transform: uppercase;
@@ -1269,26 +1268,28 @@
         }
 
         .modal-close {
-            background: var(--white);
-            border: 1px solid var(--gray-300);
-            color: var(--gray-700);
-            padding: 0.35rem 0.75rem;
-            font-size: 0.78rem;
-            text-transform: uppercase;
+            background-color: var(--white);
+            border: 1px solid var(--dix-dark);
+            color: var(--dix-dark);
+            padding: 0.34rem 0.75rem;
+            font-size: 0.76rem;
+            font-weight: 500;
             letter-spacing: 0.06em;
+            text-transform: uppercase;
             cursor: pointer;
             flex-shrink: 0;
+            transition: background-color 0.16s, color 0.16s;
         }
 
         .modal-close:hover {
-            background: var(--dix-dark);
+            background-color: var(--dix-dark);
             color: var(--white);
-            border-color: var(--dix-dark);
         }
 
         .modal-body {
-            padding: 1.35rem;
+            padding: 1.35rem 1.45rem;
             overflow-y: auto;
+            background-color: var(--white);
             display: grid;
             gap: 1.05rem;
         }
@@ -1296,7 +1297,7 @@
         .modal-foot {
             padding: 0.9rem 1.35rem;
             border-top: 1px solid var(--gray-200);
-            background: var(--gray-50);
+            background-color: var(--gray-50);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -1304,91 +1305,6 @@
             gap: 0.75rem;
         }
 
-        /* Formulaire pop-up Groupe de réflexion La Fabrique */
-        .fab-project-pill {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.84rem;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            color: var(--dix-dark);
-            background-color: var(--white);
-            border: 1px solid var(--gray-200);
-            border-left: 3px solid var(--dix-light);
-            padding: 0.5rem 0.75rem;
-        }
-
-        .fab-form-intro {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.83rem;
-            color: var(--gray-700);
-            background-color: var(--dix-sage-bg);
-            border: 1px solid var(--dix-sage-border);
-            padding: 0.72rem 0.85rem;
-            line-height: 1.5;
-        }
-
-        .fab-field {
-            display: grid;
-            gap: 0.28rem;
-        }
-
-        .fab-field label {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.76rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--dix-dark);
-        }
-
-        .fab-input {
-            width: 100%;
-            padding: 0.56rem 0.7rem;
-            border: 1px solid var(--gray-300);
-            background-color: var(--white);
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.85rem;
-            color: var(--gray-900);
-        }
-
-        .fab-input:focus {
-            outline: 2px solid var(--dix-light);
-            border-color: var(--dix-dark);
-        }
-
-        .fab-ethics-note {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.74rem;
-            color: var(--gray-500);
-            line-height: 1.45;
-        }
-
-        .fab-feedback {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.82rem;
-            padding: 0.7rem 0.85rem;
-            line-height: 1.48;
-        }
-
-        .fab-feedback.is-ok {
-            background-color: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-        }
-
-        .fab-feedback.is-warn {
-            background-color: #fffbeb;
-            border: 1px solid #fde68a;
-            color: #92400e;
-        }
-
-        .fab-feedback.is-err {
-            background-color: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
-        }
-
-        /* Composants Maquettes & Portail Territorial */
         .modal-visual-wrap {
             border: 1px solid var(--gray-200);
             background-color: var(--gray-50);
@@ -1405,13 +1321,6 @@
             margin-bottom: 0.55rem;
         }
 
-        .modal-frame {
-            width: 100%;
-            height: 55vh;
-            border: 1px solid var(--gray-200);
-            background: var(--white);
-        }
-
         .modal-img {
             display: block;
             max-width: 100%;
@@ -1420,25 +1329,104 @@
             border: 1px solid var(--gray-200);
         }
 
-        .mq-window {
-            border: 1px solid var(--gray-300);
-            background-color: #f4f7f6;
-            font-family: system-ui, -apple-system, sans-serif;
+        .modal-frame {
+            width: 100%;
+            height: 56vh;
+            border: 1px solid var(--gray-200);
+            background-color: var(--white);
         }
 
-        .mq-bar {
-            background-color: var(--gray-800);
-            color: var(--gray-200);
-            padding: 0.45rem 0.85rem;
+        /* Simulateur rapide DIX.MENSION intégré à la modale */
+        .quick-sim-box {
+            background-color: var(--dix-sage-bg);
+            border: 1px solid var(--dix-sage-border);
+            padding: 1.05rem 1.2rem;
+        }
+
+        .quick-sim-controls {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+            margin: 0.6rem 0 0.95rem;
+        }
+
+        @media (min-width: 680px) {
+            .quick-sim-controls {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .quick-sim-field label {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
-            font-size: 0.74rem;
+            gap: 0.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--gray-700);
+        }
+
+        .quick-sim-field input[type="range"] {
+            width: 100%;
+            margin-top: 0.35rem;
+            accent-color: var(--dix-dark);
+        }
+
+        .quick-sim-results {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+
+        @media (max-width: 560px) {
+            .quick-sim-results {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quick-kpi {
+            background-color: var(--white);
+            border: 1px solid var(--dix-sage-border);
+            padding: 0.6rem 0.75rem;
+            text-align: center;
+        }
+
+        .quick-kpi-val {
+            font-size: 1.22rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+            line-height: 1.15;
+        }
+
+        .quick-kpi-lbl {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.72rem;
+            color: var(--gray-600);
+            margin-top: 0.15rem;
+        }
+
+        /* Maquettes d'interface & Démonstrateur Portail Territorial */
+        .mq-window {
+            border: 1px solid var(--gray-200);
+            background-color: var(--white);
+        }
+
+        .mq-bar {
+            background-color: var(--dix-dark);
+            color: var(--white);
+            padding: 0.55rem 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.76rem;
         }
 
         .mq-body {
-            padding: 1rem;
+            padding: 1.05rem;
+            background-color: var(--gray-50);
             display: grid;
             gap: 0.85rem;
         }
@@ -1449,90 +1437,94 @@
             gap: 0.85rem;
         }
 
-        @media (min-width: 720px) {
+        @media (min-width: 740px) {
             .mq-grid {
-                grid-template-columns: 1fr 1.25fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         .mq-panel {
-            background: var(--white);
+            background-color: var(--white);
             border: 1px solid var(--gray-200);
-            padding: 0.85rem;
+            padding: 0.9rem 1rem;
         }
 
         .mq-panel h4 {
             font-family: 'Oswald', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 0.06em;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
             color: var(--dix-dark);
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.6rem;
             padding-bottom: 0.35rem;
-            border-bottom: 1px solid var(--gray-100);
-        }
-
-        .mq-kpis {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.5rem;
-            margin-bottom: 0.65rem;
-        }
-
-        .mq-kpi {
-            background: var(--gray-50);
-            border: 1px solid var(--gray-200);
-            padding: 0.45rem 0.55rem;
-        }
-
-        .mq-kpi strong {
-            display: block;
-            font-family: 'Oswald', sans-serif;
-            font-size: 1rem;
-            color: var(--dix-dark);
-        }
-
-        .mq-kpi span {
-            font-size: 0.68rem;
-            color: var(--gray-500);
+            border-bottom: 1px solid var(--gray-200);
         }
 
         .mq-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.74rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.76rem;
         }
 
         .mq-table th,
         .mq-table td {
-            padding: 0.32rem 0.4rem;
+            padding: 0.36rem 0.42rem;
             border-bottom: 1px solid var(--gray-100);
             text-align: left;
+            color: var(--gray-700);
         }
 
         .mq-table th {
             font-size: 0.68rem;
             text-transform: uppercase;
+            letter-spacing: 0.04em;
             color: var(--gray-500);
-            font-weight: 600;
+        }
+
+        .mq-kpis {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.48rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .mq-kpi {
+            background-color: var(--dix-sage-bg);
+            border: 1px solid var(--dix-sage-border);
+            padding: 0.48rem 0.55rem;
+            text-align: center;
+        }
+
+        .mq-kpi strong {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 500;
+            color: var(--dix-dark);
+        }
+
+        .mq-kpi span {
+            display: block;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.68rem;
+            color: var(--gray-600);
         }
 
         .mq-custom-banner {
-            background: var(--white);
-            border: 1px solid var(--gray-300);
-            padding: 0.75rem 0.9rem;
+            background-color: var(--dix-sage-bg);
+            border: 1px solid var(--dix-sage-border);
+            padding: 0.65rem 0.85rem;
+            font-family: system-ui, -apple-system, sans-serif;
             font-size: 0.78rem;
             color: var(--gray-700);
-            line-height: 1.5;
+            line-height: 1.48;
         }
 
         .mq-custom-banner strong {
-            font-family: 'Oswald', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
             color: var(--dix-dark);
-            display: block;
-            margin-bottom: 0.2rem;
+            margin-right: 0.35rem;
         }
 
         .node-demo-grid {
@@ -1543,62 +1535,57 @@
 
         @media (min-width: 780px) {
             .node-demo-grid {
-                grid-template-columns: 0.92fr 1.38fr;
+                grid-template-columns: 0.92fr 1.28fr;
             }
         }
 
         .node-map-box {
             position: relative;
-            height: 9.5rem;
-            background-color: #edf2f0;
-            background-image:
-                linear-gradient(to right, rgba(64, 95, 89, 0.1) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(64, 95, 89, 0.1) 1px, transparent 1px);
-            background-size: 26px 26px;
-            border: 1px solid var(--gray-200);
-            margin-bottom: 0.65rem;
+            height: 132px;
+            background-color: var(--dix-sage-bg);
+            border: 1px solid var(--dix-sage-border);
+            margin-bottom: 0.6rem;
         }
 
         .node-geo-dot {
             position: absolute;
-            width: 10px;
-            height: 10px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
             border: 2px solid var(--white);
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
         }
 
         .node-map-legend {
             position: absolute;
-            left: 0.5rem;
-            bottom: 0.5rem;
-            background: rgba(255, 255, 255, 0.94);
+            left: 0.45rem;
+            right: 0.45rem;
+            bottom: 0.4rem;
+            background-color: rgba(255, 255, 255, 0.94);
             border: 1px solid var(--gray-200);
-            padding: 0.32rem 0.5rem;
+            padding: 0.18rem 0.45rem;
+            display: flex;
+            justify-content: space-between;
+            font-family: system-ui, -apple-system, sans-serif;
             font-size: 0.68rem;
             color: var(--gray-700);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.55rem;
         }
 
         .node-actor-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0.36rem 0;
+            gap: 0.5rem;
+            padding: 0.3rem 0;
             border-bottom: 1px solid var(--gray-100);
+            font-family: system-ui, -apple-system, sans-serif;
             font-size: 0.75rem;
-        }
-
-        .node-actor-row:last-child {
-            border-bottom: none;
+            color: var(--gray-700);
         }
 
         .node-bricks-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 0.55rem;
+            gap: 0.6rem;
         }
 
         @media (min-width: 560px) {
@@ -1609,8 +1596,8 @@
 
         .node-brick {
             border: 1px solid var(--gray-200);
-            background: var(--gray-50);
-            padding: 0.65rem 0.72rem;
+            background-color: var(--gray-50);
+            padding: 0.7rem 0.8rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -1618,7 +1605,7 @@
         }
 
         .node-brick.is-active-brick {
-            background: var(--white);
+            background-color: var(--white);
             border-color: var(--dix-dark);
         }
 
@@ -1630,146 +1617,176 @@
         }
 
         .node-brick-badge {
-            font-size: 0.64rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.66rem;
             font-weight: 600;
-            text-transform: uppercase;
-            padding: 0.08rem 0.38rem;
-            border: 1px solid var(--gray-300);
-            background: var(--white);
-            color: var(--gray-600);
+            padding: 0.1rem 0.42rem;
+            background-color: var(--gray-200);
+            color: var(--gray-700);
         }
 
         .node-brick.is-active-brick .node-brick-badge {
-            background: var(--dix-light);
-            border-color: var(--dix-light);
+            background-color: var(--dix-light);
             color: var(--white);
-        }
-
-        .quick-sim-box {
-            border: 1px solid #cddad6;
-            background-color: #f4f7f6;
-            padding: 1rem 1.15rem;
-        }
-
-        .quick-sim-controls {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.85rem;
-            margin: 0.75rem 0;
-        }
-
-        @media (min-width: 640px) {
-            .quick-sim-controls {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .quick-sim-field label {
-            display: flex;
-            justify-content: space-between;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.78rem;
-            color: var(--gray-700);
-            margin-bottom: 0.25rem;
-        }
-
-        .quick-sim-field input[type="range"] {
-            width: 100%;
-            accent-color: var(--dix-dark);
-        }
-
-        .quick-sim-results {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.6rem;
-        }
-
-        .quick-kpi {
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            padding: 0.6rem 0.75rem;
-            text-align: center;
-        }
-
-        .quick-kpi-val {
-            font-size: 1.2rem;
-            font-weight: 500;
-            color: var(--dix-dark);
-        }
-
-        .quick-kpi-lbl {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.7rem;
-            color: var(--gray-500);
         }
 
         .tuto-sheet {
             border: 1px solid var(--gray-200);
-            background-color: var(--gray-50);
-            padding: 1rem 1.15rem;
+            background-color: var(--white);
+            padding: 0.95rem 1.1rem;
         }
 
         .tuto-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 0.75rem;
-            margin-top: 0.65rem;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.7rem;
+            margin-top: 0.6rem;
         }
 
         .tuto-box {
-            background: var(--white);
+            background-color: var(--gray-50);
             border: 1px solid var(--gray-200);
-            padding: 0.75rem 0.85rem;
+            padding: 0.7rem 0.8rem;
         }
 
         .tuto-box strong {
             display: block;
             font-family: 'Oswald', sans-serif;
             font-size: 0.8rem;
+            font-weight: 500;
             text-transform: uppercase;
             color: var(--dix-dark);
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.2rem;
         }
 
         .tuto-box span {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.78rem;
-            color: var(--gray-600);
-            line-height: 1.45;
             display: block;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.76rem;
+            color: var(--gray-600);
+            line-height: 1.42;
+        }
+
+        /* Formulaire Pop-up La Fabrique DIX */
+        .fab-project-pill {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+            background-color: var(--dix-sage-bg);
+            border: 1px solid var(--dix-dark);
+            padding: 0.42rem 0.75rem;
+        }
+
+        .fab-form-intro {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.82rem;
+            color: var(--gray-700);
+            line-height: 1.5;
+        }
+
+        .fab-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.26rem;
+        }
+
+        .fab-field label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+        }
+
+        .fab-input {
+            width: 100%;
+            padding: 0.5rem 0.68rem;
+            border: 1px solid var(--gray-300);
+            background-color: var(--white);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.84rem;
+            color: var(--gray-800);
+        }
+
+        .fab-input:focus {
+            outline: none;
+            border-color: var(--dix-dark);
+        }
+
+        .fab-ethics-note {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.73rem;
+            color: var(--gray-600);
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            padding: 0.55rem 0.7rem;
+            line-height: 1.45;
+        }
+
+        .fab-feedback {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            padding: 0.65rem 0.8rem;
+            line-height: 1.46;
+            border: 1px solid transparent;
+        }
+
+        .fab-feedback.is-ok {
+            background-color: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #065f46;
+        }
+
+        .fab-feedback.is-warn {
+            background-color: #fffbeb;
+            border-color: #fde68a;
+            color: #92400e;
+        }
+
+        .fab-feedback.is-err {
+            background-color: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
         }
 
         /* ==========================================================================
-           8. BANDEAU DE FIN & FOOTER
+           8. APPEL À L'ACTION FINAL, PIED DE PAGE & TIROIR COMPTEURS
            ========================================================================== */
         .section-cta {
-            padding: 3.15rem 0;
+            padding: 3.35rem 0;
             background-color: var(--white);
             border-top: 1px solid var(--gray-200);
             text-align: center;
         }
 
         .section-cta h2 {
-            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            font-size: clamp(1.8rem, 3.1vw, 2.38rem);
             font-weight: 400;
             color: var(--dix-dark);
             text-transform: uppercase;
-            margin-bottom: 0.7rem;
+            line-height: 1.18;
+            margin-bottom: 0.75rem;
         }
 
         .section-cta p {
             color: var(--gray-600);
             font-style: italic;
             max-width: 44rem;
-            margin: 0 auto 1.6rem;
-            font-size: 1.02rem;
+            margin: 0 auto 1.65rem;
+            font-size: 1.03rem;
+            line-height: 1.6;
         }
 
         .cta-actions-row {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.85rem;
+            align-items: center;
+            gap: 0.9rem;
         }
 
         .site-footer {
@@ -1787,7 +1804,10 @@
         }
 
         @media (min-width: 820px) {
-            .footer-grid { grid-template-columns: 1.5fr 1fr 1.1fr; gap: 3rem; }
+            .footer-grid {
+                grid-template-columns: 1.5fr 1fr 1.1fr;
+                gap: 3rem;
+            }
         }
 
         .footer-logo {
@@ -1866,7 +1886,10 @@
             text-decoration: underline;
             padding: 0;
         }
-        .stats-trigger-link:hover { color: var(--white); }
+
+        .stats-trigger-link:hover {
+            color: var(--white);
+        }
 
         .stats-drawer {
             position: fixed;
@@ -1876,11 +1899,11 @@
             max-height: 78vh;
             background: var(--white);
             border: 1px solid var(--dix-dark);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.22);
             z-index: 9999;
             display: flex;
             flex-direction: column;
         }
+
         .stats-drawer-head {
             background: var(--dix-dark);
             color: var(--white);
@@ -1926,6 +1949,118 @@
             font-size: 0.72rem;
             color: var(--gray-500);
         }
+
+        /* ==========================================================================
+           9. ÉDITION « FLAT SUISSE & LIGNE CLAIRE » (Papier crème, Trame & Vignettes)
+           ========================================================================== */
+        :root {
+            --dix-cream: #fbfaf6;
+            --dix-cream-border: #e5e0d5;
+            --dix-ochre: #c86428;
+            --dix-amber: #f59e0b;
+            --dix-bg: #fbfaf6;
+            --gray-50: #fbfaf6;
+            --gray-100: #f4f2ec;
+            --gray-200: #e5e0d5;
+            --gray-300: #d4cec2;
+        }
+
+        .glass-nav {
+            background: var(--white);
+        }
+
+        .page-hero {
+            background-color: var(--dix-dark);
+            background-image: none;
+            padding: 3.15rem 0 3.35rem;
+            border-bottom: 1px solid var(--dix-dark-deep);
+        }
+
+        .fabrique-banner {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--dix-dark);
+            background-image: none;
+        }
+
+        .hero-watermark {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.13;
+        }
+
+        .page-hero .container-narrow,
+        .fabrique-banner .container-lg {
+            position: relative;
+            z-index: 1;
+        }
+
+        .fold-aside {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .node-demo-main {
+            flex: 1 1 28rem;
+        }
+
+        .node-demo-strip .fold-aside {
+            align-items: center;
+        }
+
+        .node-demo-strip .fold-vignette {
+            width: 12.75rem;
+        }
+
+        .fold-vignette {
+            display: block;
+            width: 11.25rem;
+            height: auto;
+        }
+
+        @media (max-width: 560px) {
+            .fold-aside {
+                width: 100%;
+                align-items: center;
+            }
+        }
+
+        .tool-card,
+        .fabrique-card {
+            box-shadow: none !important;
+        }
+
+        .tool-icon-box {
+            width: 2.15rem;
+            height: 2.15rem;
+            background-color: var(--white);
+            border: 1px solid var(--dix-cream-border);
+        }
+
+        .fab-project-pill {
+            border-left: 1px solid var(--dix-dark);
+            background-color: var(--dix-sage-bg);
+        }
+
+        .coact-count-light,
+        .mq-kpi strong,
+        .quick-kpi-val {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cta-stamp {
+            display: block;
+            width: 13.5rem;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 0.85rem;
+        }
     </style>
 </head>
 <body>
@@ -1954,8 +2089,46 @@
         </div>
     </nav>
 
-    <!-- EN-TÊTE / HERO SUR FOND VERT TRAMÉ -->
+    <!-- EN-TÊTE / HERO EN APLAT MAT #405F59 AVEC FILIGRANE OUTILS & COMMUNS AU TRAIT -->
     <header class="page-hero">
+        <svg class="hero-watermark" width="100%" height="100%" aria-hidden="true">
+            <defs>
+                <pattern id="dixOutilsTram" width="420" height="220" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M16 18h10M21 13v10M216 112h10M221 107v10" stroke="#ffffff"/>
+                        <!-- 1. Panneau simulateur à curseurs & équerre (haut gauche) -->
+                        <polygon points="34,88 34,42 78,88" stroke="#f59e0b"/>
+                        <rect x="88" y="36" width="66" height="52" stroke="#ffffff"/>
+                        <line x1="98" y1="52" x2="144" y2="52" stroke="#88c470"/>
+                        <rect x="114" y="48" width="8" height="8" stroke="#ffffff"/>
+                        <line x1="98" y1="70" x2="144" y2="70" stroke="#88c470"/>
+                        <rect x="128" y="66" width="8" height="8" stroke="#f59e0b"/>
+                        <!-- 2. Réseau territorial interconnecté (haut droite) -->
+                        <polygon points="254,54 276,40 298,54 298,84 254,84" stroke="#ffffff"/>
+                        <line x1="298" y1="66" x2="338" y2="66" stroke="#88c470" stroke-dasharray="4 4"/>
+                        <rect x="338" y="46" width="48" height="38" stroke="#ffffff"/>
+                        <rect x="346" y="56" width="14" height="12" stroke="#f59e0b"/>
+                        <rect x="366" y="56" width="12" height="28" stroke="#88c470"/>
+                        <!-- 3. Tournée mutualisée & caisses (bas gauche) -->
+                        <line x1="34" y1="186" x2="156" y2="186" stroke="#88c470" stroke-dasharray="5 5"/>
+                        <rect x="44" y="148" width="48" height="26" stroke="#ffffff"/>
+                        <polygon points="92,156 108,156 116,165 116,174 92,174" stroke="#ffffff"/>
+                        <rect x="54" y="172" width="9" height="9" stroke="#f59e0b"/>
+                        <rect x="98" y="172" width="9" height="9" stroke="#f59e0b"/>
+                        <rect x="130" y="154" width="22" height="20" stroke="#ffffff"/>
+                        <!-- 4. Balance économique & bocal (bas droite) -->
+                        <line x1="286" y1="138" x2="286" y2="186" stroke="#ffffff"/>
+                        <line x1="258" y1="150" x2="314" y2="150" stroke="#f59e0b"/>
+                        <rect x="252" y="158" width="18" height="12" stroke="#88c470"/>
+                        <rect x="302" y="158" width="18" height="12" stroke="#ffffff"/>
+                        <rect x="348" y="140" width="24" height="6" stroke="#f59e0b"/>
+                        <rect x="344" y="146" width="32" height="40" stroke="#ffffff"/>
+                    </g>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dixOutilsTram)"/>
+        </svg>
+
         <div class="container-narrow">
             <span class="font-oswald hero-pill">Ingénierie métier &amp; Communs numériques libres</span>
             <h1 class="font-oswald">
@@ -1976,12 +2149,6 @@
                 <a href="#lab" class="hero-anchor-btn">La Fabrique DIX</a>
             </div>
         </div>
-
-        <div class="hero-wave" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <polygon points="0,120 1200,120 1200,75 0,120" fill="#ffffff"></polygon>
-            </svg>
-        </div>
     </header>
 
     <!-- POSTURE HUMAINE (OPTION 2 EN 1RE LECTURE) & LES 6 PRINCIPES D'OUTILLAGE EN ACCORDÉON -->
@@ -1995,10 +2162,31 @@
                         La singularité des projets agricoles et alimentaires de proximité tient avant tout à leur dimension humaine et relationnelle : sans elle, tout outil reste désincarné. En conjuguant expertise métier de terrain et maîtrise technique, DIX conçoit des outils qui soulagent vos projets des lourdeurs techniques, fonctionnelles ou organisationnelles pour laisser tout le champ libre aux volontés de faire ensemble.
                     </p>
                 </div>
-                <button type="button" class="font-oswald fold-btn" id="togglePrinciplesBtn" aria-expanded="false" aria-controls="panelPrinciples">
-                    <span>Nos 6 principes d'outillage</span>
-                    <span class="fold-icon" aria-hidden="true">+</span>
-                </button>
+                <div class="fold-aside">
+                    <!-- Vignette sans texte : Coopération humaine soutenue par un outil calibré -->
+                    <svg class="fold-vignette" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                            <line x1="8" y1="52" x2="172" y2="52"/>
+                            <!-- Dialogue & lien humain entre acteur·rice·s -->
+                            <polygon points="14,14 54,14 54,32 30,32 22,40 22,32 14,32" fill="#ffffff"/>
+                            <line x1="22" y1="21" x2="46" y2="21"/>
+                            <polygon points="38,26 74,26 74,42 64,42 64,48 56,42 38,42" fill="#549e39"/>
+                            <!-- Passerelle vers le socle technique sobre -->
+                            <line x1="78" y1="36" x2="96" y2="36" stroke-dasharray="3 3"/>
+                            <rect x="98" y="14" width="46" height="38" fill="#eef4f2"/>
+                            <rect x="104" y="21" width="14" height="10" fill="#ffffff"/>
+                            <rect x="122" y="21" width="16" height="10" fill="#f59e0b"/>
+                            <line x1="104" y1="40" x2="138" y2="40"/>
+                            <rect x="116" y="36" width="8" height="8" fill="#c86428"/>
+                            <!-- Équerre d'ingénierie métier -->
+                            <polygon points="150,52 150,20 170,52" fill="#f59e0b"/>
+                        </g>
+                    </svg>
+                    <button type="button" class="font-oswald fold-btn" id="togglePrinciplesBtn" aria-expanded="false" aria-controls="panelPrinciples">
+                        <span>Nos 6 principes d'outillage</span>
+                        <span class="fold-icon" aria-hidden="true">+</span>
+                    </button>
+                </div>
             </div>
 
             <div class="principles-drawer hidden" id="panelPrinciples">
@@ -2006,32 +2194,32 @@
                     <div class="principle-item is-human-anchor">
                         <span class="font-oswald principle-kicker">01 &bull; L'humain donne le relief</span>
                         <h3 class="font-oswald principle-title">Un point d'appui, jamais une fin en soi</h3>
-                        <p>Un outil ne remplace ni la confiance ni l'animation territoriale : né de notre double compétence métier et technique, il décharge le collectif des frictions fonctionnelles ou d'organisation pour libérer le temps relationnel.</p>
+                        <p>Un outil ne remplace ni la confiance ni l'animation territoriale : né de notre double compétence métier et technique, il décharge le collectif des frictions d'organisation pour libérer le temps relationnel.</p>
                     </div>
                     <div class="principle-item">
                         <span class="font-oswald principle-kicker">02 &bull; Libre accès &amp; Pré-diagnostic</span>
                         <h3 class="font-oswald principle-title">Objectiver les premiers ordres de grandeur</h3>
-                        <p>Permettre aux collectivités et aux porteur&middot;euse&middot;s de projets de tester gratuitement leurs premières hypothèses (volumes, surfaces, logistique) en amont d'une démarche.</p>
+                        <p>Permettre aux collectivités, fermes et collectifs de tester librement leurs premières hypothèses (volumes, surfaces, flux logistiques) en amont d'un dimensionnement.</p>
                     </div>
                     <div class="principle-item">
                         <span class="font-oswald principle-kicker">03 &bull; Toutes les échelles d'action</span>
                         <h3 class="font-oswald principle-title">Du territoire à la ferme ou à l'atelier</h3>
-                        <p>Nos outils restent sobres et accessibles aussi bien à une collectivité qu'à un collectif, un&middot;e acteur&middot;rice indépendant&middot;e, une exploitation agricole ou un atelier artisanal.</p>
+                        <p>Des briques sobres et légères, pensées aussi bien pour un Projet Alimentaire Territorial (PAT) que pour un collectif agricole, un magasin de producteur&middot;rice&middot;s ou un atelier artisanal.</p>
                     </div>
                     <div class="principle-item">
-                        <span class="font-oswald principle-kicker">04 &bull; Communs numériques (AGPL v3)</span>
-                        <h3 class="font-oswald principle-title">Documenter l'action et se relier à l'existant</h3>
-                        <p>Développés en open-source sobre, nos outils ne cherchent jamais à remplacer un logiciel qui fonctionne déjà chez vous : ils comblent la brique manquante ou s'y connectent sans double saisie.</p>
+                        <span class="font-oswald principle-kicker">04 &bull; Communs &amp; Interopérabilité (AGPL v3)</span>
+                        <h3 class="font-oswald principle-title">Saisie unique &amp; connexion à l'existant</h3>
+                        <p>Placés sous licence libre GNU AGPL v3, nos outils refusent les doublons : lorsqu'un logiciel tourne déjà chez vous, nous privilégions l'interconnexion et la saisie unique plutôt que de réinventer la roue.</p>
                     </div>
                     <div class="principle-item">
                         <span class="font-oswald principle-kicker">05 &bull; Socle duplicable &amp; sur-mesure</span>
                         <h3 class="font-oswald principle-title">Respecter vos particularités et votre autonomie</h3>
-                        <p>Chaque solution repose sur une trame éprouvée, réplicable à coût maîtrisé, que nous affinons selon vos circuits, votre gouvernance et vos métiers pour garantir votre autonomie.</p>
+                        <p>Une trame coopérative éprouvée et réplicable à coût maîtrisé, affinée structure par structure (conditionnements, gouvernance, mercuriales, clés de répartition) sans abonnement captif.</p>
                     </div>
                     <div class="principle-item">
                         <span class="font-oswald principle-kicker">06 &bull; Prise en main guidée</span>
                         <h3 class="font-oswald principle-title">Maquettes concrètes et mode d'emploi en 3 étapes</h3>
-                        <p>Chaque outil présente une maquette lisible de son interface et un tutoriel synthétique en trois étapes pour comprendre sa mécanique avant de le déployer.</p>
+                        <p>Chaque outil s'accompagne d'une maquette interactive et d'un tutoriel en 3 étapes clés afin que chaque membre du collectif s'en approprie immédiatement le fonctionnement.</p>
                     </div>
                 </div>
             </div>
@@ -2068,9 +2256,56 @@
                         Découvrez sur un cas concret de bassin de vie (exemple : <em>Nœud Monts du Pilat</em>) comment un annuaire vivant d'acteur&middot;rice&middot;s, des outils actifs et la co-activation collective entre pairs s'articulent sans enfermement logiciel.
                     </p>
                 </div>
-                <button type="button" class="font-oswald btn-tool-primary" id="openNodeDemoBtn" style="padding:0.64rem 1.15rem;font-size:0.8rem;flex-shrink:0;">
-                    Explorer la maquette du Portail &rarr;
-                </button>
+                <div class="fold-aside">
+                    <!-- Vignette sans texte : Nœud central où 4 briques modulaires s'assemblent et relient Ferme, Tournée, Boutique et Cantine -->
+                    <svg class="fold-vignette" viewBox="0 0 196 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter">
+                            <!-- 4 branches réseau reliant la communauté locale au portail central -->
+                            <polyline points="44,19 62,19 62,23 74,23" fill="none"/>
+                            <polyline points="44,49 62,49 62,43 74,43" fill="none"/>
+                            <polyline points="152,19 134,19 134,23 122,23" fill="none"/>
+                            <polyline points="152,49 134,49 134,43 122,43" fill="none"/>
+                            <rect x="59" y="16.5" width="5" height="5" fill="#549e39"/>
+                            <rect x="59" y="46.5" width="5" height="5" fill="#f59e0b"/>
+                            <rect x="132" y="16.5" width="5" height="5" fill="#c86428"/>
+                            <rect x="132" y="46.5" width="5" height="5" fill="#549e39"/>
+
+                            <!-- Cœur du Portail Territorial : 4 briques modulaires assemblées autour du noyau commun -->
+                            <rect x="74" y="9" width="48" height="48" fill="#ffffff"/>
+                            <rect x="79" y="14" width="17" height="17" fill="#549e39"/>
+                            <rect x="100" y="14" width="17" height="17" fill="#f59e0b"/>
+                            <rect x="79" y="35" width="17" height="17" fill="#eef4f2"/>
+                            <rect x="100" y="35" width="17" height="17" fill="#c86428"/>
+                            <rect x="91" y="26" width="14" height="14" fill="#ffffff"/>
+                            <rect x="95" y="30" width="6" height="6" fill="#405F59"/>
+
+                            <!-- 1. Ferme & serre maraîchère (haut gauche) -->
+                            <polygon points="8,17 26,7 44,17 44,29 8,29" fill="#ffffff"/>
+                            <line x1="26" y1="7" x2="26" y2="29"/>
+                            <rect x="12" y="22" width="28" height="7" fill="#88c470"/>
+
+                            <!-- 2. Tournée mutualisée (bas gauche) -->
+                            <rect x="8" y="39" width="23" height="14" fill="#ffffff"/>
+                            <polygon points="31,43 41,43 44,47 44,53 31,53" fill="#eef4f2"/>
+                            <rect x="13" y="52" width="6" height="5" fill="#f59e0b"/>
+                            <rect x="34" y="52" width="6" height="5" fill="#f59e0b"/>
+
+                            <!-- 3. Boutique collective paysanne (haut droite) -->
+                            <rect x="154" y="14" width="32" height="15" fill="#ffffff"/>
+                            <rect x="152" y="9" width="18" height="6" fill="#549e39"/>
+                            <rect x="170" y="9" width="18" height="6" fill="#c86428"/>
+                            <rect x="166" y="20" width="9" height="9" fill="#eef4f2"/>
+
+                            <!-- 4. Cantine / Restauration collective (bas droite) -->
+                            <rect x="167" y="37" width="6" height="4" fill="#f59e0b"/>
+                            <polygon points="155,52 160,41 180,41 185,52" fill="#ffffff"/>
+                            <rect x="152" y="52" width="36" height="5" fill="#88c470"/>
+                        </g>
+                    </svg>
+                    <button type="button" class="font-oswald btn-tool-primary" id="openNodeDemoBtn" style="padding:0.64rem 1.15rem;font-size:0.8rem;flex-shrink:0;">
+                        Explorer la maquette du Portail &rarr;
+                    </button>
+                </div>
             </div>
         </div>
     </main>
@@ -2078,6 +2313,9 @@
     <!-- LA FABRIQUE DIX UNIFIÉE — OPTION A : BANDEAU VERT FERMÉ -> TIROIR SAUGE CLAIR & CARTES BLANCHES -->
     <section id="lab" class="fabrique-wrapper" aria-label="La Fabrique DIX">
         <div class="fabrique-banner">
+            <svg class="hero-watermark" width="100%" height="100%" aria-hidden="true">
+                <rect width="100%" height="100%" fill="url(#dixOutilsTram)"/>
+            </svg>
             <div class="container-lg fabrique-head-row">
                 <div class="fabrique-head-main">
                     <span class="font-oswald fabrique-badge">Atelier coopératif de R&amp;D ouverte &bull; Groupes de réflexion de 5 structures</span>
@@ -2087,10 +2325,29 @@
                     </p>
                 </div>
 
-                <button type="button" class="font-oswald fold-btn-dark" id="toggleLabAllBtn" aria-expanded="false" aria-controls="panelLabAll">
-                    <span id="labProtosBtnLabel">Explorer La Fabrique (6)</span>
-                    <span class="fold-icon" aria-hidden="true">+</span>
-                </button>
+                <div class="fold-aside">
+                    <!-- Vignette sur fond foncé (blanc pur + vert clair + ambre + terracotta, zéro noir) : 5 briques formant un commun -->
+                    <svg class="fold-vignette" viewBox="0 0 180 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <line x1="76" y1="30" x2="112" y2="30" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="4 3"/>
+                        <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                            <!-- 5 structures réunies -->
+                            <rect x="10" y="12" width="18" height="16" fill="#ffffff"/>
+                            <rect x="32" y="12" width="18" height="16" fill="#88c470"/>
+                            <rect x="54" y="12" width="18" height="16" fill="#f59e0b"/>
+                            <rect x="21" y="32" width="18" height="16" fill="#c86428"/>
+                            <rect x="43" y="32" width="18" height="16" fill="#ffffff"/>
+                            <!-- Prototype commun assemblé -->
+                            <rect x="114" y="10" width="54" height="38" fill="#ffffff"/>
+                            <rect x="120" y="16" width="18" height="12" fill="#88c470" stroke="#405F59"/>
+                            <rect x="142" y="16" width="20" height="12" fill="#f59e0b" stroke="#405F59"/>
+                            <rect x="120" y="32" width="42" height="10" fill="#eef4f2" stroke="#405F59"/>
+                        </g>
+                    </svg>
+                    <button type="button" class="font-oswald fold-btn-dark" id="toggleLabAllBtn" aria-expanded="false" aria-controls="panelLabAll">
+                        <span id="labProtosBtnLabel">Explorer La Fabrique (6)</span>
+                        <span class="fold-icon" aria-hidden="true">+</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -2131,6 +2388,21 @@
     <!-- BANDEAU DE FIN : DUPLIQUER, AFFINER OU IMAGINER UN OUTIL -->
     <section class="section-cta">
         <div class="container-narrow">
+            <!-- Vignette sans texte : Briques modulaires imbriquées, connecteur & atelier collectif -->
+            <svg class="cta-stamp" viewBox="0 0 220 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="14" y1="48" x2="206" y2="48"/>
+                    <rect x="28" y="20" width="38" height="28" fill="#ffffff"/>
+                    <rect x="34" y="26" width="14" height="10" fill="#549e39"/>
+                    <rect x="66" y="28" width="16" height="10" fill="#f59e0b"/>
+                    <rect x="82" y="14" width="48" height="34" fill="#eef4f2"/>
+                    <rect x="90" y="22" width="32" height="10" fill="#ffffff"/>
+                    <line x1="90" y1="39" x2="122" y2="39"/>
+                    <line x1="130" y1="32" x2="152" y2="32" stroke-dasharray="3 3"/>
+                    <polygon points="154,26 176,14 198,26 198,48 154,48" fill="#ffffff"/>
+                    <rect x="171" y="34" width="10" height="14" fill="#c86428"/>
+                </g>
+            </svg>
             <h2 class="font-oswald">Dupliquer, relier ou imaginer un outil au service de votre collectif</h2>
             <p>
                 Vous souhaitez adapter l'une de nos briques à votre organisation, la relier à vos outils existants sans double saisie, ou lancer un groupe de réflexion au sein de La Fabrique DIX ? Parlons-en.
@@ -2552,7 +2824,7 @@
                     actionLabel: 'Lancer le simulateur →',
                     maillonHref: 'expertises.html#restauration',
                     maillonLabel: 'Maillon lié : Restauration Hors Domicile',
-                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>'
+                    icon: '<g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="4" width="26" height="28" fill="#ffffff"/><rect x="9" y="8" width="18" height="6" fill="#eef4f2"/><rect x="9" y="18" width="5" height="9" fill="#549e39"/><rect x="16" y="21" width="5" height="6" fill="#f59e0b"/><rect x="23" y="16" width="4" height="11" fill="#c86428"/></g>'
                 },
                 {
                     id: 'la-bourse',
@@ -2580,7 +2852,7 @@
                     actionLabel: 'Adapter à ma structure →',
                     maillonHref: 'expertises.html#production',
                     maillonLabel: 'Maillons liés : Production & Filières',
-                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                    icon: '<g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="18" width="21" height="12" fill="#f59e0b"/><rect x="7" y="11" width="7" height="7" fill="#549e39"/><rect x="15" y="12" width="7" height="6" fill="#eef4f2"/><polyline points="22,8 30,8 30,24" fill="none"/><polygon points="27,5 32,8 27,11" fill="#c86428"/></g>'
                 },
                 {
                     id: 'dix-tance',
@@ -2608,7 +2880,7 @@
                     actionLabel: 'Adapter à ma structure →',
                     maillonHref: 'expertises.html#logistique',
                     maillonLabel: 'Maillon lié : Logistique Territoriale',
-                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>'
+                    icon: '<g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="11" width="17" height="13" fill="#ffffff"/><rect x="7" y="14" width="8" height="7" fill="#549e39"/><polygon points="21,15 28,15 32,19 32,24 21,24" fill="#eef4f2"/><rect x="8" y="23" width="5" height="5" fill="#f59e0b"/><rect x="24" y="23" width="5" height="5" fill="#c86428"/></g>'
                 },
                 {
                     id: 'dix-patch',
@@ -2636,7 +2908,7 @@
                     actionLabel: 'Adapter à ma structure →',
                     maillonHref: 'expertises.html#logistique',
                     maillonLabel: 'Maillons liés : Logistique & Restauration',
-                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>'
+                    icon: '<g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="5" width="28" height="7" fill="#549e39"/><rect x="4" y="15" width="16" height="16" fill="#ffffff"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="8" y1="25" x2="14" y2="25"/><rect x="23" y="15" width="9" height="7" fill="#f59e0b"/><rect x="23" y="24" width="9" height="7" fill="#eef4f2"/></g>'
                 },
                 {
                     id: 'la-remise',
@@ -2664,7 +2936,7 @@
                     actionLabel: 'Adapter à ma boutique →',
                     maillonHref: 'expertises.html#distribution',
                     maillonLabel: 'Maillon lié : Distribution de Proximité',
-                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>'
+                    icon: '<g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="6" y="14" width="24" height="16" fill="#ffffff"/><rect x="4" y="8" width="14" height="6" fill="#549e39"/><rect x="18" y="8" width="14" height="6" fill="#f59e0b"/><rect x="9" y="18" width="9" height="7" fill="#eef4f2"/><rect x="21" y="18" width="6" height="12" fill="#c86428"/></g>'
                 },
                 {
                     id: 'dix-co-namique',
@@ -2692,7 +2964,7 @@
                     actionLabel: 'Demander un calibrage AMO →',
                     maillonHref: 'expertises.html#transformation',
                     maillonLabel: 'Maillons liés : Transformation, Filières & Tiers-lieux',
-                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>'
+                    icon: '<g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="19" width="7" height="11" fill="#eef4f2"/><rect x="15" y="13" width="7" height="17" fill="#549e39"/><rect x="25" y="7" width="7" height="23" fill="#f59e0b"/><line x1="3" y1="30" x2="33" y2="30"/><polyline points="7,14 17,9 27,5" fill="none" stroke="#c86428"/></g>'
                 }
             ];
 
@@ -3077,6 +3349,146 @@
                 toolModal.classList.remove('hidden');
             }
 
+            function closeToolModal() {
+                toolModal.classList.add('hidden');
+                toolModalBody.innerHTML = '';
+            }
+
+            function buildQuickSimulatorBox() {
+                const box = document.createElement('div');
+                box.className = 'quick-sim-box';
+                box.innerHTML =
+                    '<span class="font-oswald eyebrow" style="margin-bottom:0.2rem;">Test rapide en direct &bull; Ordres de grandeur</span>' +
+                    '<div class="quick-sim-controls">' +
+                        '<div class="quick-sim-field">' +
+                            '<label for="qsMealsRange"><span>Repas servis / jour</span><strong id="qsMealsVal">1 000 repas/j</strong></label>' +
+                            '<input type="range" id="qsMealsRange" min="150" max="5000" step="50" value="1000">' +
+                        '</div>' +
+                        '<div class="quick-sim-field">' +
+                            '<label for="qsLocalRange"><span>Part d\'approvisionnement local visée</span><strong id="qsLocalVal">50 %</strong></label>' +
+                            '<input type="range" id="qsLocalRange" min="10" max="100" step="5" value="50">' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="quick-sim-results">' +
+                        '<div class="quick-kpi"><div class="font-oswald quick-kpi-val" id="qsTonsOut">31,5 t/an</div><div class="quick-kpi-lbl">Volume local estimé</div></div>' +
+                        '<div class="quick-kpi"><div class="font-oswald quick-kpi-val" id="qsHaOut">3,9 ha</div><div class="quick-kpi-lbl">Maraîchage &amp; vergers éq.</div></div>' +
+                        '<div class="quick-kpi"><div class="font-oswald quick-kpi-val" id="qsPalOut">2,4 pal./sem.</div><div class="quick-kpi-lbl">Flux moyen (36 sem.)</div></div>' +
+                    '</div>';
+
+                const mealsInput = box.querySelector('#qsMealsRange');
+                const localInput = box.querySelector('#qsLocalRange');
+                function updateQuickSim() {
+                    const meals = Number(mealsInput.value) || 1000;
+                    const pct = Number(localInput.value) || 50;
+                    box.querySelector('#qsMealsVal').textContent = meals.toLocaleString('fr-FR') + ' repas/j';
+                    box.querySelector('#qsLocalVal').textContent = pct + ' %';
+                    const annualTons = (meals * 150 * 0.42 * (pct / 100)) / 1000;
+                    const eqHa = annualTons * 0.125;
+                    const weeklyPallets = (annualTons / 36) / 0.36;
+                    box.querySelector('#qsTonsOut').textContent = annualTons.toFixed(1).replace('.', ',') + ' t/an';
+                    box.querySelector('#qsHaOut').textContent = eqHa.toFixed(1).replace('.', ',') + ' ha';
+                    box.querySelector('#qsPalOut').textContent = weeklyPallets.toFixed(1).replace('.', ',') + ' pal./sem.';
+                }
+                mealsInput.addEventListener('input', updateQuickSim);
+                localInput.addEventListener('input', updateQuickSim);
+                updateQuickSim();
+                return box;
+            }
+
+            function openToolModal(tool) {
+                dixTrack('Maquette', 'Aperçu — ' + tool.code);
+                document.getElementById('toolModalDomain').textContent = tool.domain;
+                document.getElementById('toolModalTitle').textContent = tool.code + ' — ' + tool.subtitle;
+                document.getElementById('toolModalLicense').textContent = tool.licenseNote || 'Commun numérique libre (AGPL v3)';
+
+                const actionLink = document.getElementById('toolModalActionLink');
+                actionLink.href = tool.actionUrl || 'index.html#contact';
+                actionLink.textContent = tool.actionLabel || 'Accéder à l\'outil →';
+                if (/^https?:\/\//i.test(tool.actionUrl || '')) {
+                    actionLink.target = '_blank';
+                    actionLink.rel = 'noopener';
+                } else {
+                    actionLink.removeAttribute('target');
+                    actionLink.removeAttribute('rel');
+                }
+                actionLink.onclick = function () {
+                    dixTrack('Outil', 'Depuis maquette -> ' + tool.code);
+                };
+
+                toolModalBody.innerHTML = '';
+
+                if (tool.hasQuickSim) {
+                    toolModalBody.appendChild(buildQuickSimulatorBox());
+                }
+
+                if (tool.imageUrl && /\.(webp|png|jpe?g|gif|svg)(\?.*)?$/i.test(tool.imageUrl)) {
+                    const vis = document.createElement('div');
+                    vis.className = 'modal-visual-wrap';
+                    vis.innerHTML = '<span class="modal-visual-label">Aperçu visuel de l\'outil</span>';
+                    const img = document.createElement('img');
+                    img.src = tool.imageUrl;
+                    img.alt = tool.code;
+                    img.className = 'modal-img';
+                    img.loading = 'lazy';
+                    vis.appendChild(img);
+                    toolModalBody.appendChild(vis);
+                } else if (tool.imageUrl && /\.html?(\?.*)?$/i.test(tool.imageUrl)) {
+                    const vis = document.createElement('div');
+                    vis.className = 'modal-visual-wrap';
+                    vis.innerHTML = '<span class="modal-visual-label">Maquette interactive</span>';
+                    const ifr = document.createElement('iframe');
+                    ifr.src = tool.imageUrl;
+                    ifr.title = tool.code;
+                    ifr.className = 'modal-frame';
+                    ifr.loading = 'lazy';
+                    vis.appendChild(ifr);
+                    toolModalBody.appendChild(vis);
+                } else if (tool.maquetteId !== 'image-seule') {
+                    toolModalBody.appendChild(buildFullMaquette(tool));
+                }
+
+                if (Array.isArray(tool.steps) && tool.steps.length > 0) {
+                    const tuto = document.createElement('div');
+                    tuto.className = 'tuto-sheet';
+                    tuto.innerHTML =
+                        '<span class="font-oswald eyebrow" style="margin-bottom:0;">Prise en main en 3 étapes</span>' +
+                        '<div class="tuto-grid">' +
+                            tool.steps.map(function (s) {
+                                return '<div class="tuto-box"><strong>' + escapeHtml(s.k) + '</strong><span>' + escapeHtml(s.v) + '</span></div>';
+                            }).join('') +
+                        '</div>';
+                    toolModalBody.appendChild(tuto);
+                }
+
+                toolModal.classList.remove('hidden');
+            }
+
+            function openLabModal(proj) {
+                dixTrack('Maquette', 'Aperçu Fabrique — ' + proj.title);
+                document.getElementById('toolModalDomain').textContent = 'La Fabrique DIX • ' + proj.axis;
+                document.getElementById('toolModalTitle').textContent = proj.title;
+                document.getElementById('toolModalLicense').textContent = 'Déclenchement du prototypage libre dès 5 structures réunies dans le groupe de réflexion.';
+
+                const actionLink = document.getElementById('toolModalActionLink');
+                actionLink.href = '#lab';
+                actionLink.removeAttribute('target');
+                actionLink.textContent = 'Rejoindre ce groupe de réflexion →';
+                actionLink.onclick = function (ev) {
+                    ev.preventDefault();
+                    closeToolModal();
+                    openFabriqueModal('join', proj);
+                };
+
+                toolModalBody.innerHTML = '';
+                toolModalBody.appendChild(buildFullMaquette(proj));
+                toolModal.classList.remove('hidden');
+            }
+
+            toolModalCloseBtn.addEventListener('click', closeToolModal);
+            toolModal.addEventListener('click', function (e) {
+                if (e.target === toolModal) closeToolModal();
+            });
+
             document.getElementById('openNodeDemoBtn').addEventListener('click', openNodeDemoModal);
 
             /* =========================================================================
@@ -3143,7 +3555,7 @@
                         '<div class="tool-card-body">' +
                             '<div class="tool-meta-top">' +
                                 '<span class="font-oswald tool-domain">' +
-                                    '<span class="tool-icon-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">' + tool.icon + '</svg></span>' +
+                                    '<span class="tool-icon-box"><svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">' + tool.icon + '</svg></span>' +
                                     escapeHtml(tool.domain) +
                                 '</span>' +
                                 '<span class="tool-access-badge' + (tool.isFree ? ' is-free' : '') + '">' + escapeHtml(tool.accessLabel) + '</span>' +
@@ -3426,6 +3838,23 @@
             document.getElementById('fabCancelBtn').addEventListener('click', closeFabriqueModal);
             fabModal.addEventListener('click', function (e) {
                 if (e.target === fabModal) closeFabriqueModal();
+            });
+
+            document.getElementById('proposeNeedBtn').addEventListener('click', function () {
+                openFabriqueModal('propose', null);
+            });
+            document.getElementById('ctaImagineBtn').addEventListener('click', function () {
+                openFabriqueModal('propose', null);
+            });
+            document.getElementById('ctaAdaptBtn').addEventListener('click', function () {
+                dixTrack('Outil', 'CTA bas de page — Adapter un outil à ma structure');
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    if (!fabModal.classList.contains('hidden')) closeFabriqueModal();
+                    else if (!toolModal.classList.contains('hidden')) closeToolModal();
+                }
             });
 
             function showFabFeedback(msgHtml, kind) {
@@ -3711,7 +4140,7 @@
                                     actionLabel: (r[14] || 'Adapter à ma structure →').trim(),
                                     maillonHref: maillonId ? (maillonId.indexOf('.html') !== -1 ? maillonId : 'expertises.html#' + maillonId) : '',
                                     maillonLabel: (r[16] || (maillonId ? 'Voir l\'expertise associée' : '')).trim(),
-                                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>'
+                                    icon: '<g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="5" width="26" height="26" fill="#ffffff"/><rect x="9" y="9" width="18" height="6" fill="#eef4f2"/><rect x="9" y="19" width="8" height="8" fill="#549e39"/><rect x="20" y="19" width="7" height="8" fill="#f59e0b"/></g>'
                                 };
                             });
                             renderTools();
