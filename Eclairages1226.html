@@ -230,7 +230,7 @@
                 linear-gradient(180deg, rgba(25, 40, 37, 0.2) 0%, rgba(44, 67, 63, 0.5) 100%);
             background-size: 28px 28px, 100% 100%;
             color: var(--white);
-            padding: 4.5rem 0 5.75rem;
+            padding: 3.1rem 0 4.45rem;
             text-align: center;
             overflow: hidden;
         }
@@ -285,12 +285,12 @@
         }
 
         /* ==========================================================================
-           4. BARRE DE FILTRAGE & RECHERCHE ÉDITORIALE
+           4. BARRE DE FILTRAGE PAR RUBRIQUE & RECHERCHE (Active dès 1 article publié)
            ========================================================================== */
         .editorial-toolbar-wrap {
             background-color: var(--white);
             border-bottom: 1px solid var(--gray-200);
-            padding: 1.15rem 0;
+            padding: 0.9rem 0;
         }
 
         .editorial-toolbar {
@@ -298,26 +298,26 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.9rem;
+            gap: 0.85rem;
         }
 
         .filter-tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
+            gap: 0.4rem;
         }
 
         .filter-tab {
             background-color: var(--gray-50);
             border: 1px solid var(--gray-300);
             color: var(--gray-700);
-            padding: 0.45rem 0.95rem;
-            font-size: 0.8rem;
+            padding: 0.42rem 0.85rem;
+            font-size: 0.78rem;
             font-weight: 500;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+            transition: background-color 0.16s, color 0.16s, border-color 0.16s;
         }
 
         .filter-tab:hover {
@@ -335,37 +335,48 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.55rem;
             flex: 1 1 240px;
             justify-content: flex-end;
         }
 
+        .active-tag-indicator {
+            background-color: #eef4f2;
+            border: 1px solid var(--dix-dark);
+            color: var(--dix-dark);
+            padding: 0.36rem 0.68rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.74rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
         .search-box {
             position: relative;
-            width: 100%;
-            max-width: 300px;
+            flex: 1 1 210px;
+            max-width: 290px;
         }
 
         .search-box svg {
             position: absolute;
-            left: 0.75rem;
+            left: 0.7rem;
             top: 50%;
             transform: translateY(-50%);
-            width: 0.95rem;
-            height: 0.95rem;
+            width: 0.92rem;
+            height: 0.92rem;
             color: var(--gray-400);
             pointer-events: none;
         }
 
         .search-input {
             width: 100%;
-            padding: 0.48rem 0.75rem 0.48rem 2.15rem;
+            padding: 0.45rem 0.7rem 0.45rem 2.1rem;
             border: 1px solid var(--gray-300);
             background-color: var(--gray-50);
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: var(--gray-800);
-            transition: border-color 0.18s, background-color 0.18s;
         }
 
         .search-input:focus {
@@ -374,25 +385,11 @@
             background-color: var(--white);
         }
 
-        .active-tag-indicator {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.35rem 0.7rem;
-            background-color: #eef3f1;
-            border: 1px solid var(--dix-dark);
-            color: var(--dix-dark);
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.76rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
         /* ==========================================================================
-           5. ESPACE ÉDITORIAL : FLUX D'ARTICLES (2/3) + COLONNE OUVERTE (1/3)
+           5. ESPACE ÉDITORIAL COMPACT : FLUX D'ARTICLES (2/3) + COLONNE OUVERTE (1/3)
            ========================================================================== */
         .section-editorial {
-            padding: 3.25rem 0 5rem;
+            padding: 2.35rem 0 3.75rem;
             background-color: var(--gray-50);
             flex: 1;
         }
@@ -400,15 +397,50 @@
         .editorial-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 2.5rem;
+            gap: 2rem;
             align-items: start;
         }
 
         @media (min-width: 980px) {
             .editorial-grid {
-                grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.95fr);
-                gap: 2.75rem;
+                grid-template-columns: minmax(0, 1.9fr) minmax(280px, 0.9fr);
+                gap: 2.25rem;
             }
+        }
+
+        /* Barre d'aperçu maquette (affichée uniquement hors domaine de production dix.coop) */
+        .preview-switch-bar {
+            background-color: #eef4f2;
+            border: 1px solid #b9cdc7;
+            padding: 0.65rem 0.95rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            color: var(--dix-dark);
+        }
+
+        .preview-switch-btn {
+            background-color: var(--white);
+            border: 1px solid var(--dix-dark);
+            color: var(--dix-dark);
+            padding: 0.34rem 0.78rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .preview-switch-btn:hover,
+        .preview-switch-btn.is-active {
+            background-color: var(--dix-dark);
+            color: var(--white);
         }
 
         .feed-meta-bar {
@@ -416,31 +448,30 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            margin-bottom: 1.15rem;
-            padding-bottom: 0.65rem;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.55rem;
             border-bottom: 1px solid var(--gray-200);
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--gray-500);
         }
 
         .articles-stack {
             display: grid;
-            gap: 1.25rem;
+            gap: 0.85rem;
         }
 
+        /* Carte article compacte en 1re lecture (Titre + #tags + bouton "+") */
         .article-card {
             background-color: var(--white);
             border: 1px solid var(--gray-200);
-            padding: 1.65rem 1.75rem;
-            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
+            padding: 1.15rem 1.35rem;
+            transition: border-color 0.18s, box-shadow 0.18s;
         }
 
         .article-card:hover {
             border-color: var(--dix-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 26px -10px rgba(64, 95, 89, 0.16);
+            box-shadow: 0 10px 22px -12px rgba(64, 95, 89, 0.16);
         }
 
         .article-card-top {
@@ -448,23 +479,23 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.6rem;
-            margin-bottom: 0.85rem;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
         }
 
         .article-meta-left {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.48rem;
         }
 
         .rubric-badge {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 500;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            padding: 0.16rem 0.55rem;
+            padding: 0.13rem 0.5rem;
             color: var(--white);
             background-color: var(--dix-dark);
         }
@@ -478,57 +509,97 @@
         }
 
         .article-date,
-        .article-readtime {
+        .article-readtime,
+        .article-author-inline {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             color: var(--gray-500);
+        }
+
+        .article-author-inline {
+            color: var(--gray-700);
+            font-weight: 500;
         }
 
         .article-views-pill {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--gray-500);
             background-color: var(--gray-100);
             border: 1px solid var(--gray-200);
-            padding: 0.1rem 0.48rem;
+            padding: 0.08rem 0.45rem;
+        }
+
+        .article-head-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.85rem;
+            margin-bottom: 0.62rem;
         }
 
         .article-title {
-            font-size: clamp(1.32rem, 2.2vw, 1.6rem);
+            font-size: clamp(1.18rem, 1.9vw, 1.38rem);
             font-weight: 500;
             color: var(--dix-dark);
             text-transform: uppercase;
             line-height: 1.24;
-            margin-bottom: 0.65rem;
-            transition: color 0.18s;
+            cursor: pointer;
+            transition: color 0.16s;
         }
 
-        .article-card:hover .article-title {
+        .article-title:hover {
             color: var(--dix-accent-text);
         }
 
-        .article-excerpt {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 0.94rem;
-            color: var(--gray-600);
-            line-height: 1.65;
-            margin-bottom: 1rem;
+        .article-plus-btn {
+            width: 2.05rem;
+            height: 2.05rem;
+            border: 1px solid var(--dix-dark);
+            background-color: var(--white);
+            color: var(--dix-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background-color 0.16s, color 0.16s;
+        }
+
+        .article-plus-btn:hover,
+        .article-plus-btn[aria-expanded="true"] {
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .fold-icon {
+            font-family: system-ui, sans-serif;
+            font-size: 1.08rem;
+            line-height: 1;
+            display: inline-block;
+            transition: transform 0.18s ease;
+        }
+
+        .article-plus-btn[aria-expanded="true"] .fold-icon,
+        .sidebar-fold-btn[aria-expanded="true"] .fold-icon {
+            transform: rotate(45deg);
         }
 
         .article-tags-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.38rem;
-            margin-bottom: 1.15rem;
+            gap: 0.35rem;
         }
 
         .tag-chip {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.72rem;
+            font-family: 'Oswald', system-ui, sans-serif;
+            font-size: 0.69rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
             color: var(--gray-600);
-            background-color: var(--gray-50);
+            background-color: var(--gray-100);
             border: 1px solid var(--gray-200);
-            padding: 0.15rem 0.52rem;
+            padding: 0.14rem 0.5rem;
             cursor: pointer;
             transition: border-color 0.15s, color 0.15s, background-color 0.15s;
         }
@@ -538,7 +609,42 @@
             border-color: var(--dix-dark);
             background-color: #eef3f1;
             color: var(--dix-dark);
-            font-weight: 600;
+        }
+
+        /* Tiroir déplié au clic sur "+" */
+        @keyframes foldReveal {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .article-drawer {
+            margin-top: 0.9rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--gray-200);
+            animation: foldReveal 0.2s ease-out;
+        }
+
+        .article-excerpt {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            line-height: 1.62;
+            margin-bottom: 0.75rem;
+        }
+
+        .article-inline-bref {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.79rem;
+            color: var(--gray-700);
+            background-color: #f4f7f6;
+            border: 1px solid #cddad6;
+            padding: 0.58rem 0.75rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .article-inline-bref strong {
+            color: var(--dix-dark);
         }
 
         .article-card-foot {
@@ -546,24 +652,24 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.85rem;
-            padding-top: 0.9rem;
+            gap: 0.75rem;
+            padding-top: 0.7rem;
             border-top: 1px solid var(--gray-100);
         }
 
         .author-block {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.6rem;
         }
 
         .author-initials {
-            width: 2.05rem;
-            height: 2.05rem;
+            width: 1.95rem;
+            height: 1.95rem;
             background-color: var(--gray-100);
             border: 1px solid var(--gray-200);
             color: var(--dix-dark);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -572,7 +678,7 @@
         }
 
         .author-name {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 500;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -583,7 +689,7 @@
 
         .author-role {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             color: var(--gray-500);
             display: block;
         }
@@ -592,43 +698,133 @@
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            padding: 0.45rem 0.95rem;
+            padding: 0.44rem 0.92rem;
             border: 1px solid var(--dix-dark);
-            background-color: var(--white);
-            color: var(--dix-dark);
-            font-size: 0.78rem;
+            background-color: var(--dix-dark);
+            color: var(--white);
+            font-size: 0.76rem;
             font-weight: 500;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: background-color 0.18s, color 0.18s;
+            transition: background-color 0.18s, border-color 0.18s;
         }
 
-        .article-card:hover .read-btn,
         .read-btn:hover {
-            background-color: var(--dix-dark);
-            color: var(--white);
+            background-color: var(--dix-light);
+            border-color: var(--dix-light);
+        }
+
+        /* État sobre « 0 article publié / Édition en cours » prêt pour le lancement */
+        .empty-editorial-card {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 1.75rem 1.85rem;
+        }
+
+        .empty-editorial-title {
+            font-size: clamp(1.35rem, 2.3vw, 1.65rem);
+            font-weight: 500;
+            color: var(--dix-dark);
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 0.55rem;
+        }
+
+        .empty-editorial-lead {
+            font-size: 0.96rem;
+            color: var(--gray-600);
+            font-style: italic;
+            line-height: 1.62;
+            margin-bottom: 1.25rem;
+            max-width: 44rem;
+        }
+
+        .empty-formats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.35rem;
+        }
+
+        @media (min-width: 680px) {
+            .empty-formats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .empty-format-box {
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            padding: 0.85rem 0.95rem;
+        }
+
+        .empty-format-box strong {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--dix-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .empty-format-box span {
+            display: block;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.77rem;
+            color: var(--gray-600);
+            line-height: 1.48;
+        }
+
+        .empty-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .btn-empty-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.48rem 0.95rem;
+            border: 1px solid var(--gray-300);
+            background-color: var(--white);
+            color: var(--dix-dark);
+            font-size: 0.76rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .btn-empty-outline:hover {
+            border-color: var(--dix-dark);
+            background-color: var(--gray-50);
         }
 
         /* ==========================================================================
-           6. COLONNE LATÉRALE : APPEL À CONTRIBUTIONS & MOTS-CLÉS EXPLORÉS
+           6. COLONNE LATÉRALE COMPACTE : APPEL À CONTRIBUTIONS & LIGNE ÉDITORIALE (+)
            ========================================================================== */
         .editorial-sidebar {
             display: grid;
-            gap: 1.25rem;
+            gap: 0.95rem;
         }
 
         @media (min-width: 980px) {
             .editorial-sidebar {
                 position: sticky;
-                top: 5.75rem;
+                top: 5.5rem;
             }
         }
 
         .sidebar-card {
             background-color: var(--white);
             border: 1px solid var(--gray-200);
-            padding: 1.55rem;
+            padding: 1.25rem 1.35rem;
         }
 
         .sidebar-card.is-dark {
@@ -639,12 +835,12 @@
 
         .sidebar-kicker {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 500;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--dix-accent-text);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.22rem;
         }
 
         .sidebar-card.is-dark .sidebar-kicker {
@@ -652,12 +848,12 @@
         }
 
         .sidebar-title {
-            font-size: 1.22rem;
+            font-size: 1.12rem;
             font-weight: 500;
             text-transform: uppercase;
             color: var(--dix-dark);
-            margin-bottom: 0.75rem;
-            padding-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.45rem;
             border-bottom: 1px solid var(--gray-200);
         }
 
@@ -668,14 +864,14 @@
 
         .sidebar-p {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.84rem;
+            font-size: 0.81rem;
             color: var(--gray-600);
-            line-height: 1.58;
-            margin-bottom: 0.85rem;
+            line-height: 1.54;
+            margin-bottom: 0.8rem;
         }
 
         .sidebar-card.is-dark .sidebar-p {
-            color: rgba(255, 255, 255, 0.88);
+            color: rgba(255, 255, 255, 0.9);
         }
 
         .btn-contribute {
@@ -684,17 +880,16 @@
             justify-content: center;
             gap: 0.45rem;
             width: 100%;
-            padding: 0.75rem 1.1rem;
+            padding: 0.62rem 1rem;
             background-color: var(--white);
             color: var(--dix-dark);
             border: 1px solid var(--white);
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             font-weight: 500;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             text-align: center;
             transition: background-color 0.18s, color 0.18s;
-            margin-top: 0.35rem;
         }
 
         .btn-contribute:hover {
@@ -706,15 +901,46 @@
         .tags-cloud {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4rem;
+            gap: 0.35rem;
+        }
+
+        .sidebar-fold-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .sidebar-fold-btn {
+            width: 1.9rem;
+            height: 1.9rem;
+            border: 1px solid var(--dix-dark);
+            background-color: var(--white);
+            color: var(--dix-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .sidebar-fold-btn:hover,
+        .sidebar-fold-btn[aria-expanded="true"] {
+            background-color: var(--dix-dark);
+            color: var(--white);
         }
 
         .charter-list {
             display: grid;
-            gap: 0.55rem;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--gray-100);
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             color: var(--gray-600);
+            animation: foldReveal 0.2s ease-out;
         }
 
         .charter-list li {
@@ -1159,19 +1385,19 @@
                 Documenter et partager <span class="hero-accent">les trajectoires de transition</span>
             </h1>
             <p>
-                Retrouvez ici nos carnets de terrain, nos décryptages méthodologiques et des tribunes ouvertes aux acteur&middot;rice&middot;s engagé&middot;e&middot;s pour structurer durablement les systèmes agricoles et alimentaires des territoires.
+                Carnets de mission, repères méthodologiques et tribunes ouvertes aux acteur&middot;rice&middot;s engagé&middot;e&middot;s pour documenter concrètement la relocalisation agricole et alimentaire.
             </p>
         </div>
 
         <div class="hero-wave" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <polygon points="0,120 1200,120 1200,75 0,120" fill="#ffffff"></polygon>
+                <polygon points="0,120 1200,120 1200,75 0,120" fill="#f9fafb"></polygon>
             </svg>
         </div>
     </header>
 
-    <!-- BARRE DE FILTRAGE PAR RUBRIQUE & RECHERCHE -->
-    <section class="editorial-toolbar-wrap" aria-label="Filtrer les éclairages">
+    <!-- BARRE DE FILTRAGE PAR RUBRIQUE & RECHERCHE (Affichée dès qu'au moins 1 article est publié) -->
+    <section class="editorial-toolbar-wrap hidden" id="editorialToolbarWrap" aria-label="Filtrer les éclairages">
         <div class="container-lg editorial-toolbar">
             <div class="font-oswald filter-tabs" id="rubricTabs" role="tablist" aria-label="Filtrer par format">
                 <button type="button" class="filter-tab is-active" data-rubric="all" role="tab" aria-selected="true">Tous les éclairages</button>
@@ -1197,43 +1423,55 @@
     <main class="section-editorial">
         <div class="container-lg editorial-grid">
 
-            <!-- COLONNE PRINCIPALE : ARTICLES -->
+            <!-- COLONNE PRINCIPALE : ARTICLES OU ÉTAT D'OUVERTURE PROCHAINE -->
             <section aria-label="Publications">
-                <div class="feed-meta-bar">
-                    <span id="articlesCountLabel">Chargement des publications...</span>
-                    <span id="articlesSourceLabel">Sélectionnez un article pour ouvrir la liseuse complète</span>
+                <!-- Bandeau de prévisualisation (visible uniquement hors domaine dix.coop tant qu'aucun article n'est publié) -->
+                <div id="previewModeBar" class="preview-switch-bar hidden">
+                    <span id="previewModeText"><strong>Mode pré-lancement :</strong> aucun article publié pour l'instant (affichage propre prêt pour <code>www.dix.coop</code>).</span>
+                    <button type="button" id="toggleSamplePreviewBtn" class="font-oswald preview-switch-btn">
+                        Tester le rendu avec 3 exemples
+                    </button>
+                </div>
+
+                <div class="feed-meta-bar hidden" id="feedMetaBar">
+                    <span id="articlesCountLabel">0 publication</span>
+                    <span id="articlesSourceLabel">Cliquez sur « + » pour lire le résumé ou sur le titre pour ouvrir l'article</span>
                 </div>
 
                 <div class="articles-stack" id="articlesStack" aria-live="polite"></div>
             </section>
 
-            <!-- COLONNE LATÉRALE : APPEL À CONTRIBUTIONS & MOTS-CLÉS -->
+            <!-- COLONNE LATÉRALE COMPACTE : APPEL À CONTRIBUTIONS, MOTS-CLÉS & CHARTE (+) -->
             <aside class="editorial-sidebar" aria-label="Contribuer et explorer par mot-clé">
 
                 <div class="sidebar-card is-dark">
                     <span class="font-oswald sidebar-kicker">Média de territoire ouvert</span>
                     <h2 class="font-oswald sidebar-title">Un espace de réflexion partagé</h2>
                     <p class="sidebar-p">
-                        Le pôle « Éclairages » de DIX Coop n'est pas réservé à nos seul&middot;e&middot;s associé&middot;e&middot;s : nous le concevons comme un commun documentaire ouvert aux retours d'expérience utiles à la transition agricole et alimentaire.
-                    </p>
-                    <p class="sidebar-p">
-                        Vous êtes élu&middot;e, chargé&middot;e de mission PAT, agriculteur&middot;rice, artisan&middot;e, responsable associatif ou chercheur&middot;euse, et souhaitez partager un enseignement concret issu du terrain ? <strong>Publiez-le ici.</strong>
+                        Ce pôle est conçu comme un commun documentaire ouvert aux élu&middot;e&middot;s, chargé&middot;e&middot;s de mission PAT, agriculteur&middot;rice&middot;s, artisan&middot;e&middot;s, collectifs et chercheur&middot;euse&middot;s souhaitant partager un retour d'expérience concret issu du terrain.
                     </p>
                     <a href="mailto:contact@dix.coop?subject=Proposition%20de%20contribution%20-%20%C3%89clairages%20DIX" class="font-oswald btn-contribute" id="proposeArticleBtn">
                         Proposer un article &rarr;
                     </a>
                 </div>
 
-                <div class="sidebar-card">
+                <div class="sidebar-card hidden" id="sidebarTagsCard">
                     <span class="font-oswald sidebar-kicker">Filtrer par thématique</span>
                     <h3 class="font-oswald sidebar-title">Mots-clés explorés</h3>
                     <div class="tags-cloud" id="sidebarTagsCloud"></div>
                 </div>
 
                 <div class="sidebar-card">
-                    <span class="font-oswald sidebar-kicker">Ligne éditoriale</span>
-                    <h3 class="font-oswald sidebar-title">Du concret, du chiffré, du reproductible</h3>
-                    <ul class="charter-list">
+                    <div class="sidebar-fold-head">
+                        <div>
+                            <span class="font-oswald sidebar-kicker">Ligne éditoriale</span>
+                            <h3 class="font-oswald" style="font-size:1.05rem;font-weight:500;color:var(--dix-dark);text-transform:uppercase;">Du concret, du chiffré, du reproductible</h3>
+                        </div>
+                        <button type="button" class="sidebar-fold-btn" id="toggleCharterBtn" aria-expanded="false" aria-controls="charterDrawer" title="Afficher nos 3 repères éditoriaux">
+                            <span class="fold-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <ul class="charter-list hidden" id="charterDrawer">
                         <li>Partir de situations réelles rencontrées avec les collectivités, les fermes et les collectifs.</li>
                         <li>Partager les ordres de grandeur techniques et économiques qui permettent d'agir.</li>
                         <li>Relier chaque analyse à des leviers opérationnels et à des outils appropriables.</li>
@@ -1518,118 +1756,155 @@
             }
 
             /* =========================================================================
-               SOURCE GOOGLE SHEETS OPTIONNELLE (Onglet 6 "Éclairages")
-               Collez l'URL CSV publiée ici pour publier/mettre à jour vos articles à chaud
+               SOURCE GOOGLE SHEETS (Onglet 6 "Éclairages" piloté depuis le Studio DIX)
+               Collez l'URL CSV publiée de l'onglet Éclairages dans CSV_URL_ECLAIRAGES.
+               Tant que PUBLISHED_ARTICLES et CSV_URL_ECLAIRAGES sont vides, la page
+               affiche un état sobre « Premiers éclairages à paraître » sans faux articles.
                ========================================================================= */
             const CSV_URL_ECLAIRAGES = "";
 
-            let ARTICLES = [
+            let PUBLISHED_ARTICLES = [];
+
+            /* Exemples inspirés de vos articles historiques (dix-autrement.fr) réservés
+               strictement au bouton de test hors production (jamais affichés sur dix.coop) */
+            const PREVIEW_SAMPLE_ARTICLES = [
+                {
+                    slug: 'mettre-en-place-approvisionnement-local-durable',
+                    rubricKey: 'terrain',
+                    rubricLabel: 'Carnet de terrain',
+                    date: 'Fondamental DIX • Actualisé',
+                    readTime: '4 min',
+                    title: 'Mettre en place un approvisionnement local et durable : repères pour les artisan·e·s et commerces',
+                    excerpt: 'Du diagnostic du potentiel agricole local au temps indispensable de la rencontre humaine avec les fermes : six repères opérationnels pour structurer un approvisionnement en circuit de proximité.',
+                    takeaway: 'Réussir un sourcing local repose sur trois piliers : s\'adapter à la saisonnalité réelle des fermes, prendre le temps des rencontres humaines sur le terrain (2 à 6 mois d\'amorçage) et rendre visible l\'origine comme la juste rémunération des producteur·rice·s.',
+                    author: 'François Devilliers',
+                    role: 'Consultant-entrepreneur associé • Circuits courts & logistique territoriale',
+                    tags: ['Approvisionnement', 'Artisanat', 'CircuitsCourts', 'RencontreHumaine'],
+                    body: [
+                        'En tant qu\'artisan·e alimentaire ou commerçant·e de proximité, le choix de vos fournisseurs façonne directement le modèle agricole de votre bassin de vie. Passer de l\'intention à un approvisionnement régulier suppose toutefois de composer avec les réalités agronomiques et humaines du territoire.',
+                        '## Prendre le temps des rencontres humaines et de la saisonnalité',
+                        '- Aller à la rencontre des producteur·rice·s directement sur leur exploitation en tenant compte de leurs pics d\'activité et contraintes horaires.',
+                        '- S\'appuyer sur les diagnostics des Projets Alimentaires Territoriaux (PAT) existants pour identifier les filières réellement présentes autour de soi.',
+                        '- Anticiper la saisonnalité (maraîchage, lait, pêche) et accompagner la clientèle dans cette lecture du vivant.',
+                        '## Clarifier son cahier des charges et valoriser les fermes partenaires',
+                        'Définir son périmètre géographique de proximité, ses engagements sur le juste prix et raconter avec transparence l\'histoire des fermes partenaires permettent de transformer cette exigence d\'achat en véritable lien de confiance.'
+                    ].join('\n\n'),
+                    imageUrl: '',
+                    docUrl: '',
+                    relatedHref: 'expertises.html#distribution',
+                    relatedLabel: 'Explorer le maillon Distribution de Proximité →'
+                },
+                {
+                    slug: 'dix-reflexes-construire-projet-legumerie',
+                    rubricKey: 'recherche',
+                    rubricLabel: 'Décryptage & Recherche',
+                    date: 'Fondamental DIX • Actualisé',
+                    readTime: '4 min',
+                    title: 'Dix réflexes opérationnels pour construire et dimensionner un projet de légumerie territoriale',
+                    excerpt: 'Étude croisée amont-aval, gouvernance multi-acteurs, contraintes agricoles, logistique et animation commerciale : les points de vigilance incontournables avant d\'investir dans un atelier mutualisé.',
+                    takeaway: 'Une légumerie pérenne ne se résume jamais à une liste de machines : son équilibre dépend de l\'anticipation des plans de culture avec les maraîcher·ère·s, d\'une gouvernance partagée, d\'un budget logistique intégré dès le départ et d\'un vrai temps dédié à l\'animation commerciale.',
+                    author: 'Collectif DIX',
+                    role: 'Ingénierie & Assistance à Maîtrise d\'Ouvrage • Outils de transformation',
+                    tags: ['Légumerie', 'Transformation', 'Gouvernance', 'RestaurationCollective'],
+                    body: [
+                        'Chaque projet de légumerie ou de conserverie collective s\'inscrit dans une géographie agricole et des débouchés singuliers. Nos missions d\'étude de faisabilité et d\'AMO font néanmoins ressortir dix fondamentaux communs aux ateliers qui durent.',
+                        '## Ancrer l\'outil dans les rythmes agricoles et la gouvernance locale',
+                        '- Croiser dès l\'amorçage l\'offre agricole réellement mobilisable, les volumes absorbables par la restauration collective et les ateliers déjà présents.',
+                        '- Associer producteur·rice·s, cuisinier·ère·s, structures de l\'insertion (IAE) et collectivités (PAT) autour d\'une gouvernance partagée.',
+                        '- Caler le projet sur le calendrier réel des plans de culture maraîchers afin de sécuriser les apports en amont.',
+                        '## Ne sous-estimer ni l\'animation commerciale ni la logistique',
+                        'Au-delà de l\'investissement process et de la marche en avant sanitaire, deux postes décident souvent de la viabilité économique à 5 ans : l\'intégration au plus tôt des tournées logistiques (collecte et livraison) et le financement d\'un temps dédié au lien commercial entre les fermes et les acheteur·euse·s.'
+                    ].join('\n\n'),
+                    imageUrl: '',
+                    docUrl: '',
+                    relatedHref: 'expertises.html#transformation',
+                    relatedLabel: 'Explorer le maillon Outils de Transformation →'
+                },
                 {
                     slug: 'filieres-locales-reancrer-valeur-territoires',
                     rubricKey: 'recherche',
                     rubricLabel: 'Décryptage & Recherche',
-                    date: '12 février 2026',
-                    readTime: '4 min de lecture',
-                    title: 'Filières locales : dépasser la logique d\'extraction pour réancrer la valeur sur les territoires',
-                    excerpt: 'La transition alimentaire est fréquemment pensée depuis les grands bassins de consommation urbains. Ce prisme tend à réduire les espaces ruraux à un rôle de fournisseurs de matières premières brutes, alors que la résilience passe par des outils locaux de transformation et de gouvernance partagée.',
-                    takeaway: 'Relocaliser durablement une filière (céréales-farine-pain, légumes, viande, légumineuses) suppose d\'investir dans les maillons intermédiaires à taille humaine et de contractualiser la répartition de la valeur entre amont agricole, artisanat et débouchés locaux.',
+                    date: 'Note méthodologique',
+                    readTime: '3 min',
+                    title: 'Filières locales : investir les maillons intermédiaires pour réancrer la valeur sur les territoires',
+                    excerpt: 'Dépasser une vision purement extractive des bassins ruraux passe par des outils intermédiaires à taille humaine (meunerie, conserverie, découpe, massification) et une construction transparente du prix.',
+                    takeaway: 'Relocaliser durablement une filière suppose de réunir amont agricole, transformation artisanale et débouchés collectifs autour des coûts de revient réels de chaque maillon.',
                     author: 'Pierre-Alain Mory',
                     role: 'Consultant-entrepreneur associé • Modélisation économique & gouvernance',
-                    tags: ['Filières', 'Transformation', 'Gouvernance', 'Résilience'],
+                    tags: ['Filières', 'Modélisation', 'PrixJuste', 'PAT'],
                     body: [
-                        'Lorsque la relocalisation alimentaire est abordée uniquement sous l\'angle de la demande métropolitaine, les territoires ruraux et périurbains risquent d\'être cantonnés à une fonction productive primaire : exporter des matières brutes à faible marge et réimporter des produits transformés ailleurs.',
-                        '## Réinvestir les maillons intermédiaires manquants',
-                        'Nos missions de faisabilité et nos propres réalisations — comme le déploiement en Seine-et-Marne d\'une meunerie-boulangerie et boutique fermière approvisionnant la restauration collective — montrent que le point de bascule se situe souvent entre la ferme et le consommateur : meunerie sur meules, légumerie de proximité, conserverie ou atelier collectif de découpe.',
-                        '- Ces équipements intermédiaires permettent de valoriser localement l\'intégralité des récoltes, y compris les surplus saisonniers et les écarts de calibre.',
-                        '- Ils recréent des emplois qualifiés non délocalisables et sécurisent l\'autonomie technique des exploitations partenaires.',
-                        '- Ils offrent aux cuisines collectives des produits prêts à l\'emploi compatibles avec l\'organisation réelle des équipes.',
-                        '## Construire le prix à partir des coûts réels de chaque maillon',
-                        'Sortir d\'une relation commerciale asymétrique implique de mettre autour de la table producteur·rice·s, artisan·e·s transformateur·rice·s, logisticien·ne·s et acheteur·euse·s pour objectiver les coûts de revient à chaque étape et bâtir des engagements pluriannuels en volumes et en prix.'
+                        'Lorsque la relocalisation alimentaire est pensée uniquement depuis la demande finale sans structurer les outils intermédiaires, la valeur ajoutée échappe souvent au territoire nourricier.',
+                        '## Objectiver les coûts de revient d\'un bout à l\'autre de la chaîne',
+                        '- Identifier le maillon technique manquant (stockage, triage, mouture, légumerie, point froid mutualisé).',
+                        '- Mettre autour de la table producteur·rice·s, artisan·e·s et acheteur·euse·s pour bâtir un prix équitable et pluriannuel.'
                     ].join('\n\n'),
                     imageUrl: '',
                     docUrl: '',
                     relatedHref: 'expertises.html#filiere',
                     relatedLabel: 'Explorer l\'expertise Structuration de Filières →'
-                },
-                {
-                    slug: 'logistique-dernier-kilometre-mutualisation-rurale',
-                    rubricKey: 'terrain',
-                    rubricLabel: 'Carnet de terrain',
-                    date: '5 novembre 2025',
-                    readTime: '4 min de lecture',
-                    title: 'Mutualiser la logistique du dernier kilomètre : retours d\'expérience entre fermes, ateliers et acheteurs',
-                    excerpt: 'Multiplier les livraisons individuelles en véhicule léger pèse lourdement sur le temps de travail agricole et sur le coût au kilo transporté. Comment dimensionner des schémas logistiques de proximité sobres, adossés aux équipements frigorifiques déjà présents sur le territoire ?',
-                    takeaway: 'Avant de construire un entrepôt neuf, la réussite d\'une logistique territoriale repose sur la mutualisation d\'espaces froids existants, des boucles de ramassage réalistes et une règle transparente de partage des coûts au kilo ou à la palette.',
-                    author: 'François Devilliers',
-                    role: 'Consultant-entrepreneur associé • Circuits courts & logistique territoriale',
-                    tags: ['Logistique', 'CircuitsCourts', 'Mutualisation', 'DernierKilomètre'],
-                    body: [
-                        'Dans la majorité des bassins de vie que nous accompagnons, les producteur·rice·s assurent eux-mêmes leurs livraisons vers les cantines, épiceries et restaurants. Au-delà de 30 à 40 minutes de tournée pour quelques caisses, le coût implicite en temps agricole dépasse rapidement la marge dégagée par la vente.',
-                        '## Partir des infrastructures déjà présentes sur le territoire',
-                        'Plutôt que de surdimensionner d\'emblée une plateforme dédiée lourde en charges fixes, l\'observation de terrain révèle presque toujours des capacités mobilisables : quai réfrigéré d\'un atelier artisanal ou d\'une cuisine centrale utilisé en horaires décalés, chambre froide de coopérative ou tournée existante d\'un transporteur local.',
-                        '- Massifier 4 à 8 fermes sur un point de regroupement bi-température permet souvent de diviser par deux les kilomètres parcourus.',
-                        '- L\'acheteur professionnel bénéficie d\'une commande, d\'une livraison et d\'une facturation simplifiées, facilitateur décisif en restauration collective.',
-                        '## Outiller la coopération sans lourdeur administrative',
-                        'La pérennité du schéma tient enfin à deux outils simples : un portail léger de mercuriale et de bons de préparation consolidés (comme DIX.PATCH) et un modélisateur transparent (DIX.TANCE) permettant d\'ajuster la quote-part logistique de chaque partenaire selon les volumes réellement transportés.'
-                    ].join('\n\n'),
-                    imageUrl: '',
-                    docUrl: '',
-                    relatedHref: 'expertises.html#logistique',
-                    relatedLabel: 'Explorer le maillon Logistique Territoriale →'
-                },
-                {
-                    slug: 'foncier-nourricier-fermes-communales-montages',
-                    rubricKey: 'terrain',
-                    rubricLabel: 'Carnet de terrain',
-                    date: '14 octobre 2025',
-                    readTime: '3 min de lecture',
-                    title: 'Foncier nourricier et fermes publiques : quels montages pour sécuriser l\'installation agricole ?',
-                    excerpt: 'Face à la déprise agricole et au renouvellement des générations, de plus en plus de communes et d\'intercommunalités acquièrent du foncier. Régie municipale, espace-test, bail rural environnemental ou société coopérative : comment aligner l\'outil juridique avec la réalité agronomique ?',
-                    takeaway: 'Le choix du montage juridique (régie publique, bail à clauses environnementales, SCIC) ne doit jamais précéder le diagnostic pédoclimatique, l\'accès à l\'eau et le calibrage économique d\'un revenu digne pour les agriculteur·rice·s installé·e·s.',
-                    author: 'Florian Hug-Fouché',
-                    role: 'Consultant-entrepreneur associé • Agroécologie & stratégies territoriales',
-                    tags: ['Foncier', 'Installation', 'Agroécologie', 'Collectivités'],
-                    body: [
-                        'Acquérir une parcelle périurbaine ne suffit pas à faire naître une ferme nourricière viable. Sur le terrain, la première étape consiste systématiquement à croiser le potentiel agronomique réel (qualité des sols, ressource en eau sécurisée, bâti technique, desserte) avec les débouchés envisagés.',
-                        '## Choisir le portage adapté au degré d\'implication souhaité',
-                        '- La régie agricole publique offre une maîtrise directe pour approvisionner les cantines municipales, mais suppose des compétences internes d\'encadrement technique et une souplesse opérationnelle adaptée au vivant.',
-                        '- Le portage foncier public couplé à un bail rural à clauses environnementales (BRE) ou à un espace-test agricole sécurise l\'installation d\'entrepreneur·euse·s autonomes en allégeant le capital initial à mobiliser.',
-                        '- Les formes coopératives multi-collèges (SCIC) permettent quant à elles d\'associer durablement collectivité, producteur·rice·s et citoyen·ne·s autour de la vocation nourricière du site.',
-                        'Dans tous les cas, un prévisionnel d\'exploitation sur cinq ans intégrant le temps de montée en fertilité et de commercialisation reste le meilleur garant de la pérennité du projet.'
-                    ].join('\n\n'),
-                    imageUrl: '',
-                    docUrl: '',
-                    relatedHref: 'expertises.html#production',
-                    relatedLabel: 'Explorer le maillon Foncier & Production →'
-                },
-                {
-                    slug: 'restauration-collective-egalim-levier-structurant',
-                    rubricKey: 'tribune',
-                    rubricLabel: 'Tribune invitée',
-                    date: '18 septembre 2025',
-                    readTime: '3 min de lecture',
-                    title: 'Restauration collective et loi EGAlim : faire de la commande publique un levier structurant pour l\'amont',
-                    excerpt: 'Atteindre et dépasser les seuils de produits durables, biologiques et locaux en restauration scolaire ou médico-sociale repose sur un travail conjoint entre acheteur·euse·s publics, équipes de cuisine et filières agricoles du bassin de vie.',
-                    takeaway: 'L\'allotissement fin des marchés publics, la péréquation du coût-matière sur le semainier et la réduction des pertes en cuisine permettent d\'intégrer des produits fermiers locaux à budget maîtrisé.',
-                    author: 'Partenaire Public & Réseau PAT',
-                    role: 'Contribution extérieure • Restauration collective territoriale',
-                    tags: ['RestaurationCollective', 'EGAlim', 'MarchésPublics', 'PAT'],
-                    body: [
-                        'La commande publique alimentaire représente un volume régulier et prévisible capable de sécuriser durablement la création ou la diversification d\'ateliers agricoles et artisanaux sur un territoire.',
-                        '## Trois facilitateurs observés dans les cuisines accompagnées',
-                        '- Traduire les menus en volumes physiques annuels (tonnages par famille, saisonnalité, niveau de préparation attendu) afin de donner une visibilité concrète aux fermes du secteur.',
-                        '- Découper les marchés publics en lots fins par produit ou sous-famille pour permettre aux exploitations et collectifs locaux de candidater directement.',
-                        '- Accompagner les équipes de cuisine sur l\'introduction de protéines végétales locales, la cuisson juste et la maîtrise des grammages afin d\'absorber le différentiel de prix des produits de qualité sans dégrader le budget repas.'
-                    ].join('\n\n'),
-                    imageUrl: '',
-                    docUrl: '',
-                    relatedHref: 'outils.html#dix-mension',
-                    relatedLabel: 'Simuler les volumes avec DIX.MENSION →'
                 }
             ];
 
+            const IS_PRODUCTION_HOST = /(^|\.)dix\.coop$/i.test(window.location.hostname || '');
+            let showSamplePreview = false;
+
+            function getActiveArticlesDataset() {
+                if (PUBLISHED_ARTICLES.length > 0) return PUBLISHED_ARTICLES;
+                if (!IS_PRODUCTION_HOST && showSamplePreview) return PREVIEW_SAMPLE_ARTICLES;
+                return [];
+            }
+
+            /* Accordéon latéral Ligne éditoriale */
+            const toggleCharterBtn = document.getElementById('toggleCharterBtn');
+            const charterDrawer = document.getElementById('charterDrawer');
+            if (toggleCharterBtn && charterDrawer) {
+                toggleCharterBtn.addEventListener('click', function () {
+                    const willOpen = toggleCharterBtn.getAttribute('aria-expanded') !== 'true';
+                    toggleCharterBtn.setAttribute('aria-expanded', String(willOpen));
+                    charterDrawer.classList.toggle('hidden', !willOpen);
+                });
+            }
+
+            /* Barre d'aperçu hors production tant qu'aucun article réel n'est publié */
+            const previewModeBar = document.getElementById('previewModeBar');
+            const previewModeText = document.getElementById('previewModeText');
+            const toggleSamplePreviewBtn = document.getElementById('toggleSamplePreviewBtn');
+
+            function updatePreviewSwitchBar() {
+                if (!previewModeBar) return;
+                if (IS_PRODUCTION_HOST || PUBLISHED_ARTICLES.length > 0) {
+                    previewModeBar.classList.add('hidden');
+                    return;
+                }
+                previewModeBar.classList.remove('hidden');
+                if (showSamplePreview) {
+                    previewModeText.innerHTML = '<strong>Aperçu maquette actif :</strong> testez le format compact avec bouton « + », les <code>#tags</code> et la liseuse (masqué sur <code>www.dix.coop</code>).';
+                    toggleSamplePreviewBtn.textContent = 'Revenir à la vue « 0 article »';
+                    toggleSamplePreviewBtn.classList.add('is-active');
+                } else {
+                    previewModeText.innerHTML = '<strong>Mode pré-lancement :</strong> aucun article publié pour l\'instant (voici l\'affichage sobre visible sur <code>www.dix.coop</code>).';
+                    toggleSamplePreviewBtn.textContent = 'Tester le rendu avec 3 exemples';
+                    toggleSamplePreviewBtn.classList.remove('is-active');
+                }
+            }
+
+            if (toggleSamplePreviewBtn) {
+                toggleSamplePreviewBtn.addEventListener('click', function () {
+                    showSamplePreview = !showSamplePreview;
+                    currentRubric = 'all';
+                    currentTag = '';
+                    currentSearch = '';
+                    const sInput = document.getElementById('articleSearchInput');
+                    if (sInput) sInput.value = '';
+                    activeTagBtn.classList.add('hidden');
+                    updatePreviewSwitchBar();
+                    renderSidebarTags();
+                    renderArticles();
+                });
+            }
+
             /* =========================================================================
-               ÉTAT DES FILTRES, RENDU DU FLUX & NUAGE DE MOTS-CLÉS DYNAMIQUE
+               ÉTAT DES FILTRES, RENDU COMPACT DU FLUX & ÉTAT « 0 ARTICLE »
                ========================================================================= */
             let currentRubric = 'all';
             let currentTag = '';
@@ -1638,9 +1913,12 @@
             let currentReaderIdx = -1;
             let completedReadsSession = {};
 
+            const editorialToolbarWrap = document.getElementById('editorialToolbarWrap');
+            const feedMetaBar = document.getElementById('feedMetaBar');
             const articlesStack = document.getElementById('articlesStack');
             const articlesCountLabel = document.getElementById('articlesCountLabel');
             const activeTagBtn = document.getElementById('activeTagBtn');
+            const sidebarTagsCard = document.getElementById('sidebarTagsCard');
             const sidebarTagsCloud = document.getElementById('sidebarTagsCloud');
 
             function getInitials(name) {
@@ -1656,9 +1934,17 @@
             }
 
             function renderSidebarTags() {
+                const dataset = getActiveArticlesDataset();
+                if (dataset.length === 0) {
+                    if (sidebarTagsCard) sidebarTagsCard.classList.add('hidden');
+                    sidebarTagsCloud.innerHTML = '';
+                    return;
+                }
+                if (sidebarTagsCard) sidebarTagsCard.classList.remove('hidden');
+
                 const tagCounts = {};
                 const tagDisplay = {};
-                ARTICLES.forEach(function (art) {
+                dataset.forEach(function (art) {
                     (art.tags || []).forEach(function (t) {
                         const clean = t.replace(/^#+/, '').trim();
                         if (!clean) return;
@@ -1702,11 +1988,54 @@
                 setTagFilter('');
             });
 
+            function renderEmptyEditorialState() {
+                articlesStack.innerHTML =
+                    '<div class="empty-editorial-card">' +
+                        '<span class="font-oswald sidebar-kicker">Édition en cours &bull; Recherche-action &amp; retours d\'expérience</span>' +
+                        '<h2 class="font-oswald empty-editorial-title">Nos premiers éclairages arrivent prochainement</h2>' +
+                        '<p class="empty-editorial-lead">' +
+                            'Nous finalisons actuellement l\'édition de nos prochains carnets de terrain ainsi que la réactualisation d\'une sélection de guides pratiques issus de nos missions (légumeries, conserveries, approvisionnement local, logistique et gouvernance).' +
+                        '</p>' +
+                        '<div class="empty-formats-grid">' +
+                            '<div class="empty-format-box">' +
+                                '<strong>01 &bull; Carnets de terrain</strong>' +
+                                '<span>Enseignements concrets tirés de nos études, AMO et projets agricoles ou commerciaux portés en propre.</span>' +
+                            '</div>' +
+                            '<div class="empty-format-box">' +
+                                '<strong>02 &bull; Décryptages &amp; Guides</strong>' +
+                                '<span>Ordres de grandeur techniques, économiques et points de vigilance méthodologiques par maillon.</span>' +
+                            '</div>' +
+                            '<div class="empty-format-box">' +
+                                '<strong>03 &bull; Tribunes ouvertes</strong>' +
+                                '<span>Paroles partagées d\'élu&middot;e&middot;s, d\'agriculteur&middot;rice&middot;s, d\'artisan&middot;e&middot;s et de partenaires engagé&middot;e&middot;s.</span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="empty-actions-row">' +
+                            '<a href="mailto:contact@dix.coop?subject=Proposition%20de%20contribution%20-%20%C3%89clairages%20DIX" class="font-oswald read-btn">Proposer une contribution &rarr;</a>' +
+                            '<a href="expertises.html" class="font-oswald btn-empty-outline">Explorer nos expertises &amp; livrables &rarr;</a>' +
+                            '<a href="outils.html" class="font-oswald btn-empty-outline">Découvrir nos outils &amp; La Fabrique &rarr;</a>' +
+                        '</div>' +
+                    '</div>';
+            }
+
             function renderArticles() {
+                const dataset = getActiveArticlesDataset();
+
+                if (dataset.length === 0) {
+                    currentFilteredArticles = [];
+                    if (editorialToolbarWrap) editorialToolbarWrap.classList.add('hidden');
+                    if (feedMetaBar) feedMetaBar.classList.add('hidden');
+                    renderEmptyEditorialState();
+                    return;
+                }
+
+                if (editorialToolbarWrap) editorialToolbarWrap.classList.remove('hidden');
+                if (feedMetaBar) feedMetaBar.classList.remove('hidden');
+
                 const q = normalizeStr(currentSearch);
                 const normTag = normalizeStr(currentTag);
 
-                currentFilteredArticles = ARTICLES.filter(function (art) {
+                currentFilteredArticles = dataset.filter(function (art) {
                     const matchRubric = currentRubric === 'all' || art.rubricKey === currentRubric;
                     const matchTag = !normTag || (art.tags || []).some(function (t) { return normalizeStr(t) === normTag; });
                     const haystack = normalizeStr([art.title, art.excerpt, art.author, art.role, (art.tags || []).join(' '), art.body].join(' '));
@@ -1721,7 +2050,7 @@
                     const empty = document.createElement('div');
                     empty.style.background = 'var(--white)';
                     empty.style.border = '1px solid var(--gray-200)';
-                    empty.style.padding = '2.25rem 1.5rem';
+                    empty.style.padding = '1.85rem 1.5rem';
                     empty.style.textAlign = 'center';
                     empty.style.color = 'var(--gray-500)';
                     empty.style.fontStyle = 'italic';
@@ -1734,7 +2063,7 @@
                     const card = document.createElement('article');
                     card.className = 'article-card';
                     card.id = 'card-' + art.slug;
-                    card.tabIndex = 0;
+                    const drawerId = 'art-drawer-' + art.slug;
 
                     const localViews = getArticleLocalViews(art.title);
                     const viewsHtml = localViews > 0
@@ -1752,42 +2081,66 @@
                         '<div class="article-card-top">' +
                             '<div class="article-meta-left">' +
                                 '<span class="font-oswald ' + rubricBadgeClass(art.rubricKey) + '">' + escapeHtml(art.rubricLabel) + '</span>' +
-                                '<span class="article-date">' + escapeHtml(art.date) + '</span>' +
+                                (art.date ? '<span class="article-date">' + escapeHtml(art.date) + '</span>' : '') +
                                 '<span class="article-readtime">&bull; ' + escapeHtml(art.readTime) + '</span>' +
+                                '<span class="article-author-inline">&bull; ' + escapeHtml(art.author) + '</span>' +
                             '</div>' +
                             viewsHtml +
                         '</div>' +
-                        '<h2 class="font-oswald article-title">' + escapeHtml(art.title) + '</h2>' +
-                        '<p class="article-excerpt">' + escapeHtml(art.excerpt) + '</p>' +
+                        '<div class="article-head-row">' +
+                            '<h2 class="font-oswald article-title" tabindex="0" data-open-reader="1" title="Ouvrir l\'article complet dans la liseuse">' + escapeHtml(art.title) + '</h2>' +
+                            '<button type="button" class="article-plus-btn" data-toggle-summary="1" aria-expanded="false" aria-controls="' + escapeHtml(drawerId) + '" title="Afficher le résumé">' +
+                                '<span class="fold-icon" aria-hidden="true">+</span>' +
+                            '</button>' +
+                        '</div>' +
                         '<div class="article-tags-row">' + tagsHtml + '</div>' +
-                        '<div class="article-card-foot">' +
-                            '<div class="author-block">' +
-                                '<span class="font-oswald author-initials">' + escapeHtml(getInitials(art.author)) + '</span>' +
-                                '<div>' +
-                                    '<span class="font-oswald author-name">' + escapeHtml(art.author) + '</span>' +
-                                    '<span class="author-role">' + escapeHtml(art.role) + '</span>' +
+
+                        '<div class="article-drawer hidden" id="' + escapeHtml(drawerId) + '">' +
+                            (art.excerpt ? '<p class="article-excerpt">' + escapeHtml(art.excerpt) + '</p>' : '') +
+                            (art.takeaway ? '<div class="article-inline-bref"><strong>En bref :</strong> ' + escapeHtml(art.takeaway) + '</div>' : '') +
+                            '<div class="article-card-foot">' +
+                                '<div class="author-block">' +
+                                    '<span class="font-oswald author-initials">' + escapeHtml(getInitials(art.author)) + '</span>' +
+                                    '<div>' +
+                                        '<span class="font-oswald author-name">' + escapeHtml(art.author) + '</span>' +
+                                        '<span class="author-role">' + escapeHtml(art.role) + '</span>' +
+                                    '</div>' +
                                 '</div>' +
+                                '<button type="button" class="font-oswald read-btn" data-read-btn="1">Lire l\'éclairage complet &rarr;</button>' +
                             '</div>' +
-                            '<button type="button" class="font-oswald read-btn" data-read-btn="1">Lire l\'éclairage &rarr;</button>' +
                         '</div>';
 
                     card.querySelectorAll('[data-tag]').forEach(function (tagBtn) {
-                        tagBtn.addEventListener('click', function (ev) {
-                            ev.stopPropagation();
+                        tagBtn.addEventListener('click', function () {
                             const clicked = tagBtn.getAttribute('data-tag') || '';
                             setTagFilter(normalizeStr(currentTag) === normalizeStr(clicked) ? '' : clicked);
                         });
                     });
 
-                    card.addEventListener('click', function () {
-                        openArticleReader(filteredIdx, true);
+                    const plusBtn = card.querySelector('[data-toggle-summary]');
+                    const drawerEl = card.querySelector('.article-drawer');
+                    plusBtn.addEventListener('click', function () {
+                        const willOpen = plusBtn.getAttribute('aria-expanded') !== 'true';
+                        plusBtn.setAttribute('aria-expanded', String(willOpen));
+                        drawerEl.classList.toggle('hidden', !willOpen);
+                        if (willOpen) {
+                            dixTrack('Article', 'Résumé déplié — ' + art.title.slice(0, 118));
+                        }
                     });
 
-                    card.addEventListener('keydown', function (e) {
+                    const titleEl = card.querySelector('[data-open-reader]');
+                    titleEl.addEventListener('click', function () {
+                        openArticleReader(filteredIdx, true);
+                    });
+                    titleEl.addEventListener('keydown', function (e) {
                         if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
                             openArticleReader(filteredIdx, true);
                         }
+                    });
+
+                    card.querySelector('[data-read-btn]').addEventListener('click', function () {
+                        openArticleReader(filteredIdx, true);
                     });
 
                     articlesStack.appendChild(card);
@@ -1885,7 +2238,6 @@
                 return { imgSrc: url };
             }
 
-            /* Observateur de fin d'article : incrémente "Lecture complète" une fois arrivé en bas */
             const endSentinel = document.getElementById('readerEndSentinel');
             if ('IntersectionObserver' in window && endSentinel) {
                 const readCompleteObs = new IntersectionObserver(function (entries) {
@@ -1941,7 +2293,6 @@
                 contentEl.innerHTML = '';
                 contentEl.appendChild(formatArticleBody(art.body || art.excerpt));
 
-                /* Chargement à la demande de l'image d'illustration et/ou du document PDF/Drive lié */
                 const mediaContainer = document.getElementById('readerMediaContainer');
                 mediaContainer.innerHTML = '';
 
@@ -2030,7 +2381,6 @@
                 if (e.key === 'ArrowRight' && currentReaderIdx < currentFilteredArticles.length - 1) openArticleReader(currentReaderIdx + 1, true);
             });
 
-            /* Copie fiable du lien direct de l'article (compatible iframe & GitHub Pages) */
             copyArticleLinkBtn.addEventListener('click', function () {
                 if (currentReaderIdx < 0) return;
                 const art = currentFilteredArticles[currentReaderIdx];
@@ -2089,7 +2439,7 @@
             function estimateReadTime(text) {
                 const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
                 const mins = Math.max(2, Math.round(words / 185));
-                return mins + ' min de lecture';
+                return mins + ' min';
             }
 
             function openFromUrlHashIfPresent() {
@@ -2101,21 +2451,20 @@
                 }
             }
 
+            updatePreviewSwitchBar();
             renderSidebarTags();
             renderArticles();
             openFromUrlHashIfPresent();
 
-            /* Onglet 6 — Éclairages (Colonnes A à N documentées dans guide_dynamique_dix.md) */
+            /* Onglet 6 — Éclairages (sans réinjection d'articles factices dès qu'une ligne est publiée) */
             if (CSV_URL_ECLAIRAGES) {
-                fetch(CSV_URL_ECLAIRAGES)
+                const bustUrl = CSV_URL_ECLAIRAGES + (CSV_URL_ECLAIRAGES.indexOf('?') !== -1 ? '&' : '?') + '_cb=' + Math.floor(Date.now() / 60000);
+                fetch(bustUrl, { cache: 'no-store' })
                     .then(function (r) { if (!r.ok) throw new Error('CSV Eclairages'); return r.text(); })
                     .then(function (txt) {
                         const rows = parseCSV(txt).slice(1).filter(function (r) { return (r[3] || '').trim() !== ''; });
                         if (rows.length > 0) {
-                            const incoming = [];
-                            let appendDefaults = false;
-
-                            rows.forEach(function (r) {
+                            PUBLISHED_ARTICLES = rows.map(function (r) {
                                 const rub = mapRubricKey(r[1] || 'Décryptage & Recherche');
                                 const title = (r[3] || '').trim();
                                 const rawTags = (r[8] || '').trim();
@@ -2124,9 +2473,8 @@
                                     ? rawTags.split(sep).map(function (t) { return t.replace(/^#+/, '').trim(); }).filter(Boolean)
                                     : ['Transition'];
                                 const bodyText = (r[9] || r[4] || '').trim();
-                                if ((r[13] || '').trim() === '+') appendDefaults = true;
 
-                                incoming.push({
+                                return {
                                     slug: slugify((r[0] || '').trim() || title),
                                     rubricKey: rub.key,
                                     rubricLabel: rub.label,
@@ -2143,11 +2491,11 @@
                                     docUrl: (r[11] || '').trim(),
                                     relatedHref: (r[12] || 'expertises.html').trim(),
                                     relatedLabel: 'Explorer la ressource associée →'
-                                });
+                                };
                             });
 
-                            ARTICLES = appendDefaults ? incoming.concat(ARTICLES) : incoming;
-                            document.getElementById('articlesSourceLabel').textContent = 'Synchronisé avec la base Éclairages DIX';
+                            document.getElementById('articlesSourceLabel').textContent = 'Cliquez sur « + » pour lire le résumé ou sur le titre pour ouvrir l\'article';
+                            updatePreviewSwitchBar();
                             renderSidebarTags();
                             renderArticles();
                             openFromUrlHashIfPresent();
