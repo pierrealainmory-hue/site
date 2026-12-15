@@ -632,12 +632,12 @@
         .actor-bg-ess { background-color: #c86428; }
         .actor-bg-public { background-color: #1f4e5f; }
         .actor-bg-autre { background-color: #64748b; }
-
-        /* Accordéon déplié uniquement sur la fiche sélectionnée : Fiche récapitulative en 4 volets */
+        /* Accordéon déplié uniquement sur la fiche sélectionnée : Fiche récapitulative en 4 volets pleine largeur */
         .accordion-content {
             display: none;
-            margin-top: 0.8rem;
-            padding-top: 0.8rem;
+            width: 100%;
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
             border-top: 1px solid var(--gray-200);
         }
 
@@ -677,15 +677,13 @@
         .fiche-block {
             background-color: var(--gray-50);
             border: 1px solid var(--gray-200);
-            border-left: 3px solid var(--dix-dark);
-            padding: 0.62rem 0.75rem;
+            padding: 0.68rem 0.82rem;
             min-width: 0;
         }
 
         .fiche-block.is-highlight {
             background-color: #f4f7f6;
             border-color: #cddad6;
-            border-left: 3px solid var(--dix-light);
         }
 
         .fiche-block-label {
@@ -1488,11 +1486,27 @@
 
             function cleanUrl(text) {
                 if (!text) return null;
-                const url = String(text).trim();
+                let url = String(text).trim();
                 const match = url.match(/["'](https?:\/\/[^"']+)["']/i);
-                const candidate = match ? match[1] : url;
-                if (/^https?:\/\//i.test(candidate) || /^[a-zA-Z0-9_./-]+\.(pdf|webp|png|jpe?g|svg|html?)$/i.test(candidate)) {
-                    return candidate;
+                if (match) url = match[1].trim();
+
+                const gImg = url.match(/[?&]imgurl=([^&]+)/i);
+                if (gImg) {
+                    try { url = decodeURIComponent(gImg[1]); } catch (e) {}
+                }
+
+                const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+                                   url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i) ||
+                                   url.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+                if (driveMatch) {
+                    return 'https://lh3.googleusercontent.com/d/' + driveMatch[1] + '=w400';
+                }
+
+                if (!/^https?:\/\//i.test(url) && /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/.+/.test(url)) {
+                    url = 'https://' + url;
+                }
+                if (/^https?:\/\//i.test(url) || /^[a-zA-Z0-9_./-]+\.(pdf|webp|png|jpe?g|svg|html?)$/i.test(url)) {
+                    return url;
                 }
                 return null;
             }
@@ -1998,11 +2012,11 @@
                     main.appendChild(metaLine);
                     main.appendChild(h2);
                     main.appendChild(titleP);
-                    main.appendChild(acc);
 
                     head.appendChild(logoSlot);
                     head.appendChild(main);
                     card.appendChild(head);
+                    card.appendChild(acc);
 
                     card.addEventListener('click', function () {
                         const alreadyActive = card.classList.contains('active-card');
@@ -2129,7 +2143,8 @@
                 }
                 initMap();
 
-                fetch(CSV_URL)
+                const bustUrl = CSV_URL + (CSV_URL.indexOf('?') !== -1 ? '&' : '?') + '_cb=' + Math.floor(Date.now() / 60000);
+                fetch(bustUrl, { cache: 'no-store' })
                     .then(function (res) {
                         if (!res.ok) throw new Error('Erreur réseau CSV');
                         return res.text();
