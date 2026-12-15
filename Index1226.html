@@ -1468,6 +1468,154 @@
             text-transform: uppercase;
             padding: 0.42rem 1.05rem;
         }
+
+        /* ==========================================================================
+           8. ÉDITION « FLAT SUISSE & LIGNE CLAIRE » (Papier crème & SVG sérigraphiés)
+           ========================================================================== */
+        :root {
+            --dix-cream: #fbfaf6;
+            --dix-cream-border: #e5e0d5;
+            --dix-ochre: #c86428;
+            --dix-amber: #f59e0b;
+        }
+
+        body,
+        .section-approach,
+        .section-contact {
+            background-color: var(--dix-cream);
+        }
+
+        .fold-divider {
+            border-top-color: var(--dix-cream-border);
+        }
+
+        .section-refs,
+        .section-contact {
+            border-top-color: var(--dix-cream-border);
+        }
+
+        .hero {
+            background-color: var(--dix-dark);
+            background-image: none;
+            overflow: hidden;
+        }
+
+        .hero-watermark {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.13;
+        }
+
+        .container-hero {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-kpi-val {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hero-kpis {
+            background-color: var(--dix-dark-deep);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Vignette sans texte posée juste au-dessus du bouton de chaque bloc */
+        .fold-aside {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .fold-vignette {
+            display: block;
+            width: 11.25rem;
+            height: auto;
+        }
+
+        @media (max-width: 560px) {
+            .fold-aside {
+                width: 100%;
+                align-items: center;
+            }
+        }
+
+        /* Pictogrammes en ligne claire géométrique sur les cartes */
+        .step-card .card-top {
+            min-height: 5.15rem;
+        }
+
+        .card-icon {
+            width: 2.35rem;
+            height: 2.35rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .chain-card .card-top {
+            min-height: 5rem;
+        }
+
+        .chain-card .card-icon {
+            width: 2.2rem;
+            height: 2.2rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .step-card,
+        .venture-card {
+            background-color: var(--white);
+            border-color: var(--dix-cream-border);
+            box-shadow: none !important;
+        }
+
+        .step-card:hover,
+        .venture-card:hover {
+            border-color: var(--dix-dark);
+        }
+
+        .venture-illus {
+            position: relative;
+            margin: -1.5rem -1.5rem 1.15rem;
+            background-color: #eef4f2;
+            border-bottom: 1px solid var(--dix-cream-border);
+            line-height: 0;
+        }
+
+        .venture-illus svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Cartouche HTML auto-dimensionné : aucun débordement de texte possible */
+        .venture-cartouche {
+            position: absolute;
+            top: 0.65rem;
+            left: 0.75rem;
+            background-color: var(--white);
+            border: 1.8px solid var(--dix-dark);
+            color: var(--dix-dark);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            padding: 0.18rem 0.55rem;
+            white-space: nowrap;
+        }
+
+        .contact-stamp {
+            display: block;
+            width: 13.5rem;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 0.85rem;
+        }
     </style>
 </head>
 <body>
@@ -1496,8 +1644,62 @@
         </div>
     </nav>
 
-    <!-- HERO SUR FOND VERT TRAMÉ -->
+    <!-- HERO EN APLAT MAT #405F59 AVEC TRAME VECTORIELLE RÉGULIÈRE NON ROGNÉE -->
     <header class="hero">
+        <svg class="hero-watermark" width="100%" height="100%" aria-hidden="true">
+            <defs>
+                <pattern id="dixHeroTram" width="420" height="230" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                        <!-- Repères de grille suisse -->
+                        <path d="M14 18h10M19 13v10M214 122h10M219 117v10" stroke="#ffffff"/>
+                        <!-- 1. Serre maraîchère & sillons -->
+                        <polygon points="34,58 78,36 122,58 122,88 34,88" stroke="#ffffff"/>
+                        <line x1="34" y1="58" x2="122" y2="58" stroke="#ffffff"/>
+                        <line x1="63" y1="44" x2="63" y2="88" stroke="#ffffff"/>
+                        <line x1="93" y1="44" x2="93" y2="88" stroke="#ffffff"/>
+                        <rect x="70" y="66" width="16" height="22" stroke="#88c470"/>
+                        <line x1="26" y1="98" x2="134" y2="98" stroke="#88c470"/>
+                        <line x1="46" y1="98" x2="34" y2="112" stroke="#88c470"/>
+                        <line x1="78" y1="98" x2="78" y2="112" stroke="#88c470"/>
+                        <line x1="110" y1="98" x2="122" y2="112" stroke="#88c470"/>
+
+                        <!-- 2. Halle paysanne à auvent (haut droite) -->
+                        <polygon points="258,50 318,28 378,50" stroke="#ffffff"/>
+                        <rect x="262" y="50" width="112" height="10" stroke="#f59e0b"/>
+                        <line x1="290" y1="50" x2="290" y2="60" stroke="#f59e0b"/>
+                        <line x1="318" y1="50" x2="318" y2="60" stroke="#f59e0b"/>
+                        <line x1="346" y1="50" x2="346" y2="60" stroke="#f59e0b"/>
+                        <rect x="268" y="60" width="100" height="36" stroke="#ffffff"/>
+                        <rect x="280" y="74" width="34" height="22" stroke="#88c470"/>
+                        <rect x="328" y="70" width="26" height="26" stroke="#ffffff"/>
+
+                        <!-- 3. Silo meunerie, atelier & épi de blé (bas gauche) -->
+                        <rect x="40" y="148" width="30" height="62" stroke="#ffffff"/>
+                        <polygon points="40,148 55,134 70,148" stroke="#ffffff"/>
+                        <line x1="40" y1="172" x2="70" y2="172" stroke="#ffffff"/>
+                        <rect x="70" y="168" width="54" height="42" stroke="#ffffff"/>
+                        <polygon points="70,168 97,152 124,168" stroke="#ffffff"/>
+                        <rect x="90" y="188" width="16" height="22" stroke="#88c470"/>
+                        <line x1="146" y1="146" x2="146" y2="210" stroke="#f59e0b"/>
+                        <polyline points="138,158 146,166 154,158" stroke="#f59e0b"/>
+                        <polyline points="138,174 146,182 154,174" stroke="#f59e0b"/>
+                        <polyline points="138,190 146,198 154,190" stroke="#f59e0b"/>
+
+                        <!-- 4. Tournée locale & bocal conserverie (bas droite) -->
+                        <line x1="246" y1="204" x2="344" y2="204" stroke="#88c470" stroke-dasharray="5 5"/>
+                        <rect x="256" y="166" width="50" height="28" stroke="#ffffff"/>
+                        <polygon points="306,174 324,174 332,183 332,194 306,194" stroke="#ffffff"/>
+                        <rect x="266" y="190" width="10" height="10" stroke="#f59e0b"/>
+                        <rect x="312" y="190" width="10" height="10" stroke="#f59e0b"/>
+                        <rect x="358" y="154" width="26" height="7" stroke="#f59e0b"/>
+                        <rect x="354" y="161" width="34" height="49" stroke="#ffffff"/>
+                        <rect x="361" y="176" width="20" height="18" stroke="#f59e0b"/>
+                    </g>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dixHeroTram)"/>
+        </svg>
+
         <div class="container-hero">
             <div class="hero-center">
                 <span class="font-oswald hero-pill">Coopérative d'Activité et d'Emploi &bull; SCOP</span>
@@ -1555,20 +1757,56 @@
                                     Nous structurons les écosystèmes alimentaires à chaque stade de maturité du projet, pour consolider l'autonomie des acteur&middot;rice&middot;s locaux&middot;ales. Nous intervenons au niveau précis de votre besoin.
                                 </p>
                             </div>
-                            <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-methodo" data-track-fold="Nos champs d'intervention (4 étapes)">
-                                <span>Nos champs d'intervention</span>
-                                <span class="fold-icon" aria-hidden="true">+</span>
-                            </button>
+                            <div class="fold-aside">
+                                <!-- Vignette sans texte : Orbite & boussole d'ingénierie à 360° autour du projet -->
+                                <svg class="fold-vignette" viewBox="0 0 180 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <!-- Disque orbital sauge & repères cardinaux de visée -->
+                                    <ellipse cx="90" cy="32" rx="64" ry="21" fill="#eef4f2"/>
+                                    <g stroke="#405F59" stroke-width="1.6" stroke-linecap="square">
+                                        <line x1="90" y1="2" x2="90" y2="10"/>
+                                        <line x1="90" y1="54" x2="90" y2="62"/>
+                                        <line x1="8" y1="32" x2="18" y2="32"/>
+                                        <line x1="162" y1="32" x2="172" y2="32"/>
+                                        <line x1="36" y1="32" x2="72" y2="32" stroke-dasharray="3 3"/>
+                                        <line x1="108" y1="32" x2="144" y2="32" stroke-dasharray="3 3"/>
+                                    </g>
+                                    <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                        <!-- Trajectoire circulaire complète à 360° -->
+                                        <ellipse cx="90" cy="32" rx="64" ry="21" fill="none"/>
+                                        <!-- Flèches directionnelles de rotation continue 360° -->
+                                        <polygon points="138,15 147,21 137,23" fill="#405F59"/>
+                                        <polygon points="42,49 33,43 43,41" fill="#405F59"/>
+                                        <!-- Cœur du projet territorial au centre du 360° -->
+                                        <polygon points="75,29 90,19 105,29 105,40 75,40" fill="#ffffff"/>
+                                        <rect x="86" y="30" width="8" height="10" fill="#549e39"/>
+                                        <!-- Les 4 jalons cardinaux sur l'orbite -->
+                                        <rect x="21" y="27" width="10" height="10" fill="#549e39"/>
+                                        <rect x="85" y="6" width="10" height="10" fill="#f59e0b"/>
+                                        <rect x="149" y="27" width="10" height="10" fill="#ffffff"/>
+                                        <rect x="85" y="48" width="10" height="10" fill="#c86428"/>
+                                    </g>
+                                </svg>
+                                <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-methodo" data-track-fold="Nos champs d'intervention (4 étapes)">
+                                    <span>Nos champs d'intervention</span>
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="dix-fold-body hidden" id="panel-methodo">
                             <div class="timeline-wrap">
                                 <div class="steps-grid-4">
-                                    <!-- Étape 1 -->
+                                    <!-- Étape 1 : Diagnostic & Idéation (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="4" y="5" width="24" height="24" fill="#ffffff"/>
+                                                    <rect x="8" y="9" width="8" height="8" fill="#549e39"/>
+                                                    <rect x="16" y="17" width="8" height="8" fill="#eef4f2"/>
+                                                    <rect x="20" y="19" width="10" height="10" fill="#f59e0b"/>
+                                                    <line x1="30" y1="29" x2="33" y2="32"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">1. Diagnostic &amp; Idéation</h3>
                                         </div>
@@ -1581,11 +1819,17 @@
                                         </div>
                                     </div>
 
-                                    <!-- Étape 2 -->
+                                    <!-- Étape 2 : Conception & Gouvernance (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="14" y="4" width="8" height="6" fill="#549e39"/>
+                                                    <rect x="4" y="26" width="8" height="6" fill="#f59e0b"/>
+                                                    <rect x="24" y="26" width="8" height="6" fill="#c86428"/>
+                                                    <rect x="7" y="13" width="22" height="10" fill="#eef4f2"/>
+                                                    <line x1="11" y1="18" x2="25" y2="18"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">2. Conception &amp; Gouvernance</h3>
                                         </div>
@@ -1598,11 +1842,17 @@
                                         </div>
                                     </div>
 
-                                    <!-- Étape 3 -->
+                                    <!-- Étape 3 : Modélisation (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="5" y="20" width="7" height="11" fill="#eef4f2"/>
+                                                    <rect x="15" y="14" width="7" height="17" fill="#549e39"/>
+                                                    <rect x="25" y="7" width="7" height="24" fill="#f59e0b"/>
+                                                    <line x1="3" y1="31" x2="34" y2="31"/>
+                                                    <polyline points="6,14 16,9 26,5" fill="none" stroke="#c86428"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">3. Modélisation</h3>
                                         </div>
@@ -1615,11 +1865,17 @@
                                         </div>
                                     </div>
 
-                                    <!-- Étape 4 -->
+                                    <!-- Étape 4 : Mise en œuvre & Suivi (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="5" y="5" width="22" height="26" fill="#ffffff"/>
+                                                    <rect x="9" y="10" width="5" height="5" fill="#549e39"/>
+                                                    <line x1="17" y1="12.5" x2="23" y2="12.5"/>
+                                                    <rect x="9" y="19" width="5" height="5" fill="#f59e0b"/>
+                                                    <polygon points="21,18 32,24 21,30" fill="#c86428"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">4. Mise en œuvre &amp; Suivi</h3>
                                         </div>
@@ -1648,20 +1904,56 @@
                                     Parce qu'une transition alimentaire juste et durable ne peut se penser en silos, nos compétences transversales couvrent chaque maillon, de la production agricole à la consommation et à la valorisation.
                                 </p>
                             </div>
-                            <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-chaine" data-track-fold="Les maillons accompagnés (7 maillons)">
-                                <span>Les maillons accompagnés</span>
-                                <span class="fold-icon" aria-hidden="true">+</span>
-                            </button>
+                            <div class="fold-aside">
+                                <!-- Vignette sans texte : Maillons imbriqués en chaîne de valeur & boucle systémique -->
+                                <svg class="fold-vignette" viewBox="0 0 180 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <!-- Boucle systémique de retour en pointillés -->
+                                    <polyline points="156,36 156,52 25,52 25,40" fill="none" stroke="#405F59" stroke-width="1.8" stroke-linecap="square" stroke-dasharray="4 3"/>
+                                    <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                        <!-- 4 maillons principaux de face -->
+                                        <rect x="8" y="14" width="34" height="22" fill="#549e39"/>
+                                        <rect x="14" y="20" width="22" height="10" fill="#fbfaf6"/>
+
+                                        <rect x="52" y="14" width="34" height="22" fill="#f59e0b"/>
+                                        <rect x="58" y="20" width="22" height="10" fill="#fbfaf6"/>
+
+                                        <rect x="96" y="14" width="34" height="22" fill="#ffffff"/>
+                                        <rect x="102" y="20" width="22" height="10" fill="#fbfaf6"/>
+
+                                        <rect x="140" y="14" width="32" height="22" fill="#eef4f2"/>
+                                        <rect x="146" y="20" width="20" height="10" fill="#fbfaf6"/>
+
+                                        <!-- 3 maillons transversaux imbriqués reliant physiquement la chaîne -->
+                                        <rect x="30" y="22" width="34" height="6" fill="#ffffff"/>
+                                        <rect x="74" y="22" width="34" height="6" fill="#549e39"/>
+                                        <rect x="118" y="22" width="34" height="6" fill="#c86428"/>
+
+                                        <!-- Repère de bouclage circulaire & flèche retour vers l'amont -->
+                                        <rect x="86" y="48" width="8" height="8" fill="#c86428"/>
+                                        <polygon points="20,42 25,36 30,42" fill="#549e39"/>
+                                    </g>
+                                </svg>
+                                <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-chaine" data-track-fold="Les maillons accompagnés (7 maillons)">
+                                    <span>Les maillons accompagnés</span>
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="dix-fold-body hidden" id="panel-chaine">
                             <div class="timeline-wrap">
                                 <div class="chain-grid-7">
-                                    <!-- Maillon 1 : Foncier & Production -->
+                                    <!-- Maillon 1 : Foncier & Production (Aplats blancs francs sur fond foncé, zéro noir) -->
                                     <a href="expertises.html#production" class="chain-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <polygon points="6,17 18,7 30,17 30,24 6,24" fill="#ffffff" stroke="#ffffff"/>
+                                                    <rect x="15" y="14" width="6" height="10" fill="#f59e0b" stroke="#405F59"/>
+                                                    <rect x="4" y="24" width="28" height="7" fill="#88c470" stroke="#ffffff"/>
+                                                    <line x1="13" y1="24" x2="10" y2="31" stroke="#ffffff"/>
+                                                    <line x1="23" y1="24" x2="26" y2="31" stroke="#ffffff"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">Foncier &amp;<br>Production Agricole</h3>
                                         </div>
@@ -1677,8 +1969,13 @@
                                     <!-- Maillon 2 : Outils de Transformation -->
                                     <a href="expertises.html#transformation" class="chain-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <polygon points="5,30 5,13 15,19 15,13 25,19 25,30" fill="#ffffff" stroke="#ffffff"/>
+                                                    <rect x="25" y="9" width="6" height="21" fill="#88c470" stroke="#ffffff"/>
+                                                    <line x1="25" y1="18" x2="25" y2="30" stroke="#405F59"/>
+                                                    <rect x="10" y="21" width="9" height="9" fill="#f59e0b" stroke="#405F59"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">Outils de<br>Transformation</h3>
                                         </div>
@@ -1694,8 +1991,16 @@
                                     <!-- Maillon 3 : Logistique Territoriale -->
                                     <a href="expertises.html#logistique" class="chain-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="4" y="11" width="18" height="14" fill="#ffffff" stroke="#ffffff"/>
+                                                    <rect x="7" y="14" width="8" height="8" fill="#88c470" stroke="#405F59"/>
+                                                    <polygon points="22,15 29,15 32,19 32,25 22,25" fill="#ffffff" stroke="#ffffff"/>
+                                                    <line x1="22" y1="14" x2="22" y2="25" stroke="#405F59"/>
+                                                    <polygon points="24,17 28,17 30,20 24,20" fill="#405F59"/>
+                                                    <rect x="8" y="24" width="5" height="5" fill="#f59e0b" stroke="#ffffff"/>
+                                                    <rect x="24" y="24" width="5" height="5" fill="#f59e0b" stroke="#ffffff"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">Logistique<br>Territoriale</h3>
                                         </div>
@@ -1711,8 +2016,14 @@
                                     <!-- Maillon 4 : Distribution de Proximité -->
                                     <a href="expertises.html#distribution" class="chain-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="6" y="14" width="24" height="16" fill="#ffffff" stroke="#ffffff"/>
+                                                    <rect x="4" y="8" width="14" height="6" fill="#88c470" stroke="#ffffff"/>
+                                                    <rect x="18" y="8" width="14" height="6" fill="#f59e0b" stroke="#ffffff"/>
+                                                    <rect x="9" y="18" width="10" height="7" fill="#88c470" stroke="#405F59"/>
+                                                    <rect x="21" y="18" width="6" height="12" fill="#f59e0b" stroke="#405F59"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">Distribution<br>de Proximité</h3>
                                         </div>
@@ -1728,8 +2039,13 @@
                                     <!-- Maillon 5 : Restauration Hors Domicile -->
                                     <a href="expertises.html#restauration" class="chain-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 19h18M5 16a7 7 0 0114 0H5zm7-7V6.5m-1.5 0h3"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="15" y="7" width="6" height="4" fill="#f59e0b" stroke="#ffffff"/>
+                                                    <polygon points="7,24 10,11 26,11 29,24" fill="#ffffff" stroke="#ffffff"/>
+                                                    <rect x="12" y="16" width="12" height="5" fill="#88c470" stroke="#405F59"/>
+                                                    <rect x="4" y="24" width="28" height="4" fill="#f59e0b" stroke="#ffffff"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">Restauration<br>Hors Domicile</h3>
                                         </div>
@@ -1745,8 +2061,14 @@
                                     <!-- Maillon 6 : Aide Alimentaire & Solidarités -->
                                     <a href="expertises.html#aide-alimentaire" class="chain-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <polygon points="5,14 18,6 31,14" fill="#f59e0b" stroke="#ffffff"/>
+                                                    <rect x="10" y="15" width="7" height="5" fill="#88c470" stroke="#ffffff"/>
+                                                    <rect x="19" y="15" width="7" height="5" fill="#c86428" stroke="#ffffff"/>
+                                                    <rect x="8" y="20" width="20" height="10" fill="#ffffff" stroke="#ffffff"/>
+                                                    <line x1="11" y1="25" x2="25" y2="25" stroke="#405F59"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">Aide Alimentaire<br>&amp; Solidarités</h3>
                                         </div>
@@ -1762,8 +2084,15 @@
                                     <!-- Maillon 7 : Valorisation & Biodéchets -->
                                     <a href="expertises.html#valorisation" class="chain-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <polyline points="7,17 7,8 25,8" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+                                                    <polygon points="23,5 29,8 23,11" fill="#f59e0b" stroke="#ffffff"/>
+                                                    <polyline points="29,19 29,28 11,28" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+                                                    <polygon points="13,25 7,28 13,31" fill="#f59e0b" stroke="#ffffff"/>
+                                                    <rect x="13" y="13" width="10" height="10" fill="#ffffff" stroke="#ffffff"/>
+                                                    <rect x="15.5" y="15.5" width="5" height="5" fill="#88c470" stroke="#405F59"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">Valorisation<br>&amp; Biodéchets</h3>
                                         </div>
@@ -1805,10 +2134,31 @@
                                     Parce qu'une ingénierie réaliste s'ancre dans l'épreuve du réel, DIX initie, finance et exploite également ses propres projets agricoles, artisanaux et commerciaux.
                                 </p>
                             </div>
-                            <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-projets" data-track-fold="Les projets menés (3 projets)">
-                                <span>Les projets menés</span>
-                                <span class="fold-icon" aria-hidden="true">+</span>
-                            </button>
+                            <div class="fold-aside">
+                                <!-- Vignette sans texte : Serre maraîchère + Boutique collective + Silo/Fournil -->
+                                <svg class="fold-vignette" viewBox="0 0 180 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                        <line x1="6" y1="54" x2="174" y2="54"/>
+                                        <!-- Serre & culture -->
+                                        <polygon points="12,32 34,18 56,32 56,54 12,54" fill="#ffffff"/>
+                                        <rect x="18" y="42" width="32" height="12" fill="#549e39"/>
+                                        <!-- Boutique paysanne -->
+                                        <rect x="68" y="24" width="46" height="30" fill="#ffffff"/>
+                                        <rect x="66" y="24" width="25" height="8" fill="#549e39"/>
+                                        <rect x="91" y="24" width="25" height="8" fill="#f59e0b"/>
+                                        <rect x="75" y="38" width="18" height="10" fill="#eef4f2"/>
+                                        <!-- Silo & fournil -->
+                                        <rect x="126" y="20" width="18" height="34" fill="#eef4f2"/>
+                                        <polygon points="126,20 135,11 144,20" fill="#f59e0b"/>
+                                        <rect x="144" y="30" width="24" height="24" fill="#ffffff"/>
+                                        <rect x="151" y="40" width="10" height="14" fill="#c86428"/>
+                                    </g>
+                                </svg>
+                                <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-projets" data-track-fold="Les projets menés (3 projets)">
+                                    <span>Les projets menés</span>
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="dix-fold-body hidden" id="panel-projets">
@@ -1816,6 +2166,29 @@
                                 <!-- Projet 1 : Tomato & Co -->
                                 <article class="venture-card">
                                     <div>
+                                        <div class="venture-illus">
+                                            <span class="font-oswald venture-cartouche">Maraîchage 4 ha</span>
+                                            <svg viewBox="0 0 340 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <rect width="340" height="88" fill="#eef4f2"/>
+                                                <rect y="88" width="340" height="28" fill="#fbfaf6"/>
+                                                <!-- Rangs plein champ & cagette récolte dégagés sous le cartouche -->
+                                                <rect x="20" y="68" width="108" height="20" fill="#549e39" stroke="#405F59" stroke-width="2" stroke-linecap="square"/>
+                                                <line x1="56" y1="68" x2="56" y2="88" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="92" y1="68" x2="92" y2="88" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="32" y="54" width="14" height="14" fill="#c86428" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="68" y="54" width="14" height="14" fill="#c86428" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="108" y="52" width="34" height="36" fill="#f59e0b" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="108" y1="64" x2="142" y2="64" stroke="#405F59" stroke-width="2"/>
+                                                <!-- Serre maraîchère géométrique décalée à droite -->
+                                                <polygon points="174,48 248,18 322,48 322,88 174,88" fill="#ffffff" stroke="#405F59" stroke-width="2" stroke-linejoin="miter"/>
+                                                <line x1="174" y1="48" x2="322" y2="48" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="211" y1="33" x2="211" y2="88" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="248" y1="18" x2="248" y2="88" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="285" y1="33" x2="285" y2="88" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="184" y="72" width="128" height="16" fill="#88c470" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="0" y1="88" x2="340" y2="88" stroke="#405F59" stroke-width="2"/>
+                                            </svg>
+                                        </div>
                                         <div class="venture-top-meta">
                                             <span class="font-oswald venture-step">1. Production agricole</span>
                                             <span class="font-oswald venture-status">Réalisé</span>
@@ -1833,6 +2206,28 @@
                                 <!-- Projet 2 : Magasin de producteurs autonome -->
                                 <article class="venture-card">
                                     <div>
+                                        <div class="venture-illus">
+                                            <span class="font-oswald venture-cartouche">30 fermes locales</span>
+                                            <svg viewBox="0 0 340 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <rect width="340" height="88" fill="#eef4f2"/>
+                                                <rect y="88" width="340" height="28" fill="#fbfaf6"/>
+                                                <!-- Étal extérieur de cagettes paysannes sous le cartouche -->
+                                                <rect x="22" y="68" width="104" height="20" fill="#ffffff" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="28" y="53" width="28" height="15" fill="#549e39" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="60" y="53" width="28" height="15" fill="#f59e0b" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="92" y="53" width="28" height="15" fill="#c86428" stroke="#405F59" stroke-width="2"/>
+                                                <!-- Façade de boutique collective décalée à droite pour ne jamais toucher le cartouche -->
+                                                <rect x="176" y="24" width="146" height="64" fill="#ffffff" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="171" y="36" width="31" height="13" fill="#549e39" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="202" y="36" width="31" height="13" fill="#ffffff" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="233" y="36" width="31" height="13" fill="#549e39" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="264" y="36" width="31" height="13" fill="#ffffff" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="295" y="36" width="31" height="13" fill="#549e39" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="190" y="57" width="68" height="21" fill="#eef4f2" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="274" y="55" width="32" height="33" fill="#f59e0b" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="0" y1="88" x2="340" y2="88" stroke="#405F59" stroke-width="2"/>
+                                            </svg>
+                                        </div>
                                         <div class="venture-top-meta">
                                             <span class="font-oswald venture-step">2. Distribution locale</span>
                                             <span class="font-oswald venture-status">Opéré</span>
@@ -1850,6 +2245,29 @@
                                 <!-- Projet 3 : Meunerie - Boulangerie - Boutique fermière (77) -->
                                 <article class="venture-card">
                                     <div>
+                                        <div class="venture-illus">
+                                            <span class="font-oswald venture-cartouche">Blé &bull; Farine &bull; Pain</span>
+                                            <svg viewBox="0 0 340 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <rect width="340" height="88" fill="#eef4f2"/>
+                                                <rect y="88" width="340" height="28" fill="#fbfaf6"/>
+                                                <!-- Parcelle de blé bio & sac de farine dégagés sous le cartouche -->
+                                                <rect x="20" y="64" width="80" height="24" fill="#f59e0b" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="47" y1="53" x2="47" y2="88" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="73" y1="53" x2="73" y2="88" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="110" y="55" width="30" height="33" fill="#ffffff" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="110" y1="65" x2="140" y2="65" stroke="#549e39" stroke-width="3"/>
+                                                <!-- Silo meunerie & fournil à la ferme décalés à droite -->
+                                                <rect x="174" y="30" width="42" height="58" fill="#ffffff" stroke="#405F59" stroke-width="2"/>
+                                                <polygon points="174,30 195,16 216,30" fill="#549e39" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="174" y1="49" x2="216" y2="49" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="216" y="42" width="106" height="46" fill="#ffffff" stroke="#405F59" stroke-width="2"/>
+                                                <polygon points="216,42 269,22 322,42" fill="#fbfaf6" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="232" y="58" width="38" height="30" fill="#c86428" stroke="#405F59" stroke-width="2"/>
+                                                <rect x="240" y="68" width="22" height="12" fill="#f59e0b" stroke="#405F59" stroke-width="1.8"/>
+                                                <rect x="284" y="58" width="24" height="30" fill="#549e39" stroke="#405F59" stroke-width="2"/>
+                                                <line x1="0" y1="88" x2="340" y2="88" stroke="#405F59" stroke-width="2"/>
+                                            </svg>
+                                        </div>
                                         <div class="venture-top-meta">
                                             <span class="font-oswald venture-step">3. Transformation &amp; Filière</span>
                                             <span class="font-oswald venture-status active">En déploiement</span>
@@ -1889,20 +2307,49 @@
                                     Nourris par nos études et nos exploitations de terrain, nous concevons des simulateurs, des portails logistiques et des modèles économiques ouverts : une base duplicable, affinée sur mesure pour chaque territoire, collectif, ferme ou atelier artisanal afin de garantir leur autonomie.
                                 </p>
                             </div>
-                            <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-outils" data-track-fold="Les typologies d'outils (4 typologies)">
-                                <span>Les typologies d'outils</span>
-                                <span class="fold-icon" aria-hidden="true">+</span>
-                            </button>
+                            <div class="fold-aside">
+                                <!-- Vignette sans texte : Équerre d'architecte + Panneau simulateur à curseurs + Bocal calibré -->
+                                <svg class="fold-vignette" viewBox="0 0 180 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                        <line x1="6" y1="54" x2="174" y2="54"/>
+                                        <!-- Équerre géométrique -->
+                                        <polygon points="14,54 14,16 50,54" fill="#f59e0b"/>
+                                        <polygon points="22,46 22,32 35,46" fill="#fbfaf6"/>
+                                        <!-- Panneau simulateur à curseurs -->
+                                        <rect x="58" y="14" width="68" height="40" fill="#ffffff"/>
+                                        <rect x="58" y="14" width="68" height="9" fill="#eef4f2"/>
+                                        <line x1="68" y1="32" x2="116" y2="32"/>
+                                        <rect x="84" y="28" width="8" height="8" fill="#549e39"/>
+                                        <line x1="68" y1="44" x2="116" y2="44"/>
+                                        <rect x="98" y="40" width="8" height="8" fill="#c86428"/>
+                                        <!-- Bocal / module métier -->
+                                        <rect x="140" y="18" width="20" height="6" fill="#549e39"/>
+                                        <rect x="136" y="24" width="28" height="30" fill="#ffffff"/>
+                                        <rect x="142" y="34" width="16" height="12" fill="#eef4f2"/>
+                                    </g>
+                                </svg>
+                                <button type="button" class="font-oswald fold-btn" aria-expanded="false" aria-controls="panel-outils" data-track-fold="Les typologies d'outils (4 typologies)">
+                                    <span>Les typologies d'outils</span>
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="dix-fold-body hidden" id="panel-outils">
                             <div class="timeline-wrap">
                                 <div class="steps-grid-4">
-                                    <!-- Typologie 1 : Outil d'aide à la décision -->
+                                    <!-- Typologie 1 : Outil d'aide à la décision (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="5" y="4" width="26" height="28" fill="#ffffff"/>
+                                                    <rect x="9" y="8" width="18" height="6" fill="#eef4f2"/>
+                                                    <rect x="9" y="18" width="5" height="5" fill="#549e39"/>
+                                                    <rect x="16" y="18" width="5" height="5" fill="#eef4f2"/>
+                                                    <rect x="23" y="18" width="4" height="10" fill="#f59e0b"/>
+                                                    <rect x="9" y="25" width="12" height="3" fill="#c86428"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">1. Outils d'aide à la décision</h3>
                                         </div>
@@ -1915,11 +2362,19 @@
                                         </div>
                                     </div>
 
-                                    <!-- Typologie 2 : Outil de gestion -->
+                                    <!-- Typologie 2 : Outil de gestion (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="4" y="6" width="28" height="24" fill="#ffffff"/>
+                                                    <line x1="9" y1="12" x2="27" y2="12"/>
+                                                    <rect x="13" y="9" width="5" height="6" fill="#549e39"/>
+                                                    <line x1="9" y1="19" x2="27" y2="19"/>
+                                                    <rect x="20" y="16" width="5" height="6" fill="#f59e0b"/>
+                                                    <line x1="9" y1="25" x2="27" y2="25"/>
+                                                    <rect x="10" y="22" width="5" height="6" fill="#c86428"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">2. Outils de gestion</h3>
                                         </div>
@@ -1932,11 +2387,16 @@
                                         </div>
                                     </div>
 
-                                    <!-- Typologie 3 : Application projet -->
+                                    <!-- Typologie 3 : Application projet (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <rect x="4" y="5" width="28" height="7" fill="#549e39"/>
+                                                    <rect x="4" y="15" width="16" height="16" fill="#eef4f2"/>
+                                                    <rect x="23" y="15" width="9" height="7" fill="#f59e0b"/>
+                                                    <rect x="23" y="25" width="9" height="6" fill="#ffffff"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">3. Applications projet</h3>
                                         </div>
@@ -1949,11 +2409,18 @@
                                         </div>
                                     </div>
 
-                                    <!-- Typologie 4 : Modèle économique -->
+                                    <!-- Typologie 4 : Modèle économique (Ligne claire) -->
                                     <div class="step-card">
                                         <div class="card-top">
-                                            <svg class="card-icon" fill="none" stroke="#405F59" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                            <svg class="card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                                                    <line x1="6" y1="31" x2="30" y2="31"/>
+                                                    <line x1="18" y1="9" x2="18" y2="31"/>
+                                                    <line x1="7" y1="14" x2="29" y2="14"/>
+                                                    <rect x="5" y="18" width="8" height="6" fill="#549e39"/>
+                                                    <rect x="23" y="18" width="8" height="6" fill="#f59e0b"/>
+                                                    <rect x="15" y="6" width="6" height="5" fill="#c86428"/>
+                                                </g>
                                             </svg>
                                             <h3 class="font-oswald">4. Modèles économiques</h3>
                                         </div>
@@ -2017,6 +2484,23 @@
         <!-- SECTION CONTACT -->
         <section id="contact" class="section-contact">
             <div class="contact-inner reveal">
+                <!-- Vignette sans texte : Plan territorial déplié & bulles de dialogue coopératif -->
+                <svg class="contact-stamp" viewBox="0 0 220 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                        <!-- Carte territoriale pliée en 3 pans -->
+                        <polygon points="28,16 58,10 58,46 28,50" fill="#eef4f2"/>
+                        <polygon points="58,10 88,16 88,50 58,46" fill="#ffffff"/>
+                        <polygon points="88,16 116,10 116,46 88,50" fill="#eef4f2"/>
+                        <rect x="40" y="24" width="12" height="10" fill="#549e39"/>
+                        <polyline points="52,29 74,29 98,23" fill="none" stroke="#c86428"/>
+                        <rect x="96" y="19" width="8" height="8" fill="#f59e0b"/>
+                        <!-- Deux phylactères géométriques de rencontre & dialogue -->
+                        <polygon points="128,10 176,10 176,32 146,32 136,40 136,32 128,32" fill="#ffffff"/>
+                        <line x1="138" y1="18" x2="166" y2="18"/>
+                        <line x1="138" y1="24" x2="156" y2="24"/>
+                        <polygon points="154,26 194,26 194,44 184,44 184,50 176,44 154,44" fill="#549e39"/>
+                    </g>
+                </svg>
                 <h2 class="font-oswald">Un projet ? Une intuition ? Un territoire ?</h2>
                 <div class="contact-bar" aria-hidden="true"></div>
                 <p>
@@ -2025,14 +2509,16 @@
 
                 <div class="contact-buttons">
                     <a href="mailto:contact@dix.coop" class="font-oswald btn-dark">
-                        <svg width="20" height="20" fill="none" stroke="#88c470" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#88c470" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14"/>
+                            <polyline points="3,6 12,13 21,6"/>
                         </svg>
                         contact@dix.coop
                     </a>
                     <a href="tel:+33783000956" class="font-oswald btn-outline">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                            <rect x="6" y="3" width="12" height="18"/>
+                            <line x1="10" y1="17" x2="14" y2="17"/>
                         </svg>
                         07 83 00 09 56
                     </a>
@@ -2316,10 +2802,26 @@
 
             function cleanUrl(text) {
                 if (!text) return null;
-                const url = text.trim();
+                let url = String(text).trim();
                 const match = url.match(/["'](https?:\/\/[^"']+)["']/i);
-                const candidate = match ? match[1] : url;
-                return /^https?:\/\//i.test(candidate) ? candidate : null;
+                if (match) url = match[1].trim();
+
+                const gImg = url.match(/[?&]imgurl=([^&]+)/i);
+                if (gImg) {
+                    try { url = decodeURIComponent(gImg[1]); } catch (e) {}
+                }
+
+                const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+                                   url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i) ||
+                                   url.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+                if (driveMatch) {
+                    return 'https://lh3.googleusercontent.com/d/' + driveMatch[1] + '=w400';
+                }
+
+                if (!/^https?:\/\//i.test(url) && /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/.+/.test(url)) {
+                    url = 'https://' + url;
+                }
+                return /^https?:\/\//i.test(url) ? url : null;
             }
 
             const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSm_4bPCRFK_gGVkxP-ZeTHzLauhQtqNg_zG2chKNuY8-iyDAuHjc_CQbpBCU4LY9-GRi1579CsUkhr/pub?gid=917397259&single=true&output=csv";
@@ -2392,7 +2894,8 @@
                 mosaicObs.observe(refsSection);
             }
 
-            fetch(CSV_URL)
+            const bustUrl = CSV_URL + (CSV_URL.indexOf('?') !== -1 ? '&' : '?') + '_cb=' + Math.floor(Date.now() / 60000);
+            fetch(bustUrl, { cache: 'no-store' })
                 .then(function (res) {
                     if (!res.ok) throw new Error('Erreur CSV');
                     return res.text();
