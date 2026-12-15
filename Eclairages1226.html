@@ -1349,36 +1349,111 @@
             font-size: 0.72rem;
             color: var(--gray-500);
         }
+
+        /* ==========================================================================
+           9. ÉDITION « FLAT SUISSE & LIGNE CLAIRE » (Papier crème, Trame & Vignettes)
+           ========================================================================== */
+        :root {
+            --dix-cream: #fbfaf6;
+            --dix-cream-border: #e5e0d5;
+            --dix-ochre: #c86428;
+            --dix-amber: #f59e0b;
+            --dix-bg: #fbfaf6;
+            --gray-50: #fbfaf6;
+            --gray-100: #f4f2ec;
+            --gray-200: #e5e0d5;
+            --gray-300: #d4cec2;
+        }
+
+        .page-hero {
+            background-color: var(--dix-dark);
+            background-image: none;
+            padding: 3.15rem 0 3.35rem;
+            border-bottom: 1px solid var(--dix-dark-deep);
+        }
+
+        .hero-watermark {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.13;
+        }
+
+        .page-hero .container-narrow {
+            position: relative;
+            z-index: 1;
+        }
+
+        .article-card {
+            box-shadow: none !important;
+        }
+
+        .empty-stamp {
+            display: block;
+            width: 12.5rem;
+            height: auto;
+            margin-bottom: 0.85rem;
+        }
+
+        .format-box-head {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .format-box-head strong {
+            margin-bottom: 0 !important;
+        }
+
+        .sidebar-head-icon {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
     </style>
 </head>
 <body>
-
-    <!-- NAVIGATION PRINCIPALE MULTI-PAGES -->
-    <nav class="glass-nav" aria-label="Navigation principale">
-        <div class="container-nav nav-inner">
-            <a href="index.html" class="font-oswald brand-box" aria-label="DIX — Retour à l'accueil">DIX</a>
-
-            <button type="button" class="font-oswald menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">
-                Menu
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-
-            <div class="font-oswald nav-links" id="mainNav">
-                <a href="index.html" class="nav-link">Accueil</a>
-                <a href="expertises.html" class="nav-link">Expertises</a>
-                <a href="references.html" class="nav-link">Références</a>
-                <a href="outils.html" class="nav-link">Outils</a>
-                <a href="eclairages.html" class="nav-link active" aria-current="page">Éclairages</a>
-                <a href="collectif.html" class="nav-link">La Coopérative</a>
-                <a href="index.html#contact" class="nav-cta">Nous contacter</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- EN-TÊTE / HERO SUR FOND VERT TRAMÉ -->
+    <!-- EN-TÊTE / HERO EN APLAT MAT #405F59 AVEC FILIGRANE ÉDITORIAL & RECHERCHE AU TRAIT -->
     <header class="page-hero">
+        <svg class="hero-watermark" width="100%" height="100%" aria-hidden="true">
+            <defs>
+                <pattern id="dixEclairagesTram" width="420" height="220" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M16 18h10M21 13v10M216 112h10M221 107v10" stroke="#ffffff"/>
+                        <!-- 1. Carnet de terrain ouvert & signet (haut gauche) -->
+                        <polygon points="36,38 84,34 84,86 36,90" stroke="#ffffff"/>
+                        <polygon points="84,34 132,38 132,90 84,86" stroke="#ffffff"/>
+                        <rect x="96" y="36" width="10" height="20" stroke="#f59e0b"/>
+                        <line x1="46" y1="52" x2="74" y2="50" stroke="#88c470"/>
+                        <line x1="46" y1="64" x2="74" y2="62" stroke="#88c470"/>
+                        <!-- 2. Grille d'analyse chiffrée & loupe carrée (haut droite) -->
+                        <rect x="256" y="34" width="64" height="54" stroke="#ffffff"/>
+                        <rect x="266" y="62" width="10" height="18" stroke="#88c470"/>
+                        <rect x="283" y="52" width="10" height="28" stroke="#ffffff"/>
+                        <rect x="300" y="44" width="10" height="36" stroke="#f59e0b"/>
+                        <rect x="334" y="48" width="26" height="26" stroke="#f59e0b"/>
+                        <line x1="360" y1="74" x2="374" y2="88" stroke="#ffffff"/>
+                        <!-- 3. Tribune ouverte & phylactères (bas gauche) -->
+                        <polygon points="40,142 104,142 104,174 64,174 50,186 50,174 40,174" stroke="#ffffff"/>
+                        <line x1="52" y1="154" x2="92" y2="154" stroke="#88c470"/>
+                        <line x1="52" y1="163" x2="80" y2="163" stroke="#88c470"/>
+                        <polygon points="116,158 148,144 148,180 116,166" stroke="#f59e0b"/>
+                        <!-- 4. Serre agricole reliée aux repères méthodologiques (bas droite) -->
+                        <polygon points="254,158 286,138 318,158 318,188 254,188" stroke="#ffffff"/>
+                        <line x1="318" y1="172" x2="348" y2="172" stroke="#88c470" stroke-dasharray="4 4"/>
+                        <rect x="348" y="144" width="38" height="44" stroke="#ffffff"/>
+                        <line x1="356" y1="158" x2="378" y2="158" stroke="#f59e0b"/>
+                        <line x1="356" y1="170" x2="378" y2="170" stroke="#88c470"/>
+                    </g>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dixEclairagesTram)"/>
+        </svg>
+
         <div class="container-narrow">
             <span class="font-oswald hero-pill">Retours de terrain &bull; Recherche-action &bull; Tribunes</span>
             <h1 class="font-oswald">
@@ -1387,12 +1462,6 @@
             <p>
                 Carnets de mission, repères méthodologiques et tribunes ouvertes aux acteur&middot;rice&middot;s engagé&middot;e&middot;s pour documenter concrètement la relocalisation agricole et alimentaire.
             </p>
-        </div>
-
-        <div class="hero-wave" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <polygon points="0,120 1200,120 1200,75 0,120" fill="#f9fafb"></polygon>
-            </svg>
         </div>
     </header>
 
@@ -1409,9 +1478,9 @@
             <div class="toolbar-right">
                 <button type="button" id="activeTagBtn" class="active-tag-indicator hidden" title="Retirer le filtre par mot-clé"></button>
                 <div class="search-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"/>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="3" width="13" height="13" fill="#eef4f2" stroke="#405F59" stroke-width="2"/>
+                        <line x1="16" y1="16" x2="21" y2="21" stroke="#405F59" stroke-width="2.2" stroke-linecap="square"/>
                     </svg>
                     <input type="search" id="articleSearchInput" class="search-input" placeholder="Rechercher un sujet, un·e auteur·rice..." aria-label="Rechercher parmi les éclairages">
                 </div>
@@ -1445,7 +1514,19 @@
             <aside class="editorial-sidebar" aria-label="Contribuer et explorer par mot-clé">
 
                 <div class="sidebar-card is-dark">
-                    <span class="font-oswald sidebar-kicker">Média de territoire ouvert</span>
+                    <div class="sidebar-head-icon">
+                        <span class="font-oswald sidebar-kicker">Média de territoire ouvert</span>
+                        <!-- Pictogramme Ligne Claire sur fond foncé (blanc pur + vert clair + ambre, zéro noir) -->
+                        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                                <rect x="4" y="6" width="17" height="23" fill="#ffffff"/>
+                                <rect x="7.5" y="10" width="10" height="5" fill="#88c470" stroke="#405F59"/>
+                                <line x1="7.5" y1="19" x2="17" y2="19" stroke="#405F59"/>
+                                <line x1="7.5" y1="23.5" x2="14" y2="23.5" stroke="#405F59"/>
+                                <polygon points="19,19 31,14 31,28 19,23" fill="#f59e0b"/>
+                            </g>
+                        </svg>
+                    </div>
                     <h2 class="font-oswald sidebar-title">Un espace de réflexion partagé</h2>
                     <p class="sidebar-p">
                         Ce pôle est conçu comme un commun documentaire ouvert aux élu&middot;e&middot;s, chargé&middot;e&middot;s de mission PAT, agriculteur&middot;rice&middot;s, artisan&middot;e&middot;s, collectifs et chercheur&middot;euse&middot;s souhaitant partager un retour d'expérience concret issu du terrain.
@@ -1463,9 +1544,19 @@
 
                 <div class="sidebar-card">
                     <div class="sidebar-fold-head">
-                        <div>
-                            <span class="font-oswald sidebar-kicker">Ligne éditoriale</span>
-                            <h3 class="font-oswald" style="font-size:1.05rem;font-weight:500;color:var(--dix-dark);text-transform:uppercase;">Du concret, du chiffré, du reproductible</h3>
+                        <div style="display:flex;align-items:center;gap:0.65rem;">
+                            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                                <g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter">
+                                    <polygon points="5,31 5,9 27,31" fill="#f59e0b"/>
+                                    <polygon points="10,26 10,18 18,26" fill="#ffffff"/>
+                                    <rect x="20" y="6" width="11" height="14" fill="#eef4f2"/>
+                                    <rect x="23" y="9" width="5" height="5" fill="#549e39"/>
+                                </g>
+                            </svg>
+                            <div>
+                                <span class="font-oswald sidebar-kicker">Ligne éditoriale</span>
+                                <h3 class="font-oswald" style="font-size:1.05rem;font-weight:500;color:var(--dix-dark);text-transform:uppercase;">Du concret, du chiffré, du reproductible</h3>
+                            </div>
                         </div>
                         <button type="button" class="sidebar-fold-btn" id="toggleCharterBtn" aria-expanded="false" aria-controls="charterDrawer" title="Afficher nos 3 repères éditoriaux">
                             <span class="fold-icon" aria-hidden="true">+</span>
@@ -1991,6 +2082,19 @@
             function renderEmptyEditorialState() {
                 articlesStack.innerHTML =
                     '<div class="empty-editorial-card">' +
+                        '<svg class="empty-stamp" viewBox="0 0 210 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                            '<g stroke="#405F59" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">' +
+                                '<line x1="8" y1="46" x2="202" y2="46"/>' +
+                                '<polygon points="16,14 48,10 48,42 16,46" fill="#eef4f2"/>' +
+                                '<polygon points="48,10 80,14 80,46 48,42" fill="#ffffff"/>' +
+                                '<rect x="56" y="11" width="8" height="14" fill="#549e39"/>' +
+                                '<rect x="96" y="24" width="10" height="22" fill="#eef4f2"/>' +
+                                '<rect x="110" y="16" width="10" height="30" fill="#549e0b"/>' +
+                                '<rect x="124" y="10" width="10" height="36" fill="#f59e0b"/>' +
+                                '<polygon points="148,14 192,14 192,34 166,34 158,42 158,34 148,34" fill="#ffffff"/>' +
+                                '<rect x="155" y="20" width="14" height="6" fill="#c86428"/>' +
+                            '</g>' +
+                        '</svg>' +
                         '<span class="font-oswald sidebar-kicker">Édition en cours &bull; Recherche-action &amp; retours d\'expérience</span>' +
                         '<h2 class="font-oswald empty-editorial-title">Nos premiers éclairages arrivent prochainement</h2>' +
                         '<p class="empty-editorial-lead">' +
@@ -1998,15 +2102,24 @@
                         '</p>' +
                         '<div class="empty-formats-grid">' +
                             '<div class="empty-format-box">' +
-                                '<strong>01 &bull; Carnets de terrain</strong>' +
+                                '<div class="format-box-head">' +
+                                    '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><polygon points="4,9 18,6 18,29 4,32" fill="#eef4f2"/><polygon points="18,6 32,9 32,32 18,29" fill="#ffffff"/><rect x="22" y="7" width="6" height="11" fill="#549e39"/></g></svg>' +
+                                    '<strong>01 &bull; Carnets de terrain</strong>' +
+                                '</div>' +
                                 '<span>Enseignements concrets tirés de nos études, AMO et projets agricoles ou commerciaux portés en propre.</span>' +
                             '</div>' +
                             '<div class="empty-format-box">' +
-                                '<strong>02 &bull; Décryptages &amp; Guides</strong>' +
+                                '<div class="format-box-head">' +
+                                    '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="19" width="7" height="11" fill="#eef4f2"/><rect x="15" y="13" width="7" height="17" fill="#549e39"/><rect x="25" y="7" width="7" height="23" fill="#f59e0b"/><line x1="3" y1="30" x2="33" y2="30"/></g></svg>' +
+                                    '<strong>02 &bull; Décryptages &amp; Guides</strong>' +
+                                '</div>' +
                                 '<span>Ordres de grandeur techniques, économiques et points de vigilance méthodologiques par maillon.</span>' +
                             '</div>' +
                             '<div class="empty-format-box">' +
-                                '<strong>03 &bull; Tribunes ouvertes</strong>' +
+                                '<div class="format-box-head">' +
+                                    '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g stroke="#405F59" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><polygon points="5,7 27,7 27,22 14,22 8,28 8,22 5,22" fill="#ffffff"/><rect x="9" y="12" width="12" height="5" fill="#c86428"/><rect x="21" y="18" width="11" height="9" fill="#f59e0b"/></g></svg>' +
+                                    '<strong>03 &bull; Tribunes ouvertes</strong>' +
+                                '</div>' +
                                 '<span>Paroles partagées d\'élu&middot;e&middot;s, d\'agriculteur&middot;rice&middot;s, d\'artisan&middot;e&middot;s et de partenaires engagé&middot;e&middot;s.</span>' +
                             '</div>' +
                         '</div>' +
