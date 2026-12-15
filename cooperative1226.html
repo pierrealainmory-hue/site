@@ -252,7 +252,7 @@
                 linear-gradient(180deg, rgba(25, 40, 37, 0.2) 0%, rgba(44, 67, 63, 0.5) 100%);
             background-size: 28px 28px, 100% 100%;
             color: var(--white);
-            padding: 4.5rem 0 5.75rem;
+            padding: 3.1rem 0 4.45rem;
             text-align: center;
             overflow: hidden;
         }
@@ -266,7 +266,7 @@
             font-size: 0.8rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
         }
 
         .page-hero h1 {
@@ -275,7 +275,7 @@
             line-height: 1.15;
             text-transform: uppercase;
             max-width: 52rem;
-            margin: 0 auto 1.25rem;
+            margin: 0 auto 1.1rem;
         }
 
         .hero-accent {
@@ -284,10 +284,10 @@
         }
 
         .page-hero p {
-            font-size: clamp(1.02rem, 1.8vw, 1.16rem);
-            color: rgba(255, 255, 255, 0.88);
+            font-size: clamp(1rem, 1.75vw, 1.14rem);
+            color: rgba(255, 255, 255, 0.9);
             max-width: 49rem;
-            margin: 0 auto 1.85rem;
+            margin: 0 auto 1.45rem;
             font-style: italic;
         }
 
@@ -296,12 +296,12 @@
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.65rem;
         }
 
         .hero-anchor-btn {
-            padding: 0.6rem 1.3rem;
-            font-size: 0.84rem;
+            padding: 0.56rem 1.2rem;
+            font-size: 0.82rem;
             font-weight: 500;
             letter-spacing: 0.07em;
             text-transform: uppercase;
@@ -333,64 +333,131 @@
         }
 
         /* ==========================================================================
-           4. RAISON D'ÊTRE & GOUVERNANCE SCOP (NIVEAU 1)
+           4. COMPOSANTS D'ACCORDÉONS SOBRES & RAISON D'ÊTRE SCOP (NIVEAU 1)
            ========================================================================== */
         .eyebrow {
             display: block;
             font-size: 0.8rem;
             font-weight: 500;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.11em;
             text-transform: uppercase;
             color: var(--dix-accent-text);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.32rem;
         }
 
         .section-heading {
-            font-size: clamp(1.8rem, 3.1vw, 2.35rem);
+            font-size: clamp(1.65rem, 2.85vw, 2.2rem);
             font-weight: 400;
             color: var(--dix-dark);
             text-transform: uppercase;
             line-height: 1.16;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.55rem;
+        }
+
+        @keyframes foldReveal {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fold-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            min-width: 14.75rem;
+            padding: 0.56rem 1.05rem;
+            border: 1px solid var(--dix-dark);
+            background-color: var(--white);
+            color: var(--dix-dark);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+        }
+
+        .fold-btn:hover,
+        .fold-btn[aria-expanded="true"] {
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .icon-plus-btn {
+            width: 2.05rem;
+            height: 2.05rem;
+            border: 1px solid var(--dix-dark);
+            background-color: var(--white);
+            color: var(--dix-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background-color 0.16s, color 0.16s;
+        }
+
+        .icon-plus-btn:hover,
+        .icon-plus-btn[aria-expanded="true"] {
+            background-color: var(--dix-dark);
+            color: var(--white);
+        }
+
+        .fold-icon {
+            font-family: system-ui, sans-serif;
+            font-size: 1.08rem;
+            line-height: 1;
+            display: inline-block;
+            transition: transform 0.18s ease;
+        }
+
+        .fold-btn[aria-expanded="true"] .fold-icon,
+        .icon-plus-btn[aria-expanded="true"] .fold-icon {
+            transform: rotate(45deg);
+        }
+
+        .tag-chip {
+            font-family: 'Oswald', system-ui, sans-serif;
+            font-size: 0.69rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-600);
+            padding: 0.15rem 0.5rem;
         }
 
         .section-governance {
             background-color: var(--white);
             border-bottom: 1px solid var(--gray-200);
-            padding: 4.5rem 0;
+            padding: 2.15rem 0;
         }
 
-        .gov-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-            align-items: center;
+        .gov-head-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.35rem;
         }
 
-        @media (min-width: 960px) {
-            .gov-layout {
-                grid-template-columns: 1.05fr 1.15fr;
-                gap: 3.25rem;
-            }
+        .gov-head-main {
+            flex: 1 1 38rem;
+            min-width: 0;
         }
 
         .gov-lead {
-            font-size: 1.05rem;
-            color: var(--gray-700);
-            font-style: italic;
-            margin-bottom: 1rem;
-        }
-
-        .gov-p {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.98rem;
             color: var(--gray-600);
-            line-height: 1.65;
-            margin-bottom: 0.9rem;
+            font-style: italic;
+            max-width: 52rem;
+            line-height: 1.62;
         }
 
-        .gov-p:last-child {
-            margin-bottom: 0;
+        .gov-drawer {
+            margin-top: 1.45rem;
+            animation: foldReveal 0.22s ease-out;
         }
 
         .gov-kpis {
@@ -401,47 +468,64 @@
             gap: 1px;
         }
 
-        @media (min-width: 560px) {
+        @media (min-width: 580px) {
             .gov-kpis {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
+        @media (min-width: 980px) {
+            .gov-kpis {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
         .gov-kpi-box {
             background-color: var(--gray-50);
-            padding: 1.45rem 1.5rem;
+            padding: 1.25rem 1.35rem;
         }
 
         .gov-kpi-val {
-            font-size: 1.38rem;
+            font-size: 1.25rem;
             font-weight: 500;
             color: var(--dix-dark);
             text-transform: uppercase;
             line-height: 1.15;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.28rem;
         }
 
         .gov-kpi-title {
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             font-weight: 500;
             color: var(--gray-800);
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.28rem;
         }
 
         .gov-kpi-desc {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             color: var(--gray-600);
             line-height: 1.5;
         }
 
+        .gov-detail-note {
+            margin-top: 0.85rem;
+            padding: 0.75rem 1rem;
+            background-color: #f4f7f6;
+            border: 1px solid #cddad6;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.81rem;
+            color: var(--gray-700);
+            line-height: 1.55;
+        }
+
         /* ==========================================================================
-           5. L'ÉQUIPE AUJOURD'HUI, L'OUVERTURE CAE & TOUS NOS PARTENAIRES
+           5. L'ÉQUIPE COMPACTE (#TAGS + BOUTON "+"), PARTENAIRES & ÉCO-MOBILITÉ
            ========================================================================== */
         .section-team {
-            padding: 4.75rem 0;
+            padding: 2.6rem 0 2.85rem;
             background-color: var(--gray-50);
             border-bottom: 1px solid var(--gray-200);
         }
@@ -451,8 +535,8 @@
             flex-wrap: wrap;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 1.25rem;
-            margin-bottom: 2.25rem;
+            gap: 1.15rem;
+            margin-bottom: 1.5rem;
         }
 
         .team-head-intro {
@@ -460,7 +544,7 @@
         }
 
         .team-head-intro p {
-            font-size: 1.02rem;
+            font-size: 0.98rem;
             color: var(--gray-600);
             font-style: italic;
         }
@@ -468,15 +552,15 @@
         .filter-tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
+            gap: 0.4rem;
         }
 
         .filter-tab {
             background-color: var(--white);
             border: 1px solid var(--gray-300);
             color: var(--gray-700);
-            padding: 0.45rem 0.95rem;
-            font-size: 0.8rem;
+            padding: 0.42rem 0.88rem;
+            font-size: 0.78rem;
             font-weight: 500;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -498,7 +582,7 @@
         .team-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.25rem;
+            gap: 1.05rem;
         }
 
         @media (min-width: 720px) {
@@ -516,7 +600,7 @@
         .member-card {
             background-color: var(--white);
             border: 1px solid var(--gray-200);
-            padding: 1.6rem;
+            padding: 1.25rem 1.35rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -526,26 +610,34 @@
         .member-card:hover {
             border-color: var(--dix-dark);
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px -10px rgba(64, 95, 89, 0.16);
+            box-shadow: 0 10px 22px -10px rgba(64, 95, 89, 0.16);
         }
 
         .member-top {
             display: flex;
             align-items: flex-start;
-            gap: 0.95rem;
-            margin-bottom: 1rem;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .member-ident {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            min-width: 0;
         }
 
         .member-avatar {
-            width: 3.5rem;
-            height: 3.5rem;
+            width: 3.1rem;
+            height: 3.1rem;
             background-color: var(--dix-dark);
             color: var(--white);
             border: 1px solid var(--dix-dark);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 500;
             letter-spacing: 0.04em;
             flex-shrink: 0;
@@ -560,101 +652,114 @@
         }
 
         .member-loc {
-            display: inline-block;
+            display: block;
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 600;
             color: var(--dix-accent-text);
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 0.15rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.12rem;
         }
 
         .member-name {
-            font-size: 1.22rem;
+            font-size: 1.16rem;
             font-weight: 500;
             color: var(--dix-dark);
             text-transform: uppercase;
-            line-height: 1.2;
-            margin-bottom: 0.18rem;
+            line-height: 1.18;
+            margin-bottom: 0.16rem;
         }
 
         .member-role {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.77rem;
-            color: var(--gray-500);
-            line-height: 1.35;
-        }
-
-        .member-bio {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.83rem;
+            font-size: 0.76rem;
             color: var(--gray-600);
-            line-height: 1.58;
-            margin-bottom: 1.1rem;
+            line-height: 1.35;
         }
 
         .member-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
+            gap: 0.32rem;
+        }
+
+        .member-drawer {
+            margin-top: 0.85rem;
             padding-top: 0.85rem;
-            border-top: 1px solid var(--gray-100);
+            border-top: 1px solid var(--gray-200);
+            animation: foldReveal 0.2s ease-out;
         }
 
-        .member-chip {
+        .member-bio {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.7rem;
-            color: var(--gray-600);
-            background-color: var(--gray-50);
-            border: 1px solid var(--gray-200);
-            padding: 0.14rem 0.5rem;
+            font-size: 0.81rem;
+            color: var(--gray-700);
+            line-height: 1.56;
         }
 
-        /* Bandeau Écosystème complet de partenaires & engagements d'éco-mobilité */
+        /* Bandeau compact Partenaires & Éco-mobilité (dépliables au clic sur "+") */
         .ecosystem-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.25rem;
-            margin-top: 2rem;
-            align-items: stretch;
+            gap: 1.05rem;
+            margin-top: 1.25rem;
+            align-items: start;
         }
 
         @media (min-width: 960px) {
             .ecosystem-grid {
-                grid-template-columns: 1.45fr 0.75fr;
+                grid-template-columns: 1.35fr 0.85fr;
             }
         }
 
         .eco-box {
             background-color: var(--white);
             border: 1px solid var(--gray-200);
-            padding: 1.6rem 1.7rem;
+            padding: 1.2rem 1.35rem;
+        }
+
+        .eco-box-head {
             display: flex;
-            flex-direction: column;
+            align-items: flex-start;
             justify-content: space-between;
+            gap: 0.85rem;
         }
 
         .eco-box h3 {
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             font-weight: 500;
             color: var(--dix-dark);
             text-transform: uppercase;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.22rem;
+            line-height: 1.2;
         }
 
-        .eco-box p {
+        .eco-box-sub {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.83rem;
+            font-size: 0.8rem;
             color: var(--gray-600);
-            line-height: 1.58;
-            margin-bottom: 1rem;
+            line-height: 1.48;
+        }
+
+        .eco-box-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .eco-drawer {
+            margin-top: 1rem;
+            padding-top: 0.95rem;
+            border-top: 1px solid var(--gray-200);
+            animation: foldReveal 0.2s ease-out;
         }
 
         .partner-families {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 0.85rem;
+            gap: 0.75rem;
         }
 
         @media (min-width: 640px) {
@@ -666,38 +771,38 @@
         .partner-family {
             background-color: var(--gray-50);
             border: 1px solid var(--gray-200);
-            padding: 0.8rem 0.9rem;
+            padding: 0.72rem 0.85rem;
         }
 
         .partner-family-title {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 500;
             letter-spacing: 0.07em;
             text-transform: uppercase;
             color: var(--dix-accent-text);
-            margin-bottom: 0.45rem;
+            margin-bottom: 0.4rem;
         }
 
         .partners-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
+            gap: 0.32rem;
         }
 
         .partner-pill {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 500;
             color: var(--dix-dark);
             background-color: var(--white);
             border: 1px solid #d5e0dd;
-            padding: 0.18rem 0.52rem;
+            padding: 0.15rem 0.48rem;
         }
 
         .eco-list {
             display: grid;
-            gap: 0.55rem;
+            gap: 0.5rem;
             font-family: system-ui, -apple-system, sans-serif;
             font-size: 0.8rem;
             color: var(--gray-600);
@@ -719,31 +824,53 @@
             background-color: var(--dix-light);
         }
 
+        .btn-eco-tool-inline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            height: 2.05rem;
+            padding: 0 0.75rem;
+            background-color: var(--dix-dark);
+            border: 1px solid var(--dix-dark);
+            color: var(--white);
+            font-size: 0.73rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: background-color 0.18s, border-color 0.18s;
+        }
+
+        .btn-eco-tool-inline:hover {
+            background-color: var(--dix-light);
+            border-color: var(--dix-light);
+        }
+
         /* ==========================================================================
-           6. NIVEAU 2 : LA CAE DIX (LES 2 VOIES D'ACCUEIL + PILIERS + PARCOURS + FAQ)
+           6. NIVEAU 2 : SOCIÉTARIAT & LA CAE DIX (3 VOIES COMPACTES + TIROIRS CLAIRS)
            ========================================================================== */
         .section-cae {
-            padding: 5rem 0;
+            padding: 2.75rem 0 3.15rem;
             background-color: var(--white);
         }
 
         .cae-head {
             max-width: 54rem;
-            margin-bottom: 2.25rem;
+            margin-bottom: 1.5rem;
         }
 
         .cae-head p {
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             color: var(--gray-600);
             font-style: italic;
         }
 
-        /* Grille des 3 voies pour rejoindre DIX (Associé·e·s / Compétences CAE / Projets CAE) */
         .cae-ways-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.25rem;
-            margin-bottom: 2.25rem;
+            gap: 1.05rem;
+            margin-bottom: 1.25rem;
         }
 
         @media (min-width: 860px) {
@@ -753,61 +880,120 @@
         }
 
         .cae-way-card {
-            background-color: #f4f7f6;
-            border: 1px solid #cddad6;
-            padding: 1.55rem 1.65rem;
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 1.25rem 1.35rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: border-color 0.18s, box-shadow 0.18s;
+        }
+
+        .cae-way-card:hover {
+            border-color: var(--dix-dark);
+            box-shadow: 0 10px 22px -10px rgba(64, 95, 89, 0.15);
+        }
+
+        .cae-way-card.is-featured {
+            background-color: #eef4f2;
+            border-color: var(--dix-dark);
+        }
+
+        .cae-way-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.72rem;
         }
 
         .cae-way-kicker {
             display: block;
-            font-size: 0.74rem;
+            font-size: 0.71rem;
             font-weight: 500;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
             color: var(--dix-accent-text);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.22rem;
         }
 
         .cae-way-card h3 {
-            font-size: 1.18rem;
+            font-size: 1.12rem;
             font-weight: 500;
             text-transform: uppercase;
             color: var(--dix-dark);
-            margin-bottom: 0.55rem;
             line-height: 1.22;
-        }
-
-        .cae-way-card p {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.84rem;
-            color: var(--gray-700);
-            line-height: 1.58;
-            margin-bottom: 1rem;
         }
 
         .skills-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
+            gap: 0.32rem;
         }
 
-        .skill-tag {
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.71rem;
-            color: var(--dix-dark);
+        .cae-way-card.is-featured .tag-chip {
             background-color: var(--white);
-            border: 1px solid #cddad6;
-            padding: 0.16rem 0.52rem;
+            border-color: #c5d6d1;
+            color: var(--dix-dark);
+        }
+
+        .cae-way-drawer {
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid rgba(64, 95, 89, 0.18);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.82rem;
+            color: var(--gray-700);
+            line-height: 1.56;
+            animation: foldReveal 0.2s ease-out;
+        }
+
+        /* Barre d'ouverture des 2 tiroirs CAE (Fonctionnement & Parcours / FAQ) */
+        .cae-fold-bar {
+            padding: 0.95rem 1.25rem;
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .cae-fold-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            font-style: italic;
+        }
+
+        .cae-fold-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        @media (max-width: 620px) {
+            .cae-fold-actions,
+            .cae-fold-actions .fold-btn {
+                width: 100%;
+            }
+        }
+
+        /* Tiroir 1 lumineux (Option A : fond sauge clair #eef4f2 + cartes blanches) */
+        .cae-drawer-sage {
+            margin-top: 1rem;
+            background-color: #eef4f2;
+            border: 1px solid #c5d6d1;
+            padding: 1.5rem;
+            animation: foldReveal 0.22s ease-out;
         }
 
         .cae-pillars {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.25rem;
-            margin-bottom: 3rem;
+            gap: 0.9rem;
+            margin-bottom: 1.35rem;
         }
 
         @media (min-width: 860px) {
@@ -817,65 +1003,72 @@
         }
 
         .cae-pillar-card {
-            background-color: var(--gray-50);
-            border: 1px solid var(--gray-200);
-            padding: 1.6rem;
+            background-color: var(--white);
+            border: 1px solid #c5d6d1;
+            padding: 1.15rem 1.25rem;
+        }
+
+        .cae-pillar-head {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.45rem;
         }
 
         .cae-icon-box {
-            width: 2.35rem;
-            height: 2.35rem;
+            width: 1.95rem;
+            height: 1.95rem;
             background-color: var(--dix-dark);
             color: var(--white);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1rem;
+            flex-shrink: 0;
         }
 
         .cae-pillar-card h3 {
-            font-size: 1.12rem;
+            font-size: 1rem;
             font-weight: 500;
             color: var(--dix-dark);
             text-transform: uppercase;
-            margin-bottom: 0.45rem;
+            line-height: 1.2;
         }
 
         .cae-pillar-card p {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             color: var(--gray-600);
-            line-height: 1.58;
+            line-height: 1.52;
         }
 
-        /* Parcours CAPE -> CESA -> Sociétariat en 4 étapes */
-        .pathway-wrap {
-            background-color: var(--dix-dark);
-            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 26px 26px;
-            color: var(--white);
-            padding: 2.25rem 2rem;
-            margin-bottom: 3rem;
+        .pathway-header-light {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-top: 1.1rem;
+            margin-bottom: 0.85rem;
+            border-top: 1px solid #c5d6d1;
         }
 
-        .pathway-title {
-            font-size: 1.25rem;
+        .pathway-title-light {
+            font-size: 1.08rem;
             font-weight: 500;
             text-transform: uppercase;
-            margin-bottom: 0.35rem;
+            color: var(--dix-dark);
         }
 
-        .pathway-sub {
+        .pathway-sub-light {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.84rem;
-            color: rgba(255, 255, 255, 0.82);
-            margin-bottom: 1.5rem;
+            font-size: 0.79rem;
+            color: var(--gray-600);
         }
 
         .pathway-steps {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 0.9rem;
+            gap: 0.85rem;
         }
 
         @media (min-width: 680px) {
@@ -891,53 +1084,49 @@
         }
 
         .pathway-step {
-            background-color: rgba(20, 33, 30, 0.48);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 1.15rem;
+            background-color: var(--white);
+            border: 1px solid #c5d6d1;
+            padding: 1.05rem 1.1rem;
         }
 
         .pathway-num {
             display: block;
-            font-size: 0.74rem;
-            letter-spacing: 0.1em;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
-            color: var(--dix-accent-on-dark);
-            margin-bottom: 0.3rem;
+            color: var(--dix-accent-text);
+            margin-bottom: 0.22rem;
         }
 
         .pathway-step h4 {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 500;
             text-transform: uppercase;
-            color: var(--white);
-            margin-bottom: 0.35rem;
-            line-height: 1.25;
+            color: var(--dix-dark);
+            margin-bottom: 0.3rem;
+            line-height: 1.22;
         }
 
         .pathway-step p {
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.79rem;
-            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.78rem;
+            color: var(--gray-600);
             line-height: 1.5;
         }
 
-        /* FAQ native <details> / <summary> */
-        .faq-wrap {
-            max-width: 54rem;
-            margin: 0 auto;
-        }
-
-        .faq-heading {
-            font-size: 1.35rem;
-            font-weight: 500;
-            color: var(--dix-dark);
-            text-transform: uppercase;
-            margin-bottom: 1rem;
+        /* Tiroir 2 : FAQ native <details> / <summary> */
+        .faq-drawer {
+            margin-top: 1rem;
+            border: 1px solid var(--gray-200);
+            background-color: var(--white);
+            padding: 1.25rem 1.35rem;
+            animation: foldReveal 0.22s ease-out;
         }
 
         .faq-list {
             display: grid;
-            gap: 0.65rem;
+            gap: 0.55rem;
         }
 
         .faq-item {
@@ -953,16 +1142,16 @@
         .faq-item summary {
             list-style: none;
             cursor: pointer;
-            padding: 1rem 1.2rem;
+            padding: 0.85rem 1.05rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
             font-family: 'Oswald', sans-serif;
-            font-size: 0.98rem;
+            font-size: 0.94rem;
             font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.025em;
             color: var(--dix-dark);
         }
 
@@ -972,10 +1161,11 @@
 
         .faq-plus {
             font-family: system-ui, sans-serif;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: var(--dix-accent-text);
             flex-shrink: 0;
             line-height: 1;
+            transition: transform 0.16s ease;
         }
 
         .faq-item[open] .faq-plus {
@@ -983,39 +1173,45 @@
         }
 
         .faq-answer {
-            padding: 0.85rem 1.2rem 1.15rem;
+            padding: 0.8rem 1.05rem 1rem;
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             color: var(--gray-600);
-            line-height: 1.62;
+            line-height: 1.6;
             border-top: 1px solid var(--gray-100);
         }
 
         /* ==========================================================================
-           7. BANDEAU D'ACTION CENTRÉ & FOOTER
+           7. BANDEAU D'ACTION LUMINEUX CENTRÉ (HARMONISÉ AVEC ACCUEIL/OUTILS) & FOOTER
            ========================================================================== */
         .section-join-cta {
-            padding: 4.75rem 0;
-            background-color: var(--dix-dark);
-            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 28px 28px;
-            color: var(--white);
+            padding: 3.25rem 0;
+            background-color: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
             text-align: center;
         }
 
         .section-join-cta h2 {
-            font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+            font-size: clamp(1.8rem, 3.1vw, 2.4rem);
             font-weight: 400;
+            color: var(--dix-dark);
             text-transform: uppercase;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-accent-bar {
+            width: 3.5rem;
+            height: 3px;
+            background-color: var(--dix-light);
+            margin: 0 auto 1rem;
         }
 
         .section-join-cta p {
-            font-size: 1.06rem;
-            color: rgba(255, 255, 255, 0.88);
+            font-size: 1.02rem;
+            color: var(--gray-600);
             font-style: italic;
             max-width: 46rem;
-            margin: 0 auto 1.9rem;
+            margin: 0 auto 1.65rem;
         }
 
         .cta-buttons-row {
@@ -1026,15 +1222,37 @@
             gap: 0.85rem;
         }
 
-        .btn-cta-white {
+        .btn-cta-dark {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding: 0.88rem 1.75rem;
+            padding: 0.85rem 1.85rem;
+            background-color: var(--dix-dark);
+            color: var(--white);
+            border: 2px solid var(--dix-dark);
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+        }
+
+        .btn-cta-dark:hover {
+            background-color: var(--dix-light);
+            border-color: var(--dix-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-cta-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.83rem 1.75rem;
             background-color: var(--white);
             color: var(--dix-dark);
-            border: 1px solid var(--white);
+            border: 2px solid var(--dix-dark);
             font-size: 0.88rem;
             font-weight: 500;
             letter-spacing: 0.06em;
@@ -1042,38 +1260,16 @@
             transition: background-color 0.18s, color 0.18s;
         }
 
-        .btn-cta-white:hover {
-            background-color: var(--dix-accent-on-dark);
-            border-color: var(--dix-accent-on-dark);
-            color: var(--gray-900);
-        }
-
-        .btn-cta-ghost {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.88rem 1.75rem;
-            background-color: transparent;
+        .btn-cta-outline:hover {
+            background-color: var(--dix-dark);
             color: var(--white);
-            border: 1px solid rgba(255, 255, 255, 0.42);
-            font-size: 0.88rem;
-            font-weight: 500;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            transition: background-color 0.18s, border-color 0.18s;
-        }
-
-        .btn-cta-ghost:hover {
-            background-color: rgba(255, 255, 255, 0.12);
-            border-color: var(--white);
         }
 
         .cta-note {
-            margin-top: 1.25rem;
+            margin-top: 1rem;
             font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.76rem;
-            color: rgba(255, 255, 255, 0.68);
+            font-size: 0.75rem;
+            color: var(--gray-500);
         }
 
         .site-footer {
@@ -1230,30 +1426,6 @@
             font-size: 0.72rem;
             color: var(--gray-500);
         }
-
-        .btn-eco-tool {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            width: 100%;
-            padding: 0.68rem 1rem;
-            background-color: var(--dix-dark);
-            border: 1px solid var(--dix-dark);
-            color: var(--white);
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            text-align: center;
-            transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
-        }
-
-        .btn-eco-tool:hover {
-            background-color: var(--dix-light);
-            border-color: var(--dix-light);
-            transform: translateY(-1px);
-        }
     </style>
 </head>
 <body>
@@ -1293,8 +1465,9 @@
                 Créée en 2017, DIX rassemble des consultant&middot;e&middot;s-entrepreneur&middot;euse&middot;s au sein d'une société coopérative démocratique et ouvre sa Coopérative d'Activité et d'Emploi aux compétences transverses comme aux porteur&middot;euse&middot;s de projets alimentaires de proximité.
             </p>
             <div class="font-oswald hero-anchors">
-                <a href="#gouvernance" class="hero-anchor-btn">Gouvernance &amp; Équipe</a>
-                <a href="#modele-cae" class="hero-anchor-btn">La CAE &bull; Entreprendre avec DIX</a>
+                <a href="#gouvernance" class="hero-anchor-btn">Gouvernance SCOP</a>
+                <a href="#equipe" class="hero-anchor-btn">Équipe &amp; Partenaires</a>
+                <a href="#modele-cae" class="hero-anchor-btn">Sociétariat &amp; CAE</a>
             </div>
         </div>
 
@@ -1306,57 +1479,62 @@
     </header>
 
     <main>
-        <!-- NIVEAU 1A : RAISON D'ÊTRE & GOUVERNANCE SCOP -->
+        <!-- NIVEAU 1A : RAISON D'ÊTRE & GOUVERNANCE SCOP EN ACCORDÉON COMPACT -->
         <section id="gouvernance" class="section-governance">
-            <div class="container-lg gov-layout">
-                <div>
-                    <span class="font-oswald eyebrow">Raison d'être &amp; Gouvernance démocratique</span>
-                    <h2 class="font-oswald section-heading">Un modèle coopératif fondé sur le travail et la mutualisation</h2>
-                    <p class="gov-lead">
-                        Constituée sous forme de SCOP (Société Coopérative et Participative), DIX aligne son organisation interne sur les valeurs d'autonomie, d'équité et de coopération qu'elle accompagne dans les territoires.
-                    </p>
-                    <p class="gov-p">
-                        Dans notre modèle coopératif, la gouvernance repose sur les personnes engagées dans l'activité selon le principe démocratique <strong>« une personne = une voix »</strong>. Les résultats générés viennent d'abord rémunérer le travail, consolider durablement l'outil commun et financer nos travaux de recherche-action en licence libre via La Fabrique DIX.
-                    </p>
-                    <p class="gov-p">
-                        Cette exigence se double d'un ancrage concret : nous conjuguons l'ingénierie territoriale et l'assistance à maîtrise d'ouvrage avec la création et l'exploitation en propre de projets agricoles, artisanaux et commerciaux.
-                    </p>
+            <div class="container-lg">
+                <div class="gov-head-row">
+                    <div class="gov-head-main">
+                        <span class="font-oswald eyebrow">Raison d'être &amp; Gouvernance démocratique</span>
+                        <h2 class="font-oswald section-heading">Un modèle coopératif fondé sur le travail et la mutualisation</h2>
+                        <p class="gov-lead">
+                            Constituée sous forme de SCOP (« une personne = une voix »), DIX aligne son organisation interne sur les valeurs d'autonomie, d'équité et de coopération qu'elle accompagne sur le terrain, en conjuguant ingénierie territoriale, communs libres (La Fabrique) et exploitation en propre de projets agricoles et alimentaires.
+                        </p>
+                    </div>
+                    <button type="button" class="font-oswald fold-btn" id="toggleGovBtn" aria-expanded="false" aria-controls="panelGov">
+                        <span>Nos 4 repères SCOP</span>
+                        <span class="fold-icon" aria-hidden="true">+</span>
+                    </button>
                 </div>
 
-                <div class="gov-kpis" aria-label="Repères de gouvernance coopérative DIX">
-                    <div class="gov-kpi-box">
-                        <div class="font-oswald gov-kpi-val">1 personne = 1 voix</div>
-                        <div class="font-oswald gov-kpi-title">Démocratie coopérative</div>
-                        <p class="gov-kpi-desc">Chaque associé&middot;e dispose du même poids dans les orientations stratégiques votées en assemblée générale.</p>
+                <div class="gov-drawer hidden" id="panelGov">
+                    <div class="gov-kpis" aria-label="Repères de gouvernance coopérative DIX">
+                        <div class="gov-kpi-box">
+                            <div class="font-oswald gov-kpi-val">1 personne = 1 voix</div>
+                            <div class="font-oswald gov-kpi-title">Démocratie coopérative</div>
+                            <p class="gov-kpi-desc">Chaque associé&middot;e dispose du même poids dans les orientations stratégiques votées en assemblée générale.</p>
+                        </div>
+                        <div class="gov-kpi-box">
+                            <div class="font-oswald gov-kpi-val">Majorité active</div>
+                            <div class="font-oswald gov-kpi-title">&ge; 65 % des droits de vote</div>
+                            <p class="gov-kpi-desc">Le pilotage de la coopérative est statutairement assuré par celles et ceux qui y exercent leur métier au quotidien.</p>
+                        </div>
+                        <div class="gov-kpi-box">
+                            <div class="font-oswald gov-kpi-val">Outil pérenne</div>
+                            <div class="font-oswald gov-kpi-title">Réserves &amp; La Fabrique DIX</div>
+                            <p class="gov-kpi-desc">Les réserves coopératives consolident l'indépendance du collectif dans la durée et abondent nos outils libres en licence AGPL v3.</p>
+                        </div>
+                        <div class="gov-kpi-box">
+                            <div class="font-oswald gov-kpi-val">Terrain &amp; Études</div>
+                            <div class="font-oswald gov-kpi-title">Consultant&middot;e&middot;s-Entrepreneur&middot;euse&middot;s</div>
+                            <p class="gov-kpi-desc">Une ingénierie nourrie par l'épreuve du réel : maraîchage, magasin de producteur&middot;rice&middot;s, meunerie-boulangerie.</p>
+                        </div>
                     </div>
-                    <div class="gov-kpi-box">
-                        <div class="font-oswald gov-kpi-val">Majorité active</div>
-                        <div class="font-oswald gov-kpi-title">&ge; 65 % des droits de vote</div>
-                        <p class="gov-kpi-desc">Le pilotage de la coopérative est statutairement assuré par celles et ceux qui y exercent leur métier au quotidien.</p>
-                    </div>
-                    <div class="gov-kpi-box">
-                        <div class="font-oswald gov-kpi-val">Outil pérenne</div>
-                        <div class="font-oswald gov-kpi-title">Réserves &amp; Communs R&amp;D</div>
-                        <p class="gov-kpi-desc">Les réserves coopératives consolident l'indépendance du collectif dans la durée et abondent nos outils libres (La Fabrique).</p>
-                    </div>
-                    <div class="gov-kpi-box">
-                        <div class="font-oswald gov-kpi-val">Terrain &amp; Études</div>
-                        <div class="font-oswald gov-kpi-title">Consultant&middot;e&middot;s-Entrepreneur&middot;euse&middot;s</div>
-                        <p class="gov-kpi-desc">Une ingénierie nourrie par l'épreuve du réel : maraîchage, magasin de producteur&middot;rice&middot;s, meunerie-boulangerie.</p>
+                    <div class="gov-detail-note">
+                        <strong>Partage de la valeur :</strong> dans notre statut SCOP SAS à capital variable, les résultats générés viennent d'abord rémunérer le travail humain, consolider durablement l'outil commun non spéculatif et financer nos travaux de recherche-action partagés avec les territoires.
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NIVEAU 1B : L'ÉQUIPE AUJOURD'HUI, L'OUVERTURE CAE & TOUS NOS PARTENAIRES -->
+        <!-- NIVEAU 1B : L'ÉQUIPE AUJOURD'HUI (#TAGS + "+"), PARTENAIRES & ÉCO-MOBILITÉ -->
         <section id="equipe" class="section-team">
             <div class="container-lg">
                 <div class="team-head">
                     <div class="team-head-intro">
                         <span class="font-oswald eyebrow">L'équipe aujourd'hui &amp; la recherche d'associé&middot;e&middot;s</span>
-                        <h2 class="font-oswald section-heading">Deux associés engagés, ouverts à celles et ceux qui souhaitent rejoindre une structure collective</h2>
+                        <h2 class="font-oswald section-heading">Deux associés engagés, ouverts à celles et ceux qui souhaitent faire collectif</h2>
                         <p>
-                            Animée par Pierre-Alain Mory et François Devilliers, DIX recherche de futur&middot;e&middot;s associé&middot;e&middot;s souhaitant concourir directement à l'activité de la coopérative — pour passer d'un exercice indépendant à son compte à une véritable structure collective — et ouvre en parallèle sa CAE à de nouvelles compétences et initiatives partout en France.
+                            Animée par Pierre-Alain Mory et François Devilliers, DIX recherche de futur&middot;e&middot;s associé&middot;e&middot;s souhaitant passer d'un exercice à son compte à une structure collective, et ouvre en parallèle sa CAE partout en France.
                         </p>
                     </div>
 
@@ -1370,228 +1548,270 @@
 
                 <div class="team-grid" id="teamGrid" aria-live="polite"></div>
 
-                <!-- ÉCOSYSTÈME ÉLARGI DE TOUS NOS PARTENAIRES & ÉCO-MOBILITÉ EN MISSION -->
+                <!-- ÉCOSYSTÈME DE PARTENAIRES & ÉCO-MOBILITÉ EN TIROIRS COMPACTS -->
                 <div class="ecosystem-grid">
                     <div class="eco-box">
-                        <div>
-                            <span class="font-oswald eyebrow">Coopérations &amp; groupements éprouvés</span>
-                            <h3 class="font-oswald">Les partenaires avec lesquels nous travaillons</h3>
-                            <p>
-                                Pour mobiliser l'équipe juste sur chaque contexte territorial, DIX intervient régulièrement en groupement ou en partenariat étroit avec un large écosystème de coopératives, bureaux d'études, laboratoires, juristes et réseaux de terrain :
-                            </p>
+                        <div class="eco-box-head">
+                            <div>
+                                <span class="font-oswald eyebrow" style="margin-bottom:0.18rem;">Coopérations &amp; groupements éprouvés</span>
+                                <h3 class="font-oswald">Nos partenaires de mission (22 structures)</h3>
+                                <p class="eco-box-sub">Coopératives, bureaux d'études, agronomes, juristes et réseaux mobilisés en groupement selon chaque territoire.</p>
+                            </div>
+                            <button type="button" class="icon-plus-btn" id="togglePartnersBtn" aria-expanded="false" aria-controls="panelPartners" title="Afficher les 4 familles de partenaires">
+                                <span class="fold-icon" aria-hidden="true">+</span>
+                            </button>
                         </div>
-                        <div class="partner-families">
-                            <div class="partner-family">
-                                <span class="font-oswald partner-family-title">Stratégie territoriale, ESS &amp; concertation</span>
-                                <div class="partners-pills">
-                                    <span class="partner-pill">AIR coop</span>
-                                    <span class="partner-pill">Dellarocca Agroécologie</span>
-                                    <span class="partner-pill">SCOP Oxalis</span>
-                                    <span class="partner-pill">Vertigo Lab</span>
-                                    <span class="partner-pill">TerriStories</span>
-                                    <span class="partner-pill">Let's Food</span>
-                                    <span class="partner-pill">Fermes d'Avenir</span>
+
+                        <div class="eco-drawer hidden" id="panelPartners">
+                            <div class="partner-families">
+                                <div class="partner-family">
+                                    <span class="font-oswald partner-family-title">Stratégie territoriale, ESS &amp; concertation</span>
+                                    <div class="partners-pills">
+                                        <span class="partner-pill">AIR coop</span>
+                                        <span class="partner-pill">Dellarocca Agroécologie</span>
+                                        <span class="partner-pill">SCOP Oxalis</span>
+                                        <span class="partner-pill">Vertigo Lab</span>
+                                        <span class="partner-pill">TerriStories</span>
+                                        <span class="partner-pill">Let's Food</span>
+                                        <span class="partner-pill">Fermes d'Avenir</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="partner-family">
-                                <span class="font-oswald partner-family-title">Agronomie, sols, SIG &amp; filières marines</span>
-                                <div class="partners-pills">
-                                    <span class="partner-pill">MAELAB</span>
-                                    <span class="partner-pill">Celesta-lab</span>
-                                    <span class="partner-pill">Ver de Terre Production</span>
-                                    <span class="partner-pill">Le Paysan Marin</span>
-                                    <span class="partner-pill">Le Paysan Urbain</span>
+                                <div class="partner-family">
+                                    <span class="font-oswald partner-family-title">Agronomie, sols, SIG &amp; filières marines</span>
+                                    <div class="partners-pills">
+                                        <span class="partner-pill">MAELAB</span>
+                                        <span class="partner-pill">Celesta-lab</span>
+                                        <span class="partner-pill">Ver de Terre Production</span>
+                                        <span class="partner-pill">Le Paysan Marin</span>
+                                        <span class="partner-pill">Le Paysan Urbain</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="partner-family">
-                                <span class="font-oswald partner-family-title">Cuisines, process, logistique &amp; circulaire</span>
-                                <div class="partners-pills">
-                                    <span class="partner-pill">Epicure Ing</span>
-                                    <span class="partner-pill">Agrovertis</span>
-                                    <span class="partner-pill">NutriSanté Savoie</span>
-                                    <span class="partner-pill">La Charrette</span>
-                                    <span class="partner-pill">Les Alchimistes</span>
+                                <div class="partner-family">
+                                    <span class="font-oswald partner-family-title">Cuisines, process, logistique &amp; circulaire</span>
+                                    <div class="partners-pills">
+                                        <span class="partner-pill">Epicure Ing</span>
+                                        <span class="partner-pill">Agrovertis</span>
+                                        <span class="partner-pill">NutriSanté Savoie</span>
+                                        <span class="partner-pill">La Charrette</span>
+                                        <span class="partner-pill">Les Alchimistes</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="partner-family">
-                                <span class="font-oswald partner-family-title">Droit public &amp; réseaux consulaires / bio</span>
-                                <div class="partners-pills">
-                                    <span class="partner-pill">CAE Synapse / Horama</span>
-                                    <span class="partner-pill">Cabinet Me Aurélie Cohendet</span>
-                                    <span class="partner-pill">Chambres d'Agriculture</span>
-                                    <span class="partner-pill">CCI territoriales</span>
-                                    <span class="partner-pill">Réseaux Bio régionaux</span>
+                                <div class="partner-family">
+                                    <span class="font-oswald partner-family-title">Droit public &amp; réseaux consulaires / bio</span>
+                                    <div class="partners-pills">
+                                        <span class="partner-pill">CAE Synapse / Horama</span>
+                                        <span class="partner-pill">Cabinet Me Aurélie Cohendet</span>
+                                        <span class="partner-pill">Chambres d'Agriculture</span>
+                                        <span class="partner-pill">CCI territoriales</span>
+                                        <span class="partner-pill">Réseaux Bio régionaux</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="eco-box">
-                        <div>
-                            <span class="font-oswald eyebrow">Sobriété opérationnelle</span>
-                            <h3 class="font-oswald">Éco-mobilité en mission</h3>
-                            <p>
-                                Nous appliquons à nos propres pratiques d'intervention la sobriété que nous préconisons dans nos études territoriales :
-                            </p>
+                        <div class="eco-box-head">
+                            <div>
+                                <span class="font-oswald eyebrow" style="margin-bottom:0.18rem;">Sobriété opérationnelle</span>
+                                <h3 class="font-oswald">Éco-mobilité en mission</h3>
+                                <p class="eco-box-sub">Intervenant&middot;e&middot;s au plus près du terrain, train privilégié et mesure carbone ouverte.</p>
+                            </div>
+                            <div class="eco-box-actions">
+                                <a href="compteur_carbone.html" id="carbonToolLink" class="font-oswald btn-eco-tool-inline" title="Ouvrir le calculateur carbone des missions">
+                                    <span>Calculateur</span>
+                                    <span aria-hidden="true">&nearr;</span>
+                                </a>
+                                <button type="button" class="icon-plus-btn" id="toggleEcoBtn" aria-expanded="false" aria-controls="panelEco" title="Afficher nos engagements d'éco-mobilité">
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="eco-drawer hidden" id="panelEco">
                             <ul class="eco-list">
                                 <li>Mobilisation d'intervenant&middot;e&middot;s et de partenaires au plus près du bassin de vie étudié.</li>
                                 <li>Déplacements privilégiés en train et regroupement des journées d'enquêtes et d'ateliers sur place.</li>
                                 <li>Outils numériques légers, sobres en données et sans infrastructure superflue.</li>
                             </ul>
                         </div>
-                        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--gray-100);">
-                            <a href="compteur_carbone.html" id="carbonToolLink" class="font-oswald btn-eco-tool">
-                                <span>Calculateur carbone des missions</span>
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;">
-                                    <path stroke-linecap="square" d="M7 17L17 7M9 7h8v8"/>
-                                </svg>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NIVEAU 2 : REJOINDRE DIX & LA CAE (LES 3 VOIES D'ACCUEIL + PILIERS + PARCOURS + FAQ) -->
+        <!-- NIVEAU 2 : REJOINDRE DIX & LA CAE (3 VOIES COMPACTES + TIROIRS PARCOURS & FAQ) -->
         <section id="modele-cae" class="section-cae">
             <div class="container-lg">
                 <div class="cae-head">
                     <span class="font-oswald eyebrow">Sociétariat &amp; Coopérative d'Activité et d'Emploi (CAE) &bull; Nouvelle dynamique</span>
-                    <h2 class="font-oswald section-heading">Passer d'une activité à son compte à une structure collective, ou démarrer un projet de proximité</h2>
+                    <h2 class="font-oswald section-heading">Trois voies pour entreprendre et coopérer avec DIX</h2>
                     <p>
-                        Cette ouverture répond à trois élans complémentaires : accueillir de futur&middot;e&middot;s associé&middot;e&middot;s qui souhaitent s'investir directement dans l'activité de DIX au sein d'un outil collectif, fédérer des compétences transverses en CAE et héberger des porteur&middot;euse&middot;s qui lancent une activité concrète autour de l'alimentation locale.
+                        Passer d'une activité exercée à son compte à un outil collectif partagé, fédérer des compétences transverses en CAE ou tester grandeur nature un projet alimentaire de proximité.
                     </p>
                 </div>
 
-                <!-- LES 3 VOIES POUR REJOINDRE LA COOPÉRATIVE DIX -->
+                <!-- LES 3 VOIES COMPACTES (#TAGS EN 1RE LECTURE + DESCRIPTIF SUR "+") -->
                 <div class="cae-ways-grid">
-                    <article class="cae-way-card" style="border-color: var(--dix-dark); background-color: #eef4f2;">
+                    <article class="cae-way-card is-featured">
                         <div>
-                            <span class="font-oswald cae-way-kicker">Voie 01 &bull; Recherche d'associé&middot;e&middot;s DIX</span>
-                            <h3 class="font-oswald">Passer de l'indépendant&middot;e à son compte au collectif</h3>
-                            <p>
-                                Vous exercez déjà en indépendant&middot;e et souhaitez dépasser l'exercice individuel pour concourir directement au développement et aux missions de DIX ? Rejoignez une structure collective existante pour mutualiser nos références, co-produire des études ambitieuses et co-piloter la coopérative :
-                            </p>
-                        </div>
-                        <div class="skills-tags">
-                            <span class="skill-tag">De l'exercice à son compte au collectif</span>
-                            <span class="skill-tag">Concourir à l'activité de DIX</span>
-                            <span class="skill-tag">Références &amp; outils partagés</span>
-                            <span class="skill-tag">Réponse commune aux marchés</span>
-                            <span class="skill-tag">Accès au sociétariat SCOP</span>
+                            <div class="cae-way-top">
+                                <div>
+                                    <span class="font-oswald cae-way-kicker">Voie 01 &bull; Recherche d'associé&middot;e&middot;s DIX</span>
+                                    <h3 class="font-oswald">Passer de l'indépendant&middot;e à son compte au collectif</h3>
+                                </div>
+                                <button type="button" class="icon-plus-btn way-plus-btn" aria-expanded="false" aria-controls="wayDrawer1" data-track-way="Voie 01 — Recherche d'associé·e·s DIX" title="Afficher le détail de la Voie 01">
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <div class="skills-tags">
+                                <span class="tag-chip">#Du compte propre au collectif</span>
+                                <span class="tag-chip">#Concourir à l'activité DIX</span>
+                                <span class="tag-chip">#Références &amp; outils partagés</span>
+                                <span class="tag-chip">#Sociétariat SCOP</span>
+                            </div>
+                            <div class="cae-way-drawer hidden" id="wayDrawer1">
+                                Vous exercez déjà en indépendant&middot;e et souhaitez dépasser l'exercice individuel pour concourir directement au développement et aux missions de DIX ? Rejoignez une structure collective existante pour mutualiser nos références, répondre ensemble aux marchés publics, co-produire des études ambitieuses et co-piloter la coopérative.
+                            </div>
                         </div>
                     </article>
 
                     <article class="cae-way-card">
                         <div>
-                            <span class="font-oswald cae-way-kicker">Voie 02 &bull; Conseil &amp; métiers complémentaires (CAE)</span>
-                            <h3 class="font-oswald">Toutes les compétences utiles aux transitions</h3>
-                            <p>
-                                Au-delà des profils agricoles et agroalimentaires, réussir un projet de territoire demande une grande diversité de regards. Nous accueillons celles et ceux qui souhaitent développer leur activité autonome en synergie avec le collectif :
-                            </p>
-                        </div>
-                        <div class="skills-tags">
-                            <span class="skill-tag">Agriculture &amp; agronomie</span>
-                            <span class="skill-tag">Commercial &amp; développement</span>
-                            <span class="skill-tag">Marketing &amp; communication</span>
-                            <span class="skill-tag">Droit public &amp; montages</span>
-                            <span class="skill-tag">Architecture &amp; programmation</span>
-                            <span class="skill-tag">Enquête de terrain &amp; concertation</span>
-                            <span class="skill-tag">Logistique &amp; restauration</span>
-                            <span class="skill-tag">Bonne énergie &amp; tout autre talent</span>
+                            <div class="cae-way-top">
+                                <div>
+                                    <span class="font-oswald cae-way-kicker">Voie 02 &bull; Compétences transverses (CAE)</span>
+                                    <h3 class="font-oswald">Toutes les compétences utiles aux transitions</h3>
+                                </div>
+                                <button type="button" class="icon-plus-btn way-plus-btn" aria-expanded="false" aria-controls="wayDrawer2" data-track-way="Voie 02 — Compétences transverses CAE" title="Afficher le détail de la Voie 02">
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <div class="skills-tags">
+                                <span class="tag-chip">#Agronomie</span>
+                                <span class="tag-chip">#Commercial &amp; Comm</span>
+                                <span class="tag-chip">#Droit public</span>
+                                <span class="tag-chip">#Architecture</span>
+                                <span class="tag-chip">#Concertation</span>
+                                <span class="tag-chip">#Logistique &amp; Cuisine</span>
+                            </div>
+                            <div class="cae-way-drawer hidden" id="wayDrawer2">
+                                Au-delà des profils agricoles et agroalimentaires, réussir un projet de territoire demande une grande diversité de regards (développement commercial, marketing, droit public, programmation architecturale, enquête de terrain, restauration…). Nous accueillons celles et ceux qui souhaitent développer leur activité autonome en synergie avec le collectif.
+                            </div>
                         </div>
                     </article>
 
                     <article class="cae-way-card">
                         <div>
-                            <span class="font-oswald cae-way-kicker">Voie 03 &bull; Hébergement &amp; amorçage (CAE)</span>
-                            <h3 class="font-oswald">Porteur&middot;euse&middot;s de projets alimentaires de proximité</h3>
-                            <p>
-                                Vous souhaitez démarrer une activité économique concrète autour de l'alimentation locale sans créer seul&middot;e une société dès le premier jour ? La CAE permet d'héberger, tester et sécuriser vos premiers mois d'exploitation :
-                            </p>
-                        </div>
-                        <div class="skills-tags">
-                            <span class="skill-tag">Atelier de transformation &amp; conserverie</span>
-                            <span class="skill-tag">Boulangerie, meunerie &amp; artisanat</span>
-                            <span class="skill-tag">Boutique, épicerie &amp; distribution locale</span>
-                            <span class="skill-tag">Micro-logistique &amp; tournées</span>
-                            <span class="skill-tag">Traiteur engagé &amp; cantine</span>
-                            <span class="skill-tag">Valorisation &amp; services aux fermes</span>
+                            <div class="cae-way-top">
+                                <div>
+                                    <span class="font-oswald cae-way-kicker">Voie 03 &bull; Hébergement &amp; amorçage (CAE)</span>
+                                    <h3 class="font-oswald">Porteur&middot;euse&middot;s de projets alimentaires de proximité</h3>
+                                </div>
+                                <button type="button" class="icon-plus-btn way-plus-btn" aria-expanded="false" aria-controls="wayDrawer3" data-track-way="Voie 03 — Hébergement projets alimentaires CAE" title="Afficher le détail de la Voie 03">
+                                    <span class="fold-icon" aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <div class="skills-tags">
+                                <span class="tag-chip">#Atelier &amp; Conserverie</span>
+                                <span class="tag-chip">#Boulangerie-Meunerie</span>
+                                <span class="tag-chip">#Boutique &amp; Épicerie</span>
+                                <span class="tag-chip">#Micro-logistique</span>
+                                <span class="tag-chip">#Traiteur engagé</span>
+                            </div>
+                            <div class="cae-way-drawer hidden" id="wayDrawer3">
+                                Vous souhaitez démarrer une activité économique concrète autour de l'alimentation locale sans créer seul&middot;e une société dès le premier jour ? La CAE permet d'héberger, facturer, tester et sécuriser vos premiers mois d'exploitation (transformation artisanale, distribution locale, tournées, services aux fermes…) avec l'appui opérationnel de DIX.
+                            </div>
                         </div>
                     </article>
                 </div>
 
-                <!-- LES 3 PILIERS DU FONCTIONNEMENT CAE -->
-                <div class="cae-pillars">
-                    <article class="cae-pillar-card">
-                        <div class="cae-icon-box" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                            </svg>
-                        </div>
-                        <h3 class="font-oswald">1. Autonomie &amp; ancrage local</h3>
-                        <p>
-                            Vous développez votre activité ou votre projet depuis votre territoire, choisissez vos client&middot;e&middot;s, vos méthodes et votre rythme de travail, dans le respect de votre équilibre personnel.
-                        </p>
-                    </article>
-
-                    <article class="cae-pillar-card">
-                        <div class="cae-icon-box" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        </div>
-                        <h3 class="font-oswald">2. Hébergement juridique &amp; salariat CDI</h3>
-                        <p>
-                            Facturation immédiate sous le numéro SIREN de la coopérative, comptabilité et assurances mutualisées, puis accès au statut d'Entrepreneur&middot;e Salarié&middot;e en CDI dès que l'activité le permet.
-                        </p>
-                    </article>
-
-                    <article class="cae-pillar-card">
-                        <div class="cae-icon-box" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="font-oswald">3. Entraide terrain &amp; appels d'offres</h3>
-                        <p>
-                            Vous bénéficiez du retour d'expérience opérationnel de DIX, de nos outils libres et de nos références pour répondre à plusieurs à des marchés publics ou sécuriser le lancement de votre projet.
-                        </p>
-                    </article>
+                <!-- BARRE D'OUVERTURE SUR CLIC : FONCTIONNEMENT & PARCOURS CAE / FAQ -->
+                <div class="cae-fold-bar">
+                    <span class="cae-fold-label">Cadre pratique de l'hébergement coopératif et du sociétariat :</span>
+                    <div class="cae-fold-actions">
+                        <button type="button" class="font-oswald fold-btn" id="togglePathwayBtn" aria-expanded="false" aria-controls="panelPathway">
+                            <span>Fonctionnement &amp; Parcours (4 étapes)</span>
+                            <span class="fold-icon" aria-hidden="true">+</span>
+                        </button>
+                        <button type="button" class="font-oswald fold-btn" id="toggleFaqBtn" aria-expanded="false" aria-controls="panelFaq">
+                            <span>Questions fréquentes (6)</span>
+                            <span class="fold-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- PARCOURS D'INTÉGRATION CAPE -> CESA -> SOCIÉTARIAT -->
-                <div class="pathway-wrap" aria-label="Parcours d'intégration au sein de la CAE DIX">
-                    <h3 class="font-oswald pathway-title">Le parcours d'entrée au sein de la CAE DIX</h3>
-                    <p class="pathway-sub">Un cheminement simple et progressif pour démarrer une activité de conseil ou tester un projet alimentaire de proximité :</p>
+                <!-- TIROIR 1 LUMINEUX (SAUGE CLAIR & CARTES BLANCHES) : 3 PILIERS + PARCOURS EN 4 ÉTAPES -->
+                <div class="cae-drawer-sage hidden" id="panelPathway">
+                    <div class="cae-pillars">
+                        <article class="cae-pillar-card">
+                            <div class="cae-pillar-head">
+                                <div class="cae-icon-box" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-oswald">1. Autonomie &amp; ancrage local</h3>
+                            </div>
+                            <p>Vous développez votre activité depuis votre territoire, choisissez vos client&middot;e&middot;s, vos méthodes et votre rythme de travail.</p>
+                        </article>
+
+                        <article class="cae-pillar-card">
+                            <div class="cae-pillar-head">
+                                <div class="cae-icon-box" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-oswald">2. Hébergement &amp; salariat CDI</h3>
+                            </div>
+                            <p>Facturation sous le SIREN de DIX, comptabilité et assurances mutualisées, puis statut d'Entrepreneur&middot;e Salarié&middot;e en CDI dès que l'activité le permet.</p>
+                        </article>
+
+                        <article class="cae-pillar-card">
+                            <div class="cae-pillar-head">
+                                <div class="cae-icon-box" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-oswald">3. Entraide &amp; marchés publics</h3>
+                            </div>
+                            <p>Appui sur le retour d'expérience terrain de DIX, nos outils libres et nos références pour répondre à plusieurs aux appels d'offres.</p>
+                        </article>
+                    </div>
+
+                    <div class="pathway-header-light">
+                        <h3 class="font-oswald pathway-title-light">Le parcours progressif d'entrée (CAPE &rarr; CESA &rarr; SCOP)</h3>
+                        <span class="pathway-sub-light">Un cheminement souple pour rejoindre l'équipe ou tester un projet alimentaire</span>
+                    </div>
 
                     <div class="pathway-steps">
                         <div class="pathway-step">
                             <span class="font-oswald pathway-num">Étape 01</span>
                             <h4 class="font-oswald">Rencontre &amp; envie commune</h4>
-                            <p>Échange direct avec Pierre-Alain et François pour partager votre idée, votre métier, vos besoins d'hébergement et vérifier l'envie de faire bout de chemin ensemble.</p>
+                            <p>Échange direct avec Pierre-Alain et François pour partager votre projet, votre métier et vérifier l'envie d'avancer ensemble.</p>
                         </div>
                         <div class="pathway-step">
                             <span class="font-oswald pathway-num">Étape 02 &bull; CAPE</span>
                             <h4 class="font-oswald">Test &amp; amorçage hébergé</h4>
-                            <p>Signature d'un Contrat d'Appui au Projet d'Entreprise : vous testez et facturez vos premières prestations ou ventes sous l'hébergement de DIX tout en conservant vos droits antérieurs.</p>
+                            <p>Contrat d'Appui au Projet d'Entreprise : vous testez et facturez sous l'hébergement de DIX tout en conservant vos droits antérieurs.</p>
                         </div>
                         <div class="pathway-step">
                             <span class="font-oswald pathway-num">Étape 03 &bull; CESA</span>
                             <h4 class="font-oswald">Entrepreneur&middot;e Salarié&middot;e (CDI)</h4>
-                            <p>Lorsque votre activité génère des revenus réguliers, passage en Contrat d'Entrepreneur&middot;e Salarié&middot;e en CDI financé par la marge nette de votre compte d'activité.</p>
+                            <p>Dès que l'activité génère des revenus réguliers, passage en CDI d'Entrepreneur&middot;e Salarié&middot;e financé par votre compte d'activité.</p>
                         </div>
                         <div class="pathway-step">
                             <span class="font-oswald pathway-num">Étape 04 &bull; SCOP</span>
                             <h4 class="font-oswald">Sociétariat (ou envol du projet)</h4>
-                            <p>Entrée au sociétariat de la SCOP (1 personne = 1 voix) pour co-piloter DIX durablement — ou accompagnement serein vers une structure dédiée si votre projet grandit en équipe.</p>
+                            <p>Entrée au sociétariat de la SCOP (1 personne = 1 voix) pour co-piloter DIX — ou envol serein vers une structure dédiée si votre projet grandit.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- FAQ ESSENTIELLE CAE -->
-                <div class="faq-wrap">
-                    <h3 class="font-oswald faq-heading">Questions fréquentes sur le sociétariat &amp; la CAE DIX</h3>
+                <!-- TIROIR 2 : FAQ ESSENTIELLE CAE -->
+                <div class="faq-drawer hidden" id="panelFaq">
                     <div class="faq-list" id="caeFaqList">
                         <details class="faq-item">
                             <summary>
@@ -1657,18 +1877,19 @@
             </div>
         </section>
 
-        <!-- BANDEAU D'OUVERTURE AU DIALOGUE -->
+        <!-- BANDEAU LUMINEUX D'OUVERTURE AU DIALOGUE -->
         <section id="rejoindre" class="section-join-cta">
             <div class="container-narrow">
                 <h2 class="font-oswald">Démarrons cette nouvelle dynamique ensemble</h2>
+                <div class="cta-accent-bar" aria-hidden="true"></div>
                 <p>
-                    Que vous soyez indépendant&middot;e à votre compte prêt&middot;e à rejoindre une structure collective pour concourir à l'activité de DIX en tant qu'associé&middot;e, que vous souhaitiez développer une compétence ou héberger un projet alimentaire en CAE, ou mobiliser notre équipe sur votre territoire, parlons-en simplement.
+                    Que vous soyez indépendant&middot;e à votre compte prêt&middot;e à rejoindre une structure collective comme futur&middot;e associé&middot;e, que vous souhaitiez développer une compétence ou héberger un projet alimentaire en CAE, ou mobiliser notre équipe sur votre territoire, parlons-en simplement.
                 </p>
                 <div class="font-oswald cta-buttons-row">
-                    <a href="mailto:contact@dix.coop?subject=Rejoindre%20DIX%20-%20Associ%C3%A9%C2%B7e%20ou%20CAE" class="btn-cta-white" id="joinCaeMailBtn">
+                    <a href="mailto:contact@dix.coop?subject=Rejoindre%20DIX%20-%20Associ%C3%A9%C2%B7e%20ou%20CAE" class="btn-cta-dark" id="joinCaeMailBtn">
                         Échanger avec Pierre-Alain &amp; François &rarr;
                     </a>
-                    <a href="index.html#contact" class="btn-cta-ghost" id="projectContactBtn">
+                    <a href="index.html#contact" class="btn-cta-outline" id="projectContactBtn">
                         Confier une mission au collectif
                     </a>
                 </div>
@@ -1697,7 +1918,7 @@
                     <ul class="footer-list">
                         <li><a href="expertises.html">Expertises &amp; Solutions</a></li>
                         <li><a href="references.html">Carte des Références</a></li>
-                        <li><a href="outils.html">Outils &amp; Lab</a></li>
+                        <li><a href="outils.html">Outils &amp; La Fabrique</a></li>
                         <li><a href="eclairages.html">Éclairages</a></li>
                         <li><a href="collectif.html">La Coopérative (CAE)</a></li>
                     </ul>
@@ -1944,14 +2165,15 @@
                     return m.group === currentRoleFilter;
                 });
 
-                visible.forEach(function (m) {
+                visible.forEach(function (m, idx) {
                     const card = document.createElement('article');
                     card.className = 'member-card';
                     if (m.isCallout) {
-                        card.style.backgroundColor = '#f4f7f6';
-                        card.style.borderColor = '#cddad6';
+                        card.style.backgroundColor = '#eef4f2';
+                        card.style.borderColor = '#b9cdc7';
                     }
 
+                    const drawerId = 'member-drawer-' + idx;
                     const initials = m.isCallout ? '+' : getInitials(m.name);
                     const portrait = resolvePortraitUrl(m.photoUrl);
                     const avatarInner = portrait
@@ -1959,37 +2181,90 @@
                         : escapeHtml(initials);
 
                     const avatarStyle = m.isCallout
-                        ? ' style="background-color:var(--dix-light);border-color:var(--dix-light);font-size:1.45rem;"'
+                        ? ' style="background-color:var(--dix-light);border-color:var(--dix-light);font-size:1.35rem;"'
                         : '';
 
                     let tagsHtml = '';
                     (m.tags || []).forEach(function (t) {
-                        tagsHtml += '<span class="member-chip">' + escapeHtml(t) + '</span>';
+                        const clean = String(t || '').replace(/^#+/, '').trim();
+                        if (clean) {
+                            tagsHtml += '<span class="tag-chip"' + (m.isCallout ? ' style="background:var(--white);border-color:#c5d6d1;color:var(--dix-dark);"' : '') + '>#' + escapeHtml(clean) + '</span>';
+                        }
                     });
 
                     card.innerHTML =
                         '<div>' +
                             '<div class="member-top">' +
-                                '<div class="font-oswald member-avatar"' + avatarStyle + '>' + avatarInner + '</div>' +
-                                '<div>' +
-                                    '<span class="member-loc">' + escapeHtml(m.location) + '</span>' +
-                                    '<h3 class="font-oswald member-name">' + escapeHtml(m.name) + '</h3>' +
-                                    '<p class="member-role">' + escapeHtml(m.role) + '</p>' +
+                                '<div class="member-ident">' +
+                                    '<div class="font-oswald member-avatar"' + avatarStyle + '>' + avatarInner + '</div>' +
+                                    '<div>' +
+                                        '<span class="member-loc">' + escapeHtml(m.location) + '</span>' +
+                                        '<h3 class="font-oswald member-name">' + escapeHtml(m.name) + '</h3>' +
+                                        '<p class="member-role">' + escapeHtml(m.role) + '</p>' +
+                                    '</div>' +
                                 '</div>' +
+                                '<button type="button" class="icon-plus-btn" data-toggle-member="1" aria-expanded="false" aria-controls="' + drawerId + '" title="Afficher la présentation">' +
+                                    '<span class="fold-icon" aria-hidden="true">+</span>' +
+                                '</button>' +
                             '</div>' +
-                            '<p class="member-bio">' + escapeHtml(m.bio) + '</p>' +
-                        '</div>' +
-                        (m.isCallout
-                            ? '<div style="padding-top:0.85rem;border-top:1px solid #d5e0dd;"><a href="#modele-cae" class="font-oswald" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--dix-dark);">Découvrir les 3 voies pour nous rejoindre &darr;</a></div>'
-                            : '<div class="member-tags">' + tagsHtml + '</div>');
+                            '<div class="member-tags">' + tagsHtml + '</div>' +
+                            '<div class="member-drawer hidden" id="' + drawerId + '">' +
+                                '<p class="member-bio">' + escapeHtml(m.bio) + '</p>' +
+                                (m.isCallout
+                                    ? '<div style="margin-top:0.65rem;"><a href="#modele-cae" class="font-oswald" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--dix-dark);text-decoration:underline;">Voir les 3 voies pour nous rejoindre &darr;</a></div>'
+                                    : '') +
+                            '</div>' +
+                        '</div>';
 
-                    card.addEventListener('click', function () {
-                        dixTrack('Collectif', 'Profil — ' + m.name);
+                    const plusBtn = card.querySelector('[data-toggle-member]');
+                    const drawerEl = card.querySelector('.member-drawer');
+                    plusBtn.addEventListener('click', function () {
+                        const willOpen = plusBtn.getAttribute('aria-expanded') !== 'true';
+                        plusBtn.setAttribute('aria-expanded', String(willOpen));
+                        drawerEl.classList.toggle('hidden', !willOpen);
+                        if (willOpen) {
+                            dixTrack('Collectif', 'Profil déplié — ' + m.name);
+                        }
                     });
 
                     teamGrid.appendChild(card);
                 });
             }
+
+            /* Accordéons éditoriaux (Gouvernance SCOP, Partenaires, Éco-mobilité, 3 Voies CAE, Parcours & FAQ) */
+            function bindFoldButton(btnId, panelId, trackCat, trackLbl) {
+                const btn = document.getElementById(btnId);
+                const panel = document.getElementById(panelId);
+                if (!btn || !panel) return;
+                btn.addEventListener('click', function () {
+                    const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+                    btn.setAttribute('aria-expanded', String(willOpen));
+                    panel.classList.toggle('hidden', !willOpen);
+                    if (willOpen && trackCat && trackLbl) {
+                        dixTrack(trackCat, trackLbl);
+                    }
+                });
+            }
+
+            bindFoldButton('toggleGovBtn', 'panelGov', 'Collectif', 'Ouverture — Nos 4 repères SCOP');
+            bindFoldButton('togglePartnersBtn', 'panelPartners', 'Collectif', 'Ouverture — Nos partenaires de mission (22)');
+            bindFoldButton('toggleEcoBtn', 'panelEco', 'Collectif', 'Ouverture — Engagements Éco-mobilité');
+            bindFoldButton('togglePathwayBtn', 'panelPathway', 'CAE', 'Ouverture — Fonctionnement & Parcours CAE (4 étapes)');
+            bindFoldButton('toggleFaqBtn', 'panelFaq', 'CAE', 'Ouverture — Questions fréquentes CAE (6)');
+
+            document.querySelectorAll('.way-plus-btn[aria-controls]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const targetId = btn.getAttribute('aria-controls');
+                    const panel = targetId ? document.getElementById(targetId) : null;
+                    if (!panel) return;
+                    const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+                    btn.setAttribute('aria-expanded', String(willOpen));
+                    panel.classList.toggle('hidden', !willOpen);
+                    if (willOpen) {
+                        dixTrack('CAE', 'Détail déplié — ' + (btn.getAttribute('data-track-way') || 'Voie CAE'));
+                    }
+                });
+            });
 
             document.querySelectorAll('#teamFilterTabs .filter-tab').forEach(function (tab) {
                 tab.addEventListener('click', function () {
