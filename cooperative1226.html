@@ -659,24 +659,30 @@
         .member-id-left {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.8rem;
             min-width: 0;
         }
 
         .member-avatar {
-            width: 2.65rem;
-            height: 2.65rem;
-            border: 1px solid var(--dix-dark);
-            background-color: var(--dix-cream);
+            width: 4.15rem;
+            height: 4.15rem;
+            border: 1.5px solid var(--dix-dark);
+            background-color: var(--dix-sage-bg);
             color: var(--dix-dark);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
+            font-size: 1.05rem;
             font-weight: 500;
             letter-spacing: 0.04em;
             flex-shrink: 0;
             overflow: hidden;
+        }
+
+        .member-avatar svg {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
 
         .member-avatar img {
@@ -684,6 +690,14 @@
             height: 100%;
             object-fit: cover;
             filter: grayscale(100%) contrast(1.08);
+        }
+
+        .member-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 0.22rem;
         }
 
         .member-loc {
@@ -702,11 +716,32 @@
             background-color: var(--dix-dark);
             color: var(--white);
             display: inline-block;
-            margin-bottom: 0.12rem;
         }
 
         .member-card.is-invite .member-college-pill {
             background-color: var(--dix-light);
+        }
+
+        .member-real-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.09rem 0.46rem;
+            background-color: var(--dix-cream);
+            border: 1px solid var(--dix-dark);
+            color: var(--dix-dark);
+            transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+        }
+
+        .member-real-link:hover {
+            background-color: var(--dix-light);
+            border-color: var(--dix-light);
+            color: var(--white);
         }
 
         .member-name {
@@ -764,7 +799,7 @@
             border-bottom-color: var(--dix-light);
         }
 
-        /* Bandeau double compact : Partenaires (22 structures) & Éco-mobilité */
+        /* Bandeau double compact : Partenaires (22 structures) & Éco-mobilité alignés au cordeau */
         .ecosystem-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -774,7 +809,10 @@
 
         @media (min-width: 880px) {
             .ecosystem-grid {
-                grid-template-columns: 1.38fr 1fr;
+                grid-template-columns: 1.18fr 1fr;
+                align-items: stretch;
+            }
+            .ecosystem-grid.has-open-drawer {
                 align-items: start;
             }
         }
@@ -783,11 +821,18 @@
             background-color: var(--white);
             border: 1px solid var(--gray-200);
             padding: 1.15rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .ecosystem-grid.has-open-drawer .eco-box {
+            justify-content: flex-start;
         }
 
         .eco-box-head {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
             gap: 0.85rem;
         }
@@ -1044,11 +1089,11 @@
             background-color: var(--dix-dark);
             border: 1px solid var(--dix-dark);
             color: var(--white);
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 500;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            transition: background-color 0.16s, border-color 0.16s;
+            transition: background-color 0.18s, border-color 0.18s;
         }
 
         .btn-way-cta:hover {
@@ -1056,17 +1101,16 @@
             border-color: var(--dix-light);
         }
 
-        /* Barre des 2 tiroirs complémentaires : Parcours CAE (4 étapes) & FAQ (6) */
         .cae-toggles-bar {
-            margin-top: 1.25rem;
-            padding: 0.95rem 1.15rem;
+            margin-top: 1.15rem;
             background-color: var(--white);
             border: 1px solid var(--gray-200);
+            padding: 1rem 1.3rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.85rem;
+            gap: 1rem;
         }
 
         .cae-toggles-label {
@@ -1657,7 +1701,7 @@
                 <div class="team-grid" id="teamGrid" aria-live="polite"></div>
 
                 <!-- ÉCOSYSTÈME DE PARTENAIRES & ÉCO-MOBILITÉ EN TIROIRS COMPACTS ALIGNÉS -->
-                <div class="ecosystem-grid">
+                <div class="ecosystem-grid" id="ecosystemGrid">
                     <div class="eco-box">
                         <div class="eco-box-head">
                             <div class="card-head-with-icon">
@@ -2245,6 +2289,15 @@
             }
 
             /* Accordéons éditoriaux (clic strict sur bouton) */
+            function syncEcosystemAlignment() {
+                const grid = document.getElementById('ecosystemGrid');
+                const p1 = document.getElementById('panelPartners');
+                const p2 = document.getElementById('panelEco');
+                if (!grid || !p1 || !p2) return;
+                const anyOpen = !p1.classList.contains('hidden') || !p2.classList.contains('hidden');
+                grid.classList.toggle('has-open-drawer', anyOpen);
+            }
+
             function bindFold(btnId, panelId, cat, label) {
                 const btn = document.getElementById(btnId);
                 const panel = document.getElementById(panelId);
@@ -2253,6 +2306,7 @@
                     const willOpen = btn.getAttribute('aria-expanded') !== 'true';
                     btn.setAttribute('aria-expanded', String(willOpen));
                     panel.classList.toggle('hidden', !willOpen);
+                    syncEcosystemAlignment();
                     if (willOpen && cat && label) {
                         dixTrack(cat, label);
                     }
@@ -2292,6 +2346,7 @@
                         if (ecoPanel && ecoPanel.classList.contains('hidden')) {
                             ecoPanel.classList.remove('hidden');
                             if (ecoBtn) ecoBtn.setAttribute('aria-expanded', 'true');
+                            syncEcosystemAlignment();
                         }
                         if (carbonPendingNote) carbonPendingNote.classList.remove('hidden');
                     }
@@ -2306,10 +2361,92 @@
             });
 
             /* =========================================================================
-               ÉQUIPE DU COLLECTIF (CARTES COMPACTES #TAGS + "+" + SYNC GOOGLE SHEETS)
+               ÉQUIPE DU COLLECTIF : AVATARS LIGNE CLAIRE + « VOIR EN VRAI » + SYNC SHEETS
                ========================================================================= */
+            const CHARTER_AVATARS = {
+                /* Pierre-Alain : crâne rasé, lunettes sombres à rivets, barbe courte & col polaire montant vert foncé + pointe ambre */
+                pam:
+                    '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                        '<rect width="64" height="64" fill="#eef4f2"/>' +
+                        '<path d="M51 9h6M54 6v6" stroke="#405F59" stroke-width="1.5" stroke-linecap="square"/>' +
+                        '<rect x="6" y="6" width="6" height="6" fill="#f59e0b" stroke="#405F59" stroke-width="1.5"/>' +
+                        '<polygon points="7,64 13,49 51,49 57,64" fill="#405F59" stroke="#2c433f" stroke-width="1.8" stroke-linejoin="miter"/>' +
+                        '<rect x="26" y="40" width="12" height="9" fill="#ead0b8" stroke="#405F59" stroke-width="1.7"/>' +
+                        '<polygon points="28,47 36,47 32,53" fill="#f59e0b" stroke="#2c433f" stroke-width="1.4"/>' +
+                        '<polygon points="20,43 28,48 26,56 18,51" fill="#2c433f" stroke="#2c433f" stroke-width="1.5"/>' +
+                        '<polygon points="44,43 36,48 38,56 46,51" fill="#2c433f" stroke="#2c433f" stroke-width="1.5"/>' +
+                        '<line x1="32" y1="53" x2="32" y2="64" stroke="#2c433f" stroke-width="1.8"/>' +
+                        '<rect x="30.5" y="56.5" width="3" height="3" fill="#f59e0b" stroke="#2c433f" stroke-width="1.1"/>' +
+                        '<rect x="16.5" y="25" width="3.5" height="7.5" fill="#ead0b8" stroke="#405F59" stroke-width="1.7"/>' +
+                        '<rect x="44" y="25" width="3.5" height="7.5" fill="#ead0b8" stroke="#405F59" stroke-width="1.7"/>' +
+                        '<polygon points="20,17 25,11 39,11 44,17 44,34 38,43 26,43 20,34" fill="#f6e2d0" stroke="#405F59" stroke-width="1.8" stroke-linejoin="miter"/>' +
+                        '<polygon points="20.8,20 20.8,17.2 25.3,11.8 38.7,11.8 43.2,17.2 43.2,20 40.5,14.5 23.5,14.5" fill="#dfd0c3"/>' +
+                        '<polygon points="20.8,32.5 26,32.5 28,31 36,31 38,32.5 43.2,32.5 43.2,34 37.6,42.1 26.4,42.1 20.8,34" fill="#dfd0c3"/>' +
+                        '<polygon points="27,34.2 32,33.4 37,34.2 36.2,36 27.8,36" fill="#bda896"/>' +
+                        '<line x1="21.5" y1="20.8" x2="28.5" y2="21.2" stroke="#405F59" stroke-width="1.7" stroke-linecap="square"/>' +
+                        '<line x1="35.5" y1="21.2" x2="42.5" y2="20.8" stroke="#405F59" stroke-width="1.7" stroke-linecap="square"/>' +
+                        '<polygon points="19.5,23 30,23 29,30.8 21,30.8" fill="#ffffff" fill-opacity="0.58" stroke="#2c433f" stroke-width="2.1" stroke-linejoin="miter"/>' +
+                        '<polygon points="34,23 44.5,23 43,30.8 35,30.8" fill="#ffffff" fill-opacity="0.58" stroke="#2c433f" stroke-width="2.1" stroke-linejoin="miter"/>' +
+                        '<line x1="30" y1="25.3" x2="34" y2="25.3" stroke="#2c433f" stroke-width="2.1"/>' +
+                        '<line x1="17.5" y1="24.5" x2="19.5" y2="24.5" stroke="#2c433f" stroke-width="2"/>' +
+                        '<line x1="44.5" y1="24.5" x2="46.5" y2="24.5" stroke="#2c433f" stroke-width="2"/>' +
+                        '<rect x="20.2" y="23.8" width="1.3" height="1.3" fill="#fbfaf6"/>' +
+                        '<rect x="42.5" y="23.8" width="1.3" height="1.3" fill="#fbfaf6"/>' +
+                        '<rect x="24.2" y="25.6" width="2.5" height="2.5" fill="#2c433f"/>' +
+                        '<rect x="37.3" y="25.6" width="2.5" height="2.5" fill="#2c433f"/>' +
+                        '<line x1="21.8" y1="29.2" x2="24.6" y2="24.6" stroke="#ffffff" stroke-width="1.2"/>' +
+                        '<line x1="35.8" y1="29.2" x2="38.6" y2="24.6" stroke="#ffffff" stroke-width="1.2"/>' +
+                        '<polyline points="32,25.8 33.2,31.6 30.8,31.6" fill="none" stroke="#405F59" stroke-width="1.5" stroke-linecap="square"/>' +
+                        '<polyline points="28.2,37.5 32,38.1 36,37.3" fill="none" stroke="#405F59" stroke-width="1.6" stroke-linecap="square"/>' +
+                    '</svg>',
+
+                /* François : cheveux courts bruns relevés, visage élancé, sans lunettes, grand sourire franc & col rond vert DIX */
+                fd:
+                    '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                        '<rect width="64" height="64" fill="#eef4f2"/>' +
+                        '<polygon points="6,13 13,6 13,13" fill="#88c470" stroke="#405F59" stroke-width="1.5"/>' +
+                        '<path d="M51 9h6M54 6v6" stroke="#405F59" stroke-width="1.5" stroke-linecap="square"/>' +
+                        '<polygon points="8,64 14,49 50,49 56,64" fill="#549e39" stroke="#405F59" stroke-width="1.8" stroke-linejoin="miter"/>' +
+                        '<rect x="26.5" y="40" width="11" height="9" fill="#ead0b8" stroke="#405F59" stroke-width="1.7"/>' +
+                        '<polygon points="24.5,49 32,54 39.5,49 37.5,47.5 26.5,47.5" fill="#fbfaf6" stroke="#405F59" stroke-width="1.6"/>' +
+                        '<rect x="17" y="24.5" width="3" height="7.5" fill="#ead0b8" stroke="#405F59" stroke-width="1.7"/>' +
+                        '<rect x="44" y="24.5" width="3" height="7.5" fill="#ead0b8" stroke="#405F59" stroke-width="1.7"/>' +
+                        '<polygon points="20,16 44,16 43.5,32.5 37.5,43 26.5,43 20.5,32.5" fill="#f6e2d0" stroke="#405F59" stroke-width="1.8" stroke-linejoin="miter"/>' +
+                        '<polygon points="18.8,24.5 18.8,13.5 23.5,8.5 35,7.5 42.5,10 45.2,14.5 45.2,24.5 43,24.5 43,16.5 35,14.5 25,15.5 21,17.2 21,24.5" fill="#3a322a" stroke="#2c433f" stroke-width="1.6" stroke-linejoin="miter"/>' +
+                        '<polygon points="24,10.2 34.5,9.2 38,12 26,12.5" fill="#574b40"/>' +
+                        '<line x1="22.5" y1="21.8" x2="28.8" y2="22.2" stroke="#2c433f" stroke-width="1.9" stroke-linecap="square"/>' +
+                        '<line x1="35.2" y1="22.2" x2="41.5" y2="21.8" stroke="#2c433f" stroke-width="1.9" stroke-linecap="square"/>' +
+                        '<rect x="24.3" y="24.4" width="2.7" height="2.7" fill="#2c433f"/>' +
+                        '<rect x="37" y="24.4" width="2.7" height="2.7" fill="#2c433f"/>' +
+                        '<polyline points="32,24.5 33,31.2 30.8,31.2" fill="none" stroke="#405F59" stroke-width="1.5" stroke-linecap="square"/>' +
+                        '<line x1="23.5" y1="32.8" x2="22.5" y2="36.5" stroke="#d5b8a1" stroke-width="1.4" stroke-linecap="square"/>' +
+                        '<line x1="40.5" y1="32.8" x2="41.5" y2="36.5" stroke="#d5b8a1" stroke-width="1.4" stroke-linecap="square"/>' +
+                        '<polygon points="25.2,33.6 38.8,33.6 36.8,38.4 27.2,38.4" fill="#ffffff" stroke="#405F59" stroke-width="1.6" stroke-linejoin="miter"/>' +
+                    '</svg>',
+
+                /* Futur·e membre : silhouette géométrique en pointillés + badge "+" ambre */
+                invite:
+                    '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                        '<rect width="64" height="64" fill="#fbfaf6"/>' +
+                        '<polygon points="10,64 16,49 48,49 54,64" fill="#eef4f2" stroke="#405F59" stroke-width="1.8" stroke-dasharray="3 2"/>' +
+                        '<polygon points="22,16 27,11 37,11 42,16 42,33 36,41 28,41 22,33" fill="#ffffff" stroke="#405F59" stroke-width="1.8" stroke-dasharray="3 2"/>' +
+                        '<rect x="44" y="6" width="14" height="14" fill="#f59e0b" stroke="#405F59" stroke-width="1.6"/>' +
+                        '<path d="M51 9.5v7M47.5 13h7" stroke="#2c433f" stroke-width="1.8" stroke-linecap="square"/>' +
+                    '</svg>'
+            };
+
+            function resolveCharterAvatarSvg(member) {
+                if (member.isInvite) return CHARTER_AVATARS.invite;
+                if (member.avatarKey && CHARTER_AVATARS[member.avatarKey]) return CHARTER_AVATARS[member.avatarKey];
+                const norm = String(member.name || '').toLowerCase();
+                if (norm.indexOf('pierre-alain') !== -1 || norm.indexOf('mory') !== -1) return CHARTER_AVATARS.pam;
+                if (norm.indexOf('françois') !== -1 || norm.indexOf('francois') !== -1 || norm.indexOf('devilliers') !== -1) return CHARTER_AVATARS.fd;
+                return '';
+            }
+
             let TEAM_MEMBERS = [
                 {
+                    avatarKey: 'pam',
                     collegeKey: 'associe',
                     collegeLabel: 'Associé SCOP',
                     name: 'Pierre-Alain Mory',
@@ -2320,6 +2457,7 @@
                     photoUrl: ''
                 },
                 {
+                    avatarKey: 'fd',
                     collegeKey: 'associe',
                     collegeLabel: 'Associé SCOP',
                     name: 'François Devilliers',
@@ -2379,12 +2517,23 @@
                     card.className = 'member-card' + (m.isInvite ? ' is-invite' : '');
                     const drawerId = 'member-drawer-' + idx;
                     const portraitSrc = resolveDrivePortrait(m.photoUrl);
+                    const charterSvg = resolveCharterAvatarSvg(m);
 
-                    const avatarInner = m.isInvite
-                        ? '<svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g stroke="#405F59" stroke-width="2" stroke-linecap="square"><rect x="6" y="6" width="24" height="24" fill="#ffffff"/><line x1="18" y1="12" x2="18" y2="24"/><line x1="12" y1="18" x2="24" y2="18"/></g></svg>'
-                        : (portraitSrc
-                            ? '<img src="' + escapeHtml(portraitSrc) + '" alt="Portrait ' + escapeHtml(m.name) + '" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=&quot;font-oswald&quot;>' + escapeHtml(getInitials(m.name)) + '</span>\'">'
-                            : '<span class="font-oswald">' + escapeHtml(getInitials(m.name)) + '</span>');
+                    const avatarInner = portraitSrc
+                        ? '<img src="' + escapeHtml(portraitSrc) + '" alt="Portrait ' + escapeHtml(m.name) + '" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=&quot;font-oswald&quot;>' + escapeHtml(getInitials(m.name)) + '</span>\'">'
+                        : (charterSvg || '<span class="font-oswald">' + escapeHtml(getInitials(m.name)) + '</span>');
+
+                    const mailHref = 'mailto:contact@dix.coop?subject=' + encodeURIComponent(
+                        m.isInvite
+                            ? 'Se rencontrer en vrai — Rejoindre le collectif DIX'
+                            : 'Vous voir en vrai — Échange avec ' + m.name + ' (DIX)'
+                    );
+
+                    const seeInRealHtml =
+                        '<a href="' + escapeHtml(mailHref) + '" class="member-real-link" data-see-real="' + escapeHtml(m.name) + '" title="Pas de photo lourde sur un site éco-conçu : écrivons-nous pour nous voir en vrai !">' +
+                            '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><polyline points="2,5 12,13 22,5"/></svg>' +
+                            '<span>Voir en vrai &rarr;</span>' +
+                        '</a>';
 
                     const tagsHtml = (m.tags || []).map(function (t) {
                         const clean = String(t).replace(/^#+/, '').trim();
@@ -2395,9 +2544,12 @@
                         '<div>' +
                             '<div class="member-top">' +
                                 '<div class="member-id-left">' +
-                                    '<div class="member-avatar">' + avatarInner + '</div>' +
+                                    '<div class="member-avatar" title="Avatar éco-conçu en ligne claire DIX">' + avatarInner + '</div>' +
                                     '<div style="min-width:0;">' +
-                                        '<span class="member-college-pill">' + escapeHtml(m.collegeLabel) + '</span>' +
+                                        '<div class="member-pills-row">' +
+                                            '<span class="member-college-pill">' + escapeHtml(m.collegeLabel) + '</span>' +
+                                            seeInRealHtml +
+                                        '</div>' +
                                         '<span class="member-loc">' + escapeHtml(m.location) + '</span>' +
                                     '</div>' +
                                 '</div>' +
@@ -2414,6 +2566,13 @@
                                 (m.isInvite ? '<a href="#modele-cae" class="font-oswald member-invite-link">Explorer les 3 voies pour nous rejoindre &rarr;</a>' : '') +
                             '</div>' +
                         '</div>';
+
+                    const realLink = card.querySelector('[data-see-real]');
+                    if (realLink) {
+                        realLink.addEventListener('click', function () {
+                            dixTrack('Contact', 'Voir en vrai — ' + m.name);
+                        });
+                    }
 
                     const btn = card.querySelector('[data-toggle-member]');
                     const drawer = card.querySelector('.member-drawer');
